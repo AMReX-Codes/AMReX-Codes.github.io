@@ -170,8 +170,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2ab31929290bca814b582747eed3dc60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-centered <span class="tt">a</span> coefficient <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a> for AMR level <code class="param">amrlev</code> and MG level <code class="param">mglev</code>.  <br /></td></tr>
 <tr class="memitem:a6d5951f71314124d611b14f663a34f93" id="r_a6d5951f71314124d611b14f663a34f93"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; MF const *, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5951f71314124d611b14f663a34f93">getBCoeffs</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev) const =0</td></tr>
 <tr class="memdesc:a6d5951f71314124d611b14f663a34f93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Face-centered <span class="tt">b</span> coefficients for AMR level <code class="param">amrlev</code> and MG level <code class="param">mglev</code>.  <br /></td></tr>
-<tr class="memitem:ae96c2381214550fc17f99eeac401eeee" id="r_ae96c2381214550fc17f99eeac401eeee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae96c2381214550fc17f99eeac401eeee">applyInhomogNeumannTerm</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;rhs) const final</td></tr>
-<tr class="memdesc:ae96c2381214550fc17f99eeac401eeee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply stored Neumann data to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
+<tr class="memitem:a2489f8566cc504e57ae596467c86871d" id="r_a2489f8566cc504e57ae596467c86871d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2489f8566cc504e57ae596467c86871d">applyInhomogNeumannTerm</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;rhs) const override</td></tr>
+<tr class="memdesc:a2489f8566cc504e57ae596467c86871d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply stored Neumann data to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a07db24b3d759e72c01e39d4d44568920" id="r_a07db24b3d759e72c01e39d4d44568920"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07db24b3d759e72c01e39d4d44568920">addInhomogNeumannFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; MF *, 3 &gt; &amp;grad, MF const &amp;sol, bool mult_bcoef) const final</td></tr>
 <tr class="memdesc:a07db24b3d759e72c01e39d4d44568920"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add inhomogeneous Neumann/Robin flux contributions into <code class="param">grad</code> from <code class="param">sol</code> (include <code class="param">b</code> when <code class="param">mult_bcoef</code> is true).  <br /></td></tr>
 <tr class="memitem:a78233be19743ed1432077186937f51cc" id="r_a78233be19743ed1432077186937f51cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78233be19743ed1432077186937f51cc">applyOverset</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;rhs) const override</td></tr>
@@ -717,8 +717,8 @@ template&lt;typename MF&gt; </div>
 
 </div>
 </div>
-<a id="ae96c2381214550fc17f99eeac401eeee" name="ae96c2381214550fc17f99eeac401eeee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae96c2381214550fc17f99eeac401eeee">&#9670;&#160;</a></span>applyInhomogNeumannTerm()</h2>
+<a id="a2489f8566cc504e57ae596467c86871d" name="a2489f8566cc504e57ae596467c86871d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2489f8566cc504e57ae596467c86871d">&#9670;&#160;</a></span>applyInhomogNeumannTerm()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -741,7 +741,7 @@ template&lt;typename MF&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -749,6 +749,8 @@ template&lt;typename MF&gt; </div>
 <p>Apply stored Neumann data to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>. </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a5cb3dde39facf56d3ef529e4f2374a36">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classamrex_1_1MLEBABecLap.html#ab9921e794ae434d4b7646815279ed2ff">amrex::MLEBABecLap</a>.</p>
 
 </div>
 </div>

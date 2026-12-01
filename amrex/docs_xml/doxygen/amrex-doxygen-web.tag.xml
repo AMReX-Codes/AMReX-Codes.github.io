@@ -8522,11 +8522,13 @@
     <name>AMReX_ParticleReduce.H</name>
     <path>/home/runner/work/amrex/amrex/Src/Particle/</path>
     <filename>AMReX__ParticleReduce_8H.html</filename>
+    <includes id="AMReX__Algorithm_8H" name="AMReX_Algorithm.H" local="no" import="no" module="no" objc="no">AMReX_Algorithm.H</includes>
     <includes id="AMReX__IntVect_8H" name="AMReX_IntVect.H" local="no" import="no" module="no" objc="no">AMReX_IntVect.H</includes>
     <includes id="AMReX__Box_8H" name="AMReX_Box.H" local="no" import="no" module="no" objc="no">AMReX_Box.H</includes>
     <includes id="AMReX__Gpu_8H" name="AMReX_Gpu.H" local="no" import="no" module="no" objc="no">AMReX_Gpu.H</includes>
     <includes id="AMReX__Print_8H" name="AMReX_Print.H" local="no" import="no" module="no" objc="no">AMReX_Print.H</includes>
     <includes id="AMReX__GpuUtility_8H" name="AMReX_GpuUtility.H" local="no" import="no" module="no" objc="no">AMReX_GpuUtility.H</includes>
+    <includes id="AMReX__Reduce_8H" name="AMReX_Reduce.H" local="no" import="no" module="no" objc="no">AMReX_Reduce.H</includes>
     <includes id="AMReX__TypeTraits_8H" name="AMReX_TypeTraits.H" local="no" import="no" module="no" objc="no">AMReX_TypeTraits.H</includes>
     <includes id="AMReX__ParticleUtil_8H" name="AMReX_ParticleUtil.H" local="no" import="no" module="no" objc="no">AMReX_ParticleUtil.H</includes>
     <includes id="AMReX__Vector_8H" name="AMReX_Vector.H" local="no" import="no" module="no" objc="no">AMReX_Vector.H</includes>
@@ -45984,8 +45986,8 @@
       <type>void</type>
       <name>applyInhomogNeumannTerm</name>
       <anchorfile>classamrex_1_1MLCellABecLapT.html</anchorfile>
-      <anchor>ae96c2381214550fc17f99eeac401eeee</anchor>
-      <arglist>(int amrlev, MF &amp;rhs) const final</arglist>
+      <anchor>a2489f8566cc504e57ae596467c86871d</anchor>
+      <arglist>(int amrlev, MF &amp;rhs) const override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -47222,6 +47224,27 @@
       <arglist>(int amrlev, Vector&lt; Real &gt; const &amp;beta)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>ae89df8bb316a9b7745eadc6b6c88a911</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, const MultiFab &amp;beta)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a8506046913c6f13ea76703fc04b1865f</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, Real beta)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a657b3d0e582e46549b999651ead4939f</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, Vector&lt; Real &gt; const &amp;beta)</arglist>
+    </member>
+    <member kind="function">
       <type>int</type>
       <name>getNComp</name>
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
@@ -47398,6 +47421,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>applyInhomogNeumannTerm</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>ab9921e794ae434d4b7646815279ed2ff</anchor>
+      <arglist>(int amrlev, MultiFab &amp;rhs) const final</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>applyRobinBCTermsCoeffs</name>
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
       <anchor>a34fe193220c2ce5e6f1e2e3382bc005b</anchor>
@@ -47416,6 +47446,13 @@
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
       <anchor>a16c31e5c05bd652f5c02c00e7d495e29</anchor>
       <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumannImpl</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>af454cb3f9e0345f4d870d9d1123826cd</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, const MultiFab *beta, Real const *beta_vals)</arglist>
     </member>
     <member kind="variable">
       <type>Real</type>
@@ -47465,6 +47502,20 @@
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
       <anchor>a566f171eb405174c2eea99667a76cdb1</anchor>
       <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isEBInhomogNeumann</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a73c6d532709ad91e23d1ce64bd27627c</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>checkEBBC</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a67d6887f1186f8d3924505d5b38c99b9</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
@@ -47534,6 +47585,13 @@
       <name>m_eb_b_coeffs</name>
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
       <anchor>a1644cbea6bac7ad1b9ae4a039cf96cc4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>Vector&lt; std::unique_ptr&lt; MultiFab &gt; &gt;</type>
+      <name>m_eb_neumann_flux</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a9844471fa49ec0b4494cf75f2e809830</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="protected">
@@ -48112,6 +48170,27 @@
       <anchorfile>classamrex_1_1MLEBTensorOp.html</anchorfile>
       <anchor>a4fd75863f9948f2fc1c82336088f1d51</anchor>
       <arglist>(int amrlev, const MultiFab &amp;beta)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBTensorOp.html</anchorfile>
+      <anchor>a44ca44778052876b9378bed80adf3198</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, const MultiFab &amp;beta)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBTensorOp.html</anchorfile>
+      <anchor>ad4aebd1c7132b9a5ea6e47a63d8b4e7f</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, Real beta)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setEBNeumann</name>
+      <anchorfile>classamrex_1_1MLEBTensorOp.html</anchorfile>
+      <anchor>a2300b55f00935924caeb2a6905d3b248</anchor>
+      <arglist>(int amrlev, const MultiFab &amp;dphidn, Vector&lt; Real &gt; const &amp;beta)=delete</arglist>
     </member>
     <member kind="function">
       <type>void</type>

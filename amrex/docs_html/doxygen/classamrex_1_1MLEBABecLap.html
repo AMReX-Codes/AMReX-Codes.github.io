@@ -155,6 +155,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a69dc896ed1e3c373ffed1364c14b39ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark EB faces as homogeneous Dirichlet (phi=0).  <br /></td></tr>
 <tr class="memitem:a367adfeb7192bf75233d0d3176eb8fd9" id="r_a367adfeb7192bf75233d0d3176eb8fd9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a367adfeb7192bf75233d0d3176eb8fd9">setEBHomogDirichlet</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> &gt; const &amp;beta)</td></tr>
 <tr class="memdesc:a367adfeb7192bf75233d0d3176eb8fd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark EB faces as homogeneous Dirichlet (phi=0).  <br /></td></tr>
+<tr class="memitem:ae89df8bb316a9b7745eadc6b6c88a911" id="r_ae89df8bb316a9b7745eadc6b6c88a911"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae89df8bb316a9b7745eadc6b6c88a911">setEBNeumann</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;dphidn, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;beta)</td></tr>
+<tr class="memdesc:ae89df8bb316a9b7745eadc6b6c88a911"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify inhomogeneous Neumann data on EB faces.  <br /></td></tr>
+<tr class="memitem:a8506046913c6f13ea76703fc04b1865f" id="r_a8506046913c6f13ea76703fc04b1865f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8506046913c6f13ea76703fc04b1865f">setEBNeumann</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;dphidn, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> beta)</td></tr>
+<tr class="memdesc:a8506046913c6f13ea76703fc04b1865f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify inhomogeneous Neumann data on EB faces.  <br /></td></tr>
+<tr class="memitem:a657b3d0e582e46549b999651ead4939f" id="r_a657b3d0e582e46549b999651ead4939f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a657b3d0e582e46549b999651ead4939f">setEBNeumann</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;dphidn, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> &gt; const &amp;beta)</td></tr>
+<tr class="memdesc:a657b3d0e582e46549b999651ead4939f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify inhomogeneous Neumann data on EB faces.  <br /></td></tr>
 <tr class="memitem:ac8592f1eb3bbc7a07f14a286f4de37db" id="r_ac8592f1eb3bbc7a07f14a286f4de37db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8592f1eb3bbc7a07f14a286f4de37db">getNComp</a> () const override</td></tr>
 <tr class="memdesc:ac8592f1eb3bbc7a07f14a286f4de37db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return number of components.  <br /></td></tr>
 <tr class="memitem:a95ea231a7ff288e48c9209aa44210bcd" id="r_a95ea231a7ff288e48c9209aa44210bcd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95ea231a7ff288e48c9209aa44210bcd">needsUpdate</a> () const override</td></tr>
@@ -204,12 +210,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a4e0c6f1220cda9a554bdf6f0802e5295"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average solution/RHS from fine AMR levels into (<code class="param">camrlev</code>) storage.  <br /></td></tr>
 <tr class="memitem:a5bc7b648df895d5ff5402e2ddcf9605c" id="r_a5bc7b648df895d5ff5402e2ddcf9605c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bc7b648df895d5ff5402e2ddcf9605c">getEBFluxes</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_flux, const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_sol) const override</td></tr>
 <tr class="memdesc:a5bc7b648df895d5ff5402e2ddcf9605c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract EB face fluxes.  <br /></td></tr>
+<tr class="memitem:ab9921e794ae434d4b7646815279ed2ff" id="r_ab9921e794ae434d4b7646815279ed2ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9921e794ae434d4b7646815279ed2ff">applyInhomogNeumannTerm</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs) const final</td></tr>
+<tr class="memdesc:ab9921e794ae434d4b7646815279ed2ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the inhomogeneous Neumann terms (domain and EB) to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a34fe193220c2ce5e6f1e2e3382bc005b" id="r_a34fe193220c2ce5e6f1e2e3382bc005b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34fe193220c2ce5e6f1e2e3382bc005b">applyRobinBCTermsCoeffs</a> ()</td></tr>
 <tr class="memdesc:a34fe193220c2ce5e6f1e2e3382bc005b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply Robin BC terms to the stored coefficients when requested.  <br /></td></tr>
 <tr class="memitem:a1e0b96a3244fb2db187361299caa81a8" id="r_a1e0b96a3244fb2db187361299caa81a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> const *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e0b96a3244fb2db187361299caa81a8">getEBBCoeffs</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev) const override</td></tr>
 <tr class="memdesc:a1e0b96a3244fb2db187361299caa81a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">EB Dirichlet <span class="tt">b</span> coefficient for the matrix assembly (nullptr without EB).  <br /></td></tr>
 <tr class="memitem:a16c31e5c05bd652f5c02c00e7d495e29" id="r_a16c31e5c05bd652f5c02c00e7d495e29"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16c31e5c05bd652f5c02c00e7d495e29">supportsAlgMG</a> () const override</td></tr>
 <tr class="memdesc:a16c31e5c05bd652f5c02c00e7d495e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">The assembled matrix uses cell centers and face centers only.  <br /></td></tr>
+<tr class="memitem:af454cb3f9e0345f4d870d9d1123826cd" id="r_af454cb3f9e0345f4d870d9d1123826cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af454cb3f9e0345f4d870d9d1123826cd">setEBNeumannImpl</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;dphidn, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> *beta, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> const *beta_vals)</td></tr>
+<tr class="memdesc:af454cb3f9e0345f4d870d9d1123826cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store b_EB * dphidn; <code class="param">beta</code>, or <code class="param">beta_vals</code> (one per component, device memory) if it is null.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classamrex_1_1MLCellABecLapT"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classamrex_1_1MLCellABecLapT')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classamrex_1_1MLCellABecLapT.html">amrex::MLCellABecLapT&lt; MultiFab &gt;</a></td></tr>
 <tr class="memitem:a37eddbe9290f0102dc09e24e022f038d inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a37eddbe9290f0102dc09e24e022f038d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a37eddbe9290f0102dc09e24e022f038d">MLCellABecLapT</a> ()=default</td></tr>
 <tr class="memitem:ad4713655e99b1cd1f480c36376be40f7 inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_ad4713655e99b1cd1f480c36376be40f7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#ad4713655e99b1cd1f480c36376be40f7">~MLCellABecLapT</a> () override=default</td></tr>
@@ -229,8 +239,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a46ce2fb6c16a6fa062ea46f1946f5261 inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill per-face fluxes using the supplied solution hierarchy.  <br /></td></tr>
 <tr class="memitem:a24dfc2b679a5fdd0f3deb1dd11d58d9e inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a24dfc2b679a5fdd0f3deb1dd11d58d9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a24dfc2b679a5fdd0f3deb1dd11d58d9e">getFluxes</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_flux, const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_sol) const final</td></tr>
 <tr class="memdesc:a24dfc2b679a5fdd0f3deb1dd11d58d9e inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guard overload that aborts if called (cell-centered flux extraction requires per-direction face arrays).  <br /></td></tr>
-<tr class="memitem:ae96c2381214550fc17f99eeac401eeee inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_ae96c2381214550fc17f99eeac401eeee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#ae96c2381214550fc17f99eeac401eeee">applyInhomogNeumannTerm</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs) const final</td></tr>
-<tr class="memdesc:ae96c2381214550fc17f99eeac401eeee inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply stored Neumann data to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a07db24b3d759e72c01e39d4d44568920 inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a07db24b3d759e72c01e39d4d44568920"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a07db24b3d759e72c01e39d4d44568920">addInhomogNeumannFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> *, 3 &gt; &amp;grad, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> const &amp;sol, bool mult_bcoef) const final</td></tr>
 <tr class="memdesc:a07db24b3d759e72c01e39d4d44568920 inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add inhomogeneous Neumann/Robin flux contributions into <code class="param">grad</code> from <code class="param">sol</code> (include <code class="param">b</code> when <code class="param">mult_bcoef</code> is true).  <br /></td></tr>
 <tr class="memitem:a78233be19743ed1432077186937f51cc inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a78233be19743ed1432077186937f51cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a78233be19743ed1432077186937f51cc">applyOverset</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs) const override</td></tr>
@@ -402,6 +410,9 @@ Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a566f171eb405174c2eea99667a76cdb1" id="r_a566f171eb405174c2eea99667a76cdb1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a566f171eb405174c2eea99667a76cdb1">isEBDirichlet</a> () const noexcept</td></tr>
+<tr class="memitem:a73c6d532709ad91e23d1ce64bd27627c" id="r_a73c6d532709ad91e23d1ce64bd27627c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73c6d532709ad91e23d1ce64bd27627c">isEBInhomogNeumann</a> () const noexcept</td></tr>
+<tr class="memitem:a67d6887f1186f8d3924505d5b38c99b9" id="r_a67d6887f1186f8d3924505d5b38c99b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67d6887f1186f8d3924505d5b38c99b9">checkEBBC</a> () const</td></tr>
+<tr class="memdesc:a67d6887f1186f8d3924505d5b38c99b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort if the EB boundary conditions are inconsistent (mixed, or missing on a level).  <br /></td></tr>
 <tr class="memitem:a55ed8c27b04966126b3bd76c92735dbf" id="r_a55ed8c27b04966126b3bd76c92735dbf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55ed8c27b04966126b3bd76c92735dbf">averageDownCoeffs</a> ()</td></tr>
 <tr class="memdesc:a55ed8c27b04966126b3bd76c92735dbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average coefficients down across all AMR and MG levels.  <br /></td></tr>
 <tr class="memitem:a58e690ac437affccf2411530ffaebde6" id="r_a58e690ac437affccf2411530ffaebde6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58e690ac437affccf2411530ffaebde6">averageDownEBPhi</a> ()</td></tr>
@@ -473,6 +484,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a820de6c415b8f6911cf96c94788cb102" id="r_a820de6c415b8f6911cf96c94788cb102"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a820de6c415b8f6911cf96c94788cb102">m_cc_mask</a></td></tr>
 <tr class="memitem:a25296274131127e2be522bd86b57be2c" id="r_a25296274131127e2be522bd86b57be2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25296274131127e2be522bd86b57be2c">m_eb_phi</a></td></tr>
 <tr class="memitem:a1644cbea6bac7ad1b9ae4a039cf96cc4" id="r_a1644cbea6bac7ad1b9ae4a039cf96cc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1644cbea6bac7ad1b9ae4a039cf96cc4">m_eb_b_coeffs</a></td></tr>
+<tr class="memitem:a9844471fa49ec0b4494cf75f2e809830" id="r_a9844471fa49ec0b4494cf75f2e809830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9844471fa49ec0b4494cf75f2e809830">m_eb_neumann_flux</a></td></tr>
+<tr class="memdesc:a9844471fa49ec0b4494cf75f2e809830"><td class="mdescLeft">&#160;</td><td class="mdescRight">b_EB times the normal derivative on the EB, for inhomogeneous Neumann.  <br /></td></tr>
 <tr class="memitem:a69f0aa528f3437aed6e5fbc26d3f1820" id="r_a69f0aa528f3437aed6e5fbc26d3f1820"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69f0aa528f3437aed6e5fbc26d3f1820">m_is_singular</a></td></tr>
 <tr class="memitem:a11297b15320727df4d9e32d3b8085c06" id="r_a11297b15320727df4d9e32d3b8085c06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11297b15320727df4d9e32d3b8085c06">m_is_eb_inhomog</a></td></tr>
 <tr class="memitem:ac54fb55b9157acc54a4c5c8ad9b0a19b" id="r_ac54fb55b9157acc54a4c5c8ad9b0a19b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="structamrex_1_1TagVector.html">TagVector</a>&lt; <a class="el" href="structamrex_1_1MLMGABCEBTag.html">MLMGABCEBTag</a>&lt; <a class="el" href="classamrex_1_1MLCellABecLapT.html#a7294b2967cfff2e5dd03e746871646ec">RT</a> &gt; &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac54fb55b9157acc54a4c5c8ad9b0a19b">m_eb_bc_tags</a></td></tr>
@@ -888,6 +901,39 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="ab9921e794ae434d4b7646815279ed2ff" name="ab9921e794ae434d4b7646815279ed2ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9921e794ae434d4b7646815279ed2ff">&#9670;&#160;</a></span>applyInhomogNeumannTerm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::applyInhomogNeumannTerm </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add the inhomogeneous Neumann terms (domain and EB) to the RHS <code class="param">rhs</code> on AMR level <code class="param">amrlev</code>. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLCellABecLapT.html#a2489f8566cc504e57ae596467c86871d">amrex::MLCellABecLapT&lt; MultiFab &gt;</a>.</p>
+
+</div>
+</div>
 <a id="a34fe193220c2ce5e6f1e2e3382bc005b" name="a34fe193220c2ce5e6f1e2e3382bc005b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a34fe193220c2ce5e6f1e2e3382bc005b">&#9670;&#160;</a></span>applyRobinBCTermsCoeffs()</h2>
 
@@ -1064,6 +1110,33 @@ Additional Inherited Members</h2></td></tr>
 <p>Average solution/RHS from fine AMR levels into (<code class="param">camrlev</code>) storage. </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLCellLinOpT.html#a116deee661b635f1872ac7eded5f28a7">amrex::MLCellLinOpT&lt; MultiFab &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a67d6887f1186f8d3924505d5b38c99b9" name="a67d6887f1186f8d3924505d5b38c99b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67d6887f1186f8d3924505d5b38c99b9">&#9670;&#160;</a></span>checkEBBC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::checkEBBC </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Abort if the EB boundary conditions are inconsistent (mixed, or missing on a level). </p>
 
 </div>
 </div>
@@ -1703,6 +1776,31 @@ Additional Inherited Members</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool amrex::MLEBABecLap::isEBDirichlet </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a73c6d532709ad91e23d1ce64bd27627c" name="a73c6d532709ad91e23d1ce64bd27627c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73c6d532709ad91e23d1ce64bd27627c">&#9670;&#160;</a></span>isEBInhomogNeumann()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLEBABecLap::isEBInhomogNeumann </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -2401,6 +2499,149 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="ae89df8bb316a9b7745eadc6b6c88a911" name="ae89df8bb316a9b7745eadc6b6c88a911"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae89df8bb316a9b7745eadc6b6c88a911">&#9670;&#160;</a></span>setEBNeumann() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::setEBNeumann </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dphidn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Specify inhomogeneous Neumann data on EB faces. </p>
+<p>The EB carries the condition dphi/dn = g, where n is the unit normal pointing out of the fluid region and into the embedded body. The flux through the EB face is then -beta*b_EB*g, which is what <a class="el" href="#a5bc7b648df895d5ff5402e2ddcf9605c" title="Extract EB face fluxes.">getEBFluxes()</a> returns (without the scalar beta). Without this call, the EB is homogeneous Neumann (g = 0).</p>
+<p>Call this on every AMR level. It cannot be combined with <a class="el" href="#a780796d3dee5dfa89cba56c05383868d" title="Specify Dirichlet values on EB faces using phi.">setEBDirichlet()</a> or <a class="el" href="#a9acab9bf4580bb611d63434f8e2daeed" title="Mark EB faces as homogeneous Dirichlet (phi=0) with optional coefficients.">setEBHomogDirichlet()</a>. If no other boundary condition fixes the solution, the problem is singular and the solver removes the incompatible part of the right-hand side, which now includes the EB flux, as with inhomogeneous Neumann conditions on the domain boundary.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amrlev</td><td>AMR level index. </td></tr>
+    <tr><td class="paramname">dphidn</td><td>Normal derivative g at the EB face centroids, one component per solution component. It must have the level's <a class="el" href="classamrex_1_1BoxArray.html" title="Reference-counted collection of Boxes.">BoxArray</a> and <a class="el" href="classamrex_1_1DistributionMapping.html" title="Calculates the distribution of FABs to MPI processes.">DistributionMapping</a>. </td></tr>
+    <tr><td class="paramname">beta</td><td>Coefficient b_EB at the EB face centroids, with one or <a class="el" href="#ac8592f1eb3bbc7a07f14a286f4de37db" title="Return number of components.">getNComp()</a> components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8506046913c6f13ea76703fc04b1865f" name="a8506046913c6f13ea76703fc04b1865f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8506046913c6f13ea76703fc04b1865f">&#9670;&#160;</a></span>setEBNeumann() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::setEBNeumann </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dphidn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a></td>          <td class="paramname"><span class="paramname"><em>beta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Specify inhomogeneous Neumann data on EB faces. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amrlev</td><td>AMR level index. </td></tr>
+    <tr><td class="paramname">dphidn</td><td>Normal derivative at the EB face centroids (see above). </td></tr>
+    <tr><td class="paramname">beta</td><td>Single scalar coefficient applied to every EB face. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a657b3d0e582e46549b999651ead4939f" name="a657b3d0e582e46549b999651ead4939f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a657b3d0e582e46549b999651ead4939f">&#9670;&#160;</a></span>setEBNeumann() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::setEBNeumann </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dphidn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Specify inhomogeneous Neumann data on EB faces. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amrlev</td><td>AMR level index. </td></tr>
+    <tr><td class="paramname">dphidn</td><td>Normal derivative at the EB face centroids (see above). </td></tr>
+    <tr><td class="paramname">beta</td><td>Per-component scalar coefficients. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af454cb3f9e0345f4d870d9d1123826cd" name="af454cb3f9e0345f4d870d9d1123826cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af454cb3f9e0345f4d870d9d1123826cd">&#9670;&#160;</a></span>setEBNeumannImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::setEBNeumannImpl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dphidn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> *</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> const *</td>          <td class="paramname"><span class="paramname"><em>beta_vals</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Store b_EB * dphidn; <code class="param">beta</code>, or <code class="param">beta_vals</code> (one per component, device memory) if it is null. </p>
+
+</div>
+</div>
 <a id="a1b6b64134bb5a73a43da2d2aaefbbf53" name="a1b6b64134bb5a73a43da2d2aaefbbf53"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1b6b64134bb5a73a43da2d2aaefbbf53">&#9670;&#160;</a></span>setPhiOnCentroid()</h2>
 
@@ -2695,6 +2936,30 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9844471fa49ec0b4494cf75f2e809830" name="a9844471fa49ec0b4494cf75f2e809830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9844471fa49ec0b4494cf75f2e809830">&#9670;&#160;</a></span>m_eb_neumann_flux</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt;std::unique_ptr&lt;<a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a>&gt; &gt; amrex::MLEBABecLap::m_eb_neumann_flux</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>b_EB times the normal derivative on the EB, for inhomogeneous Neumann. </p>
 
 </div>
 </div>

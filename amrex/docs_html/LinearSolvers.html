@@ -647,8 +647,9 @@ before calling <code class="code highlight cpp c++ docutils literal highlight-c+
 <h1>Embedded Boundaries<a class="headerlink" href="#embedded-boundaries" title="Link to this heading"></a></h1>
 <p>AMReX supports multi-level solvers for use with embedded boundaries.
 These include
-1) cell-centered solvers with homogeneous Neumann, homogeneous Dirichlet,
-or inhomogeneous Dirichlet boundary conditions on the EB faces, and
+1) cell-centered solvers with homogeneous Neumann, inhomogeneous Neumann,
+homogeneous Dirichlet, or inhomogeneous Dirichlet boundary conditions on
+the EB faces, and
 2) nodal solvers with homogeneous Neumann boundary conditions,
 or inflow velocity conditions on the EB faces.</p>
 <p>To use a cell-centered solver with EB, one builds a linear operator
@@ -679,6 +680,21 @@ located at the EB surface centroid.</p>
 and coeff again is a real number
 or a MultiFab holding the coefficient of the gradient at each cell with an EB face,
 i.e., <span class="math notranslate nohighlight">\(\beta\)</span> in equation <a class="reference internal" href="LinearSolvers_Chapter.html#equation-eqn-abeclap">(1)</a> located at the EB surface centroid.</p>
+<p>To set inhomogeneous Neumann boundary conditions, call</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ml_ebabeclap</span><span class="o">-&gt;</span><span class="n">setEBNeumann</span><span class="p">(</span><span class="n">lev</span><span class="p">,</span><span class="w"> </span><span class="n">dphidn_on_eb</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>where dphidn_on_eb is the MultiFab holding the normal derivative
+<span class="math notranslate nohighlight">\(\partial\phi/\partial n\)</span> at the EB surface centroid of every cut cell,
+with <span class="math notranslate nohighlight">\(n\)</span> the unit normal pointing out of the fluid and into the body,
+and coeff is as above. The EB flux is then <span class="math notranslate nohighlight">\(-\beta\,\partial\phi/\partial n\)</span>.
+Call it on every AMR level; it cannot be combined with
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setEBDirichlet</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setEBHomogDirichlet</span></code>.
+The prescribed flux is added to the right-hand side before the solve, so if
+the problem is singular (no Dirichlet boundary and no <span class="math notranslate nohighlight">\(a\)</span> term) the
+solver makes it solvable with the EB flux included, as it does for
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">LinOpBCType</span><span class="o">::</span><span class="n">inhomogNeumann</span></code> on the domain boundary.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getEBFluxes</span></code> returns <span class="math notranslate nohighlight">\(-\beta\,\partial\phi/\partial n\)</span> (without the scalar <span class="math notranslate nohighlight">\(B\)</span>).</p>
 <p>Currently there are options to define the face-based coefficients on
 face centers vs face centroids, and to interpret the solution variable
 as being defined on cell centers vs cell centroids.</p>

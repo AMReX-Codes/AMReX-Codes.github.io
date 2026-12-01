@@ -135,7 +135,10 @@ trap floating-point exceptions in an optimized clang build, also compile with
 <code class="docutils literal notranslate"><span class="pre">-ffp-exception-behavior=maytrap</span></code>. The CMake options <code class="docutils literal notranslate"><span class="pre">AMReX_FPE=ON</span></code> and
 <code class="docutils literal notranslate"><span class="pre">AMReX_TESTING=ON</span></code> and the GNU Make options <code class="docutils literal notranslate"><span class="pre">DEBUG=TRUE</span></code> and <code class="docutils literal notranslate"><span class="pre">TEST=TRUE</span></code>
 add it for clang. Because the flag limits optimizations, these builds are
-meant for debugging, not production runs. GCC does not need this. To trap the
+meant for debugging, not production runs. Optimized GCC builds make the same
+assumption with <code class="docutils literal notranslate"><span class="pre">-fno-trapping-math</span></code>, so that, e.g., guarded divisions
+vectorize. The same options leave it out, so use one of them to trap
+floating-point exceptions in an optimized GCC build. To trap the
 use of uninitialized values, AMReX also initializes <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code>s in
 <code class="docutils literal notranslate"><span class="pre">MultiFab</span></code>s and arrays allocated by <code class="docutils literal notranslate"><span class="pre">bl_allocate</span></code> to signaling NaNs when it is compiled
 with <code class="docutils literal notranslate"><span class="pre">TEST=TRUE</span></code> or <code class="docutils literal notranslate"><span class="pre">DEBUG=TRUE</span></code> in GNU make, or with <code class="docutils literal notranslate"><span class="pre">-DCMAKE_BUILD_TYPE=Debug</span></code> in CMake.

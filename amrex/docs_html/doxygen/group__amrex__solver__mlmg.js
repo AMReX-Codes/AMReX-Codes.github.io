@@ -63,7 +63,7 @@ var group__amrex__solver__mlmg =
       [ "MLCellABecLapT", "classamrex_1_1MLCellABecLapT.html#a241cb451732d5ad6ab42c46ad4e1f597", null ],
       [ "MLCellABecLapT", "classamrex_1_1MLCellABecLapT.html#a5f871352ed5f3af819701d945c2de871", null ],
       [ "addInhomogNeumannFlux", "classamrex_1_1MLCellABecLapT.html#a07db24b3d759e72c01e39d4d44568920", null ],
-      [ "applyInhomogNeumannTerm", "classamrex_1_1MLCellABecLapT.html#ae96c2381214550fc17f99eeac401eeee", null ],
+      [ "applyInhomogNeumannTerm", "classamrex_1_1MLCellABecLapT.html#a2489f8566cc504e57ae596467c86871d", null ],
       [ "applyOverset", "classamrex_1_1MLCellABecLapT.html#a78233be19743ed1432077186937f51cc", null ],
       [ "define", "classamrex_1_1MLCellABecLapT.html#aa597fe7d39f7a3049fefccff91ddb693", null ],
       [ "define", "classamrex_1_1MLCellABecLapT.html#acdef494a31a555b648c2eae8cdd8cbb9", null ],

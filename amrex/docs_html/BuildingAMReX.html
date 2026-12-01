@@ -285,7 +285,9 @@ If enabled, the library path at link time will be saved as a
 When disabled, dynamic library paths could be provided via <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">LD_LIBRARY_PATH</span></code>
 hints at runtime.</p>
 <p>Unless <code class="docutils literal notranslate"><span class="pre">USE_MATH_ERRNO</span></code> is <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, non-debug GCC and Clang builds use
-<code class="docutils literal notranslate"><span class="pre">-fno-math-errno</span></code> for AMReX and the application, making math functions faster.</p>
+<code class="docutils literal notranslate"><span class="pre">-fno-math-errno</span></code> for AMReX and the application, making math functions faster.
+Unless <code class="docutils literal notranslate"><span class="pre">TEST</span></code> is <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, non-debug GCC builds also use <code class="docutils literal notranslate"><span class="pre">-fno-trapping-math</span></code>,
+see <a class="reference internal" href="Debugging.html#sec-basics-debugging"><span class="std std-ref">Debugging</span></a>.</p>
 <p>For GCC and Clang, the variable <code class="docutils literal notranslate"><span class="pre">WARN_ALL</span></code> controls the compiler’s warning options.  There is
 also a make variable <code class="docutils literal notranslate"><span class="pre">WARN_ERROR</span></code> (with default of <code class="docutils literal notranslate"><span class="pre">FALSE</span></code>) to turn warnings into errors.</p>
 <p>When <code class="docutils literal notranslate"><span class="pre">USE_CUDA</span></code> is <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, the make system will try to detect what CUDA
@@ -1095,7 +1097,8 @@ More details on <code class="docutils literal notranslate"><span class="pre">fin
 <p>We do not officially support AMReX on Windows, and many of us do not have access to any Windows
 machines.  However, we believe there are no fundamental issues for it to work on Windows.</p>
 <p>(1) AMReX mostly uses standard C++20.
-We run continuous integration tests on Windows with MSVC and Clang compilers.</p>
+We run continuous integration tests on Windows with MSVC and Clang compilers on x64,
+and with MSVC on ARM64.</p>
 <p>(2) We use POSIX signal handling when floating-point exceptions, segmentation faults, etc. happen.
 This capability is not supported on Windows.</p>
 <p>(3) Memory profiling is an optional feature in AMReX that is not enabled by default.  It reads

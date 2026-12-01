@@ -197,6 +197,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_managed_arena_defragmentation"><code class="docutils literal notranslate"><span class="pre">amrex.the_managed_arena_defragmentation</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_pinned_arena_defragmentation"><code class="docutils literal notranslate"><span class="pre">amrex.the_pinned_arena_defragmentation</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_comms_arena_defragmentation"><code class="docutils literal notranslate"><span class="pre">amrex.the_comms_arena_defragmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#amrex.use_separate_comms_arena"><code class="docutils literal notranslate"><span class="pre">amrex.use_separate_comms_arena</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_arena_is_managed"><code class="docutils literal notranslate"><span class="pre">amrex.the_arena_is_managed</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.abort_on_out_of_gpu_memory"><code class="docutils literal notranslate"><span class="pre">amrex.abort_on_out_of_gpu_memory</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.mf.alloc_single_chunk"><code class="docutils literal notranslate"><span class="pre">amrex.mf.alloc_single_chunk</span></code></a></li>
@@ -1379,7 +1380,9 @@ device memory by default.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="amrex.the_comms_arena_init_size">
 <span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">the_comms_arena_init_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">long</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8388608</span> <span class="pre">[8</span> <span class="pre">MB]</span></span><a class="headerlink" href="#amrex.the_comms_arena_init_size" title="Link to this definition"></a></dt>
-<dd><p>This controls the MPI communication memory arena’s initial size in bytes.</p>
+<dd><p>This controls the MPI communication memory arena’s initial size in bytes.
+In GPU runs with GPU-aware MPI, it has no effect unless
+<a class="reference internal" href="#amrex.use_separate_comms_arena" title="amrex.use_separate_comms_arena"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.use_separate_comms_arena</span></code></a> is true.</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1415,9 +1418,10 @@ reach this threshold, the arena first returns its unused memory to the
 system. A smaller value lowers the memory kept by the arena.</p>
 <p>In GPU runs without GPU-aware MPI, MPI buffers come from the pinned arena,
 and <a class="reference internal" href="#amrex.the_pinned_arena_release_threshold" title="amrex.the_pinned_arena_release_threshold"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.the_pinned_arena_release_threshold</span></code></a> applies instead.
-In GPU runs with GPU-aware MPI and managed memory for the main arena, they
-may come from the device arena, and then
-<a class="reference internal" href="#amrex.the_device_arena_release_threshold" title="amrex.the_device_arena_release_threshold"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.the_device_arena_release_threshold</span></code></a> applies.</p>
+In GPU runs with GPU-aware MPI, this applies only if
+<a class="reference internal" href="#amrex.use_separate_comms_arena" title="amrex.use_separate_comms_arena"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.use_separate_comms_arena</span></code></a> is true. Otherwise, MPI buffers
+come from the main arena (or the device arena if the main arena is
+managed), and that arena’s release threshold applies instead.</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1446,9 +1450,28 @@ may come from the device arena, and then
 
 <dl class="py data">
 <dt class="sig sig-object py" id="amrex.the_comms_arena_defragmentation">
-<span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">the_comms_arena_defragmentation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[build</span> <span class="pre">dependent]</span></span><a class="headerlink" href="#amrex.the_comms_arena_defragmentation" title="Link to this definition"></a></dt>
-<dd><p>This controls the defragmentation behavior of the communication arena. The default is
-false for HIP builds and true for others.</p>
+<span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">the_comms_arena_defragmentation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">true</span></span><a class="headerlink" href="#amrex.the_comms_arena_defragmentation" title="Link to this definition"></a></dt>
+<dd><p>This controls the defragmentation behavior of the communication arena.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="amrex.use_separate_comms_arena">
+<span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">use_separate_comms_arena</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">false</span></span><a class="headerlink" href="#amrex.use_separate_comms_arena" title="Link to this definition"></a></dt>
+<dd><p>This is only relevant for GPU runs with GPU-aware MPI. When true, AMReX
+keeps MPI communication buffers in a separate device memory arena. When
+false, the buffers come from the main arena, or from the device arena if
+<a class="reference internal" href="#amrex.the_arena_is_managed" title="amrex.the_arena_is_managed"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.the_arena_is_managed</span></code></a> is true.</p>
+<p>A separate arena is not recommended. With HPE Cray MPICH on AMD GPUs, it
+may lead to GPU memory access faults inside MPI calls in long runs. If you
+use it in HIP builds, consider also setting
+<a class="reference internal" href="#amrex.the_comms_arena_init_size" title="amrex.the_comms_arena_init_size"><code class="xref py py-data docutils literal notranslate"><span class="pre">amrex.the_comms_arena_init_size</span></code></a> to a relatively large value
+(e.g., <code class="docutils literal notranslate"><span class="pre">1e9</span></code>) so that the arena rarely needs to grow.</p>
+<p>Without a separate arena, CUDA runs may pay a one-time cost of up to a
+few seconds the first time MPI communicates between GPUs on the same
+node, so the first time step can be much slower than later ones. Codes
+with particles already pay this cost, because particle communication
+uses the main arena by default. When you measure performance, exclude
+this one-time cost, for example by timing later steps separately.</p>
 </dd></dl>
 
 <dl class="py data">
