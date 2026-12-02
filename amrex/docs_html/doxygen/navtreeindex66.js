@@ -1,5 +1,7 @@
 var NAVTREEINDEX66 =
 {
+"structamrex_1_1FabDataType_3_01T_01_4.html":[4,0,0,124],
+"structamrex_1_1FabDataType_3_01T_01_4.html#a42ccd771c86fbecebebc3f0df7501a7f":[2,0,0,152,3],
 "structamrex_1_1FabDataType_3_01T_01_4.html#a42ccd771c86fbecebebc3f0df7501a7f":[4,0,0,124,3],
 "structamrex_1_1FabDataType_3_01T_01_4.html#a88ed81c85486f0f706dc96fdad224081":[2,0,0,152,0],
 "structamrex_1_1FabDataType_3_01T_01_4.html#a88ed81c85486f0f706dc96fdad224081":[4,0,0,124,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX66 =
 "structamrex_1_1Gpu_1_1ExecutionConfig.html#aac93b82b3c746e0c6183e801898b3271":[4,0,0,1,20,1],
 "structamrex_1_1Gpu_1_1ExecutionConfig.html#abe1e6e1f5ba30f2630030521cd1f2a2f":[2,0,0,6,21,0],
 "structamrex_1_1Gpu_1_1ExecutionConfig.html#abe1e6e1f5ba30f2630030521cd1f2a2f":[4,0,0,1,20,0],
-"structamrex_1_1Gpu_1_1ExecutionConfig.html#aec6fe7611547a4813a4f2d79d341675a":[2,0,0,6,21,7],
-"structamrex_1_1Gpu_1_1ExecutionConfig.html#aec6fe7611547a4813a4f2d79d341675a":[4,0,0,1,20,7],
-"structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html":[2,0,0,6,17]
+"structamrex_1_1Gpu_1_1ExecutionConfig.html#aec6fe7611547a4813a4f2d79d341675a":[2,0,0,6,21,7]
 };

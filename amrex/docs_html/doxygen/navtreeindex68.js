@@ -1,5 +1,7 @@
 var NAVTREEINDEX68 =
 {
+"structamrex_1_1IntegratorOps_3_01T_01_4.html#ae2307877d1080d1da20a584e4563bf70":[4,0,0,181,7],
+"structamrex_1_1IsAddAssignable.html":[2,0,0,299],
 "structamrex_1_1IsAddAssignable.html":[4,0,0,271],
 "structamrex_1_1IsAddAssignable_3_01T_00_01std_1_1void__t_3_01decltype_07std_1_1declval_3_01T_01_7db52e59378635f71f087c923eca3035.html":[2,0,0,300],
 "structamrex_1_1IsAddAssignable_3_01T_00_01std_1_1void__t_3_01decltype_07std_1_1declval_3_01T_01_7db52e59378635f71f087c923eca3035.html":[4,0,0,272],
@@ -247,7 +249,5 @@ var NAVTREEINDEX68 =
 "structamrex_1_1MC_1_1Triangle.html#a2f6fa1e4951e4fefd9036a229da3f7dc":[4,0,0,12,1,0],
 "structamrex_1_1MC_1_1Triangle.html#a42159f9107a87e28b7547023c62731b7":[2,0,0,34,1,2],
 "structamrex_1_1MC_1_1Triangle.html#a42159f9107a87e28b7547023c62731b7":[4,0,0,12,1,2],
-"structamrex_1_1MC_1_1Triangle.html#a53460870995f979a613227a676c73c6e":[2,0,0,34,1,4],
-"structamrex_1_1MC_1_1Triangle.html#a53460870995f979a613227a676c73c6e":[4,0,0,12,1,4],
-"structamrex_1_1MC_1_1Triangle.html#a760cc3005794082be94b3b457790f935":[2,0,0,34,1,3]
+"structamrex_1_1MC_1_1Triangle.html#a53460870995f979a613227a676c73c6e":[2,0,0,34,1,4]
 };

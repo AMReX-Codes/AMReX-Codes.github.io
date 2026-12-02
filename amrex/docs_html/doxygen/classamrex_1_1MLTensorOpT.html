@@ -193,6 +193,8 @@ requires (std::is_convertible_v&lt;typename AMF::value_type, typename MF::value_
 <tr class="memdesc:adb0da42f336f6414cc7161639423d081"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience helper for the coarsest level singularity flag.  <br /></td></tr>
 <tr class="memitem:a50e7fba6db8e0459e287a92210a3e31b" id="r_a50e7fba6db8e0459e287a92210a3e31b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50e7fba6db8e0459e287a92210a3e31b">apply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;out, MF &amp;in, <a class="el" href="#ac09ab647d8a846c4fac6f780a885897e">BCMode</a> bc_mode, <a class="el" href="#abe5e364b1fd56b048cf0ab32b43f4fa1">StateMode</a> s_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry=nullptr) const final</td></tr>
 <tr class="memdesc:a50e7fba6db8e0459e287a92210a3e31b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the tensor operator on AMR level <code class="param">amrlev</code> / MG level <code class="param">mglev</code>.  <br /></td></tr>
+<tr class="memitem:af669ab834efd13a800f381e4d0e518ae" id="r_af669ab834efd13a800f381e4d0e518ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af669ab834efd13a800f381e4d0e518ae">smooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs, bool skip_fillboundary, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> niter) const final</td></tr>
+<tr class="memdesc:af669ab834efd13a800f381e4d0e518ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth with the scalar smoother of <a class="el" href="group__amrex__solver__mlmg.html#ga8fa5f5f75c7efc3ebccc3b680cdf8ce8">MLABecLaplacian</a>, which only needs the face ghost cells.  <br /></td></tr>
 <tr class="memitem:abf22315691bcab6f70042f27be16a699" id="r_abf22315691bcab6f70042f27be16a699"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf22315691bcab6f70042f27be16a699">compFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; MF *, 3 &gt; &amp;fluxes, MF &amp;sol, <a class="el" href="#a04cd737be358471ffac373706f92b9fa">Location</a> loc) const override</td></tr>
 <tr class="memdesc:abf22315691bcab6f70042f27be16a699"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble viscous fluxes on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a32d939e164718d2746d1e6550e955ec9" id="r_a32d939e164718d2746d1e6550e955ec9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32d939e164718d2746d1e6550e955ec9">compVelGrad</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; MF *, 3 &gt; &amp;fluxes, MF &amp;sol, <a class="el" href="#a04cd737be358471ffac373706f92b9fa">Location</a> loc) const</td></tr>
@@ -341,8 +343,6 @@ requires (!std::same_as&lt;MF,AMF&gt;)</td></tr>
 <tr class="memdesc:ae4108ba43d2b66494dd56578879a29a9 inherit pub_methods_classamrex_1_1MLCellLinOpT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prolong AMR-level data during FMG initialization.  <br /></td></tr>
 <tr class="memitem:a116deee661b635f1872ac7eded5f28a7 inherit pub_methods_classamrex_1_1MLCellLinOpT" id="r_a116deee661b635f1872ac7eded5f28a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellLinOpT.html#a116deee661b635f1872ac7eded5f28a7">averageDownSolutionRHS</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> camrlev, MF &amp;crse_sol, MF &amp;crse_rhs, const MF &amp;fine_sol, const MF &amp;fine_rhs) override</td></tr>
 <tr class="memdesc:a116deee661b635f1872ac7eded5f28a7 inherit pub_methods_classamrex_1_1MLCellLinOpT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average fine solution/RHS onto the next coarser AMR level.  <br /></td></tr>
-<tr class="memitem:a133ab3dba06ba405a2fae618f377e170 inherit pub_methods_classamrex_1_1MLCellLinOpT" id="r_a133ab3dba06ba405a2fae618f377e170"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellLinOpT.html#a133ab3dba06ba405a2fae618f377e170">smooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs, bool skip_fillboundary, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> niter) const override</td></tr>
-<tr class="memdesc:a133ab3dba06ba405a2fae618f377e170 inherit pub_methods_classamrex_1_1MLCellLinOpT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform <span class="tt">niter</span> smoothing iterations on the supplied residual equation.  <br /></td></tr>
 <tr class="memitem:ad6684ea6b055170aad353ee9a4dcc316 inherit pub_methods_classamrex_1_1MLCellLinOpT" id="r_ad6684ea6b055170aad353ee9a4dcc316"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellLinOpT.html#ad6684ea6b055170aad353ee9a4dcc316">solutionResidual</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;resid, MF &amp;x, const MF &amp;b, const MF *crse_bcdata=nullptr) override</td></tr>
 <tr class="memdesc:ad6684ea6b055170aad353ee9a4dcc316 inherit pub_methods_classamrex_1_1MLCellLinOpT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the residual <span class="tt">resid = b - A(x)</span> using solution boundary data.  <br /></td></tr>
 <tr class="memitem:acfbbd0bc16c6143b970276cb3db30a03 inherit pub_methods_classamrex_1_1MLCellLinOpT" id="r_acfbbd0bc16c6143b970276cb3db30a03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellLinOpT.html#acfbbd0bc16c6143b970276cb3db30a03">prepareForFluxes</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const MF *crse_bcdata=nullptr) override</td></tr>
@@ -1818,6 +1818,61 @@ template&lt;typename MF&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="af669ab834efd13a800f381e4d0e518ae" name="af669ab834efd13a800f381e4d0e518ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af669ab834efd13a800f381e4d0e518ae">&#9670;&#160;</a></span>smooth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLTensorOpT.html">amrex::MLTensorOpT</a>&lt; MF &gt;::smooth </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>mglev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>sol</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MF &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>skip_fillboundary</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>niter</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Smooth with the scalar smoother of <a class="el" href="group__amrex__solver__mlmg.html#ga8fa5f5f75c7efc3ebccc3b680cdf8ce8">MLABecLaplacian</a>, which only needs the face ghost cells. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLCellLinOpT.html#a133ab3dba06ba405a2fae618f377e170">amrex::MLCellLinOpT&lt; MF &gt;</a>.</p>
 
 </div>
 </div>

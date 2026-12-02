@@ -1,5 +1,7 @@
 var NAVTREEINDEX44 =
 {
+"classamrex_1_1PlotFileDataImpl.html#ad35d8f1509165e1b3a374f467be8529d":[4,0,0,206,21],
+"classamrex_1_1PlotFileDataImpl.html#af2a7f57c4c0eba9dbf8e38dd84572eb2":[2,0,0,234,9],
 "classamrex_1_1PlotFileDataImpl.html#af2a7f57c4c0eba9dbf8e38dd84572eb2":[4,0,0,206,9],
 "classamrex_1_1PlotFileDataImpl.html#af9545fa8a59df40d71163d3648440665":[2,0,0,234,10],
 "classamrex_1_1PlotFileDataImpl.html#af9545fa8a59df40d71163d3648440665":[4,0,0,206,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX44 =
 "classamrex_1_1ReduceData.html#ae76a0d3958366cbcd739d85648a6701b":[1,7,5,9],
 "classamrex_1_1ReduceData.html#aeee26c66dbe6bda07476f5f1997ac833":[1,7,5,4],
 "classamrex_1_1ReduceData.html#af9d4fe0e27411855af7fc9f1c5da7f14":[1,7,5,13],
-"classamrex_1_1ReduceOps.html":[1,7,6],
-"classamrex_1_1ReduceOps.html#a051953d4044e74e9a507ca2dd23d561a":[1,7,6,1],
-"classamrex_1_1ReduceOps.html#a05d9d8beb406be38812442c318e5d434":[1,7,6,5]
+"classamrex_1_1ReduceOps.html":[1,7,6]
 };
