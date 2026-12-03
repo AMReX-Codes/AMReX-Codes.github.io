@@ -1,10 +1,12 @@
 var group__amrex__solver__mlmg =
 [
     [ "amrex::MLABecLaplacianT&lt; MF &gt;", "classamrex_1_1MLABecLaplacianT.html", [
+      [ "BCMode", "classamrex_1_1MLABecLaplacianT.html#a73023abfb8a01b1411c88641ecb1ecb5", null ],
       [ "BCType", "classamrex_1_1MLABecLaplacianT.html#a2ad4b24859222a5dc0a6e68b4f63f2d4", null ],
       [ "FAB", "classamrex_1_1MLABecLaplacianT.html#a3bb997a55fd71a5bb98769faff3a40e2", null ],
       [ "Location", "classamrex_1_1MLABecLaplacianT.html#aed1bdc13923f234ac4e4c6425210db69", null ],
       [ "RT", "classamrex_1_1MLABecLaplacianT.html#a5709a608f0c8d3f1bab91ff0ab584d2b", null ],
+      [ "StateMode", "classamrex_1_1MLABecLaplacianT.html#a3b6cf99a8db76e1d8c5388b144089212", null ],
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#aea3792c445ead80060a95cd955c2a449", null ],
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#ab4e68066e0f668c0272d29a86023221d", null ],
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#a71e9f511fa3a065551e46bad82c9b748", null ],
@@ -12,6 +14,7 @@ var group__amrex__solver__mlmg =
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#afc885b7be043f3de2fa34de950743987", null ],
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#acb5023f996e6910bb5bbd4dff90c2f05", null ],
       [ "applyMetricTermsCoeffs", "classamrex_1_1MLABecLaplacianT.html#adf470c2b5166676692960bdae13495d1", null ],
+      [ "applyResidual", "classamrex_1_1MLABecLaplacianT.html#a1a67319f28ace37e85afbca50f592885", null ],
       [ "applyRobinBCTermsCoeffs", "classamrex_1_1MLABecLaplacianT.html#a2bf9b621e5517b046e8ab5bef786666f", null ],
       [ "averageDownCoeffs", "classamrex_1_1MLABecLaplacianT.html#aa88b116b953af82b50e0019a4dba6448", null ],
       [ "averageDownCoeffsSameAmrLevel", "classamrex_1_1MLABecLaplacianT.html#a90683feaa6f1ff8ee3fe9fc5bff412ed", null ],
@@ -210,16 +213,19 @@ var group__amrex__solver__mlmg =
       [ "MLMGT", "classamrex_1_1MLMGT.html#ad167454adc7ef3f671c1c51aa863f5d1", null ]
     ] ],
     [ "amrex::MLPoissonT&lt; MF &gt;", "classamrex_1_1MLPoissonT.html", [
+      [ "BCMode", "classamrex_1_1MLPoissonT.html#a121998c2f5ebdfc6af3dd3935bdd3452", null ],
       [ "BCType", "classamrex_1_1MLPoissonT.html#a047885327e9a796d040945393d184d4b", null ],
       [ "FAB", "classamrex_1_1MLPoissonT.html#a7669bc7ef521da4a7dc238fbb2f45813", null ],
       [ "Location", "classamrex_1_1MLPoissonT.html#aee09d92cf1cb6a1f95ccadead11ccac4", null ],
       [ "RT", "classamrex_1_1MLPoissonT.html#a0a273ffe9d2206819c602129db225071", null ],
+      [ "StateMode", "classamrex_1_1MLPoissonT.html#a03a9a0d52276586ed533effb06e7c735", null ],
       [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#ae8bb112b8e057c31f2b2960ddbb42c57", null ],
       [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#aa704b533c4daad5126cfabe71901aeeb", null ],
       [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#a5bccc694799572e3f31b2c7862f278ea", null ],
       [ "~MLPoissonT", "classamrex_1_1MLPoissonT.html#a9778d75f4e2b618f57cd2d6df57907ae", null ],
       [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#a987b9536da690461737da64c367feabb", null ],
       [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#aa8afb7d2454430bac23626c25224e528", null ],
+      [ "applyResidual", "classamrex_1_1MLPoissonT.html#afc4059dac77bbe1d4789fc647ec9aa4d", null ],
       [ "copyNSolveSolution", "classamrex_1_1MLPoissonT.html#a38e4c472a2642a55ba84c2c3b42a8015", null ],
       [ "define", "classamrex_1_1MLPoissonT.html#aacc6210e9f4001a55db197a54b97a8ef", null ],
       [ "define", "classamrex_1_1MLPoissonT.html#af5f22af920dbd7b546cfac1567b784e8", null ],

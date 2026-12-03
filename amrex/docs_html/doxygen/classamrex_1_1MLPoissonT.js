@@ -1,15 +1,18 @@
 var classamrex_1_1MLPoissonT =
 [
+    [ "BCMode", "classamrex_1_1MLPoissonT.html#a121998c2f5ebdfc6af3dd3935bdd3452", null ],
     [ "BCType", "classamrex_1_1MLPoissonT.html#a047885327e9a796d040945393d184d4b", null ],
     [ "FAB", "classamrex_1_1MLPoissonT.html#a7669bc7ef521da4a7dc238fbb2f45813", null ],
     [ "Location", "classamrex_1_1MLPoissonT.html#aee09d92cf1cb6a1f95ccadead11ccac4", null ],
     [ "RT", "classamrex_1_1MLPoissonT.html#a0a273ffe9d2206819c602129db225071", null ],
+    [ "StateMode", "classamrex_1_1MLPoissonT.html#a03a9a0d52276586ed533effb06e7c735", null ],
     [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#ae8bb112b8e057c31f2b2960ddbb42c57", null ],
     [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#aa704b533c4daad5126cfabe71901aeeb", null ],
     [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#a5bccc694799572e3f31b2c7862f278ea", null ],
     [ "~MLPoissonT", "classamrex_1_1MLPoissonT.html#a9778d75f4e2b618f57cd2d6df57907ae", null ],
     [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#a987b9536da690461737da64c367feabb", null ],
     [ "MLPoissonT", "classamrex_1_1MLPoissonT.html#aa8afb7d2454430bac23626c25224e528", null ],
+    [ "applyResidual", "classamrex_1_1MLPoissonT.html#afc4059dac77bbe1d4789fc647ec9aa4d", null ],
     [ "copyNSolveSolution", "classamrex_1_1MLPoissonT.html#a38e4c472a2642a55ba84c2c3b42a8015", null ],
     [ "define", "classamrex_1_1MLPoissonT.html#aacc6210e9f4001a55db197a54b97a8ef", null ],
     [ "define", "classamrex_1_1MLPoissonT.html#af5f22af920dbd7b546cfac1567b784e8", null ],

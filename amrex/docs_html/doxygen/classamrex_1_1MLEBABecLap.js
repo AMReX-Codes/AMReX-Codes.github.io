@@ -9,6 +9,7 @@ var classamrex_1_1MLEBABecLap =
     [ "apply", "classamrex_1_1MLEBABecLap.html#a8e392e42b5c238124145af83776d575a", null ],
     [ "applyBC", "classamrex_1_1MLEBABecLap.html#a4bbbf7ec80f85720a9f788391d33dc0a", null ],
     [ "applyInhomogNeumannTerm", "classamrex_1_1MLEBABecLap.html#ab9921e794ae434d4b7646815279ed2ff", null ],
+    [ "applyResidual", "classamrex_1_1MLEBABecLap.html#a55a9a5f183eb4f54802d0ade8e0ac79d", null ],
     [ "applyRobinBCTermsCoeffs", "classamrex_1_1MLEBABecLap.html#a34fe193220c2ce5e6f1e2e3382bc005b", null ],
     [ "averageDownCoeffs", "classamrex_1_1MLEBABecLap.html#a55ed8c27b04966126b3bd76c92735dbf", null ],
     [ "averageDownCoeffsSameAmrLevel", "classamrex_1_1MLEBABecLap.html#ad7bbf45372a9607dcaccc85f3b6da08e", null ],

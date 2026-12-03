@@ -115,6 +115,8 @@ Public Types</h2></td></tr>
 <tr class="memitem:a3bb997a55fd71a5bb98769faff3a40e2" id="r_a3bb997a55fd71a5bb98769faff3a40e2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bb997a55fd71a5bb98769faff3a40e2">FAB</a> = typename MF::fab_type</td></tr>
 <tr class="memitem:a5709a608f0c8d3f1bab91ff0ab584d2b" id="r_a5709a608f0c8d3f1bab91ff0ab584d2b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5709a608f0c8d3f1bab91ff0ab584d2b">RT</a> = typename MF::value_type</td></tr>
 <tr class="memitem:a2ad4b24859222a5dc0a6e68b4f63f2d4" id="r_a2ad4b24859222a5dc0a6e68b4f63f2d4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ad4b24859222a5dc0a6e68b4f63f2d4">BCType</a> = <a class="el" href="namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435">LinOpBCType</a></td></tr>
+<tr class="memitem:a73023abfb8a01b1411c88641ecb1ecb5" id="r_a73023abfb8a01b1411c88641ecb1ecb5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73023abfb8a01b1411c88641ecb1ecb5">BCMode</a> = typename <a class="el" href="classamrex_1_1MLLinOpT.html">MLLinOpT</a>&lt;MF&gt;::BCMode</td></tr>
+<tr class="memitem:a3b6cf99a8db76e1d8c5388b144089212" id="r_a3b6cf99a8db76e1d8c5388b144089212"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b6cf99a8db76e1d8c5388b144089212">StateMode</a> = typename <a class="el" href="classamrex_1_1MLLinOpT.html">MLLinOpT</a>&lt;MF&gt;::StateMode</td></tr>
 <tr class="memitem:aed1bdc13923f234ac4e4c6425210db69" id="r_aed1bdc13923f234ac4e4c6425210db69"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed1bdc13923f234ac4e4c6425210db69">Location</a> = typename <a class="el" href="classamrex_1_1MLLinOpT.html">MLLinOpT</a>&lt;MF&gt;::Location</td></tr>
 <tr class="inherit_header pub_types_classamrex_1_1MLCellABecLapT"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classamrex_1_1MLCellABecLapT')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classamrex_1_1MLCellABecLapT.html">amrex::MLCellABecLapT&lt; MF &gt;</a></td></tr>
 <tr class="memitem:a9e4c8149cff8a651f45c0f5b24a0db54 inherit pub_types_classamrex_1_1MLCellABecLapT" id="r_a9e4c8149cff8a651f45c0f5b24a0db54"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a9e4c8149cff8a651f45c0f5b24a0db54">FAB</a> = typename MF::fab_type</td></tr>
@@ -186,6 +188,8 @@ requires (std::is_convertible_v&lt;T, typename MF::value_type&gt;)</td></tr>
 <tr class="memdesc:add466d8a308f474217d0b7bbf5528a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience helper for the coarsest level singularity flag.  <br /></td></tr>
 <tr class="memitem:af9734ef15b9914e58c3e22a9d4ad7288" id="r_af9734ef15b9914e58c3e22a9d4ad7288"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9734ef15b9914e58c3e22a9d4ad7288">Fapply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;out, const MF &amp;in) const override</td></tr>
 <tr class="memdesc:af9734ef15b9914e58c3e22a9d4ad7288"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the operator on (<code class="param">amrlev</code>,<code class="param">mglev</code>), storing L(<code class="param">in</code>) in <code class="param">out</code>.  <br /></td></tr>
+<tr class="memitem:a1a67319f28ace37e85afbca50f592885" id="r_a1a67319f28ace37e85afbca50f592885"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a67319f28ace37e85afbca50f592885">applyResidual</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, <a class="el" href="#a73023abfb8a01b1411c88641ecb1ecb5">BCMode</a> bc_mode, <a class="el" href="#a3b6cf99a8db76e1d8c5388b144089212">StateMode</a> s_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry=nullptr) const override</td></tr>
+<tr class="memdesc:a1a67319f28ace37e85afbca50f592885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute <span class="tt">resid = b - A(in)</span> in one pass.  <br /></td></tr>
 <tr class="memitem:ab357344b48b11e36aea446f1b54d67de" id="r_ab357344b48b11e36aea446f1b54d67de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab357344b48b11e36aea446f1b54d67de">Fsmooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> redblack) const override</td></tr>
 <tr class="memdesc:ab357344b48b11e36aea446f1b54d67de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform one smoothing pass on (<code class="param">amrlev</code>,<code class="param">mglev</code>) updating <code class="param">sol</code> against <code class="param">rhs</code>. <code class="param">redblack</code> selects the red (0) or black (1) half of the grid.  <br /></td></tr>
 <tr class="memitem:a245f41c86d0fdd8cccb34cd8c4290922" id="r_a245f41c86d0fdd8cccb34cd8c4290922"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a245f41c86d0fdd8cccb34cd8c4290922">FFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> &amp;mfi, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="#a3bb997a55fd71a5bb98769faff3a40e2">FAB</a> *, 3 &gt; &amp;flux, const <a class="el" href="#a3bb997a55fd71a5bb98769faff3a40e2">FAB</a> &amp;sol, <a class="el" href="#aed1bdc13923f234ac4e4c6425210db69">Location</a>, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> face_only=0) const override</td></tr>
@@ -585,6 +589,22 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename MF&gt;<br />
 class amrex::MLABecLaplacianT&lt; MF &gt;</div><p>(alpha * a - beta * (del dot b grad)) phi </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a73023abfb8a01b1411c88641ecb1ecb5" name="a73023abfb8a01b1411c88641ecb1ecb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73023abfb8a01b1411c88641ecb1ecb5">&#9670;&#160;</a></span>BCMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classamrex_1_1MLABecLaplacianT.html">amrex::MLABecLaplacianT</a>&lt; MF &gt;::BCMode = typename <a class="el" href="classamrex_1_1MLLinOpT.html">MLLinOpT</a>&lt;MF&gt;::BCMode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a2ad4b24859222a5dc0a6e68b4f63f2d4" name="a2ad4b24859222a5dc0a6e68b4f63f2d4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2ad4b24859222a5dc0a6e68b4f63f2d4">&#9670;&#160;</a></span>BCType</h2>
 
@@ -643,6 +663,22 @@ template&lt;typename MF&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">using <a class="el" href="classamrex_1_1MLABecLaplacianT.html">amrex::MLABecLaplacianT</a>&lt; MF &gt;::RT = typename MF::value_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3b6cf99a8db76e1d8c5388b144089212" name="a3b6cf99a8db76e1d8c5388b144089212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b6cf99a8db76e1d8c5388b144089212">&#9670;&#160;</a></span>StateMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classamrex_1_1MLABecLaplacianT.html">amrex::MLABecLaplacianT</a>&lt; MF &gt;::StateMode = typename <a class="el" href="classamrex_1_1MLLinOpT.html">MLLinOpT</a>&lt;MF&gt;::StateMode</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -874,6 +910,73 @@ template&lt;typename MF&gt; </div>
 </div><div class="memdoc">
 
 <p>Apply metric factors to the stored coefficients when solving in mapped space. </p>
+
+</div>
+</div>
+<a id="a1a67319f28ace37e85afbca50f592885" name="a1a67319f28ace37e85afbca50f592885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a67319f28ace37e85afbca50f592885">&#9670;&#160;</a></span>applyResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLABecLaplacianT.html">amrex::MLABecLaplacianT</a>&lt; MF &gt;::applyResidual </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>mglev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>resid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MF &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a73023abfb8a01b1411c88641ecb1ecb5">BCMode</a></td>          <td class="paramname"><span class="paramname"><em>bc_mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3b6cf99a8db76e1d8c5388b144089212">StateMode</a></td>          <td class="paramname"><span class="paramname"><em>s_mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *</td>          <td class="paramname"><span class="paramname"><em>bndry</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute <span class="tt">resid = b - A(in)</span> in one pass. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLCellLinOpT.html#a08d6e34974ec775805e775f6883b1e7f">amrex::MLCellLinOpT&lt; MF &gt;</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classamrex_1_1MLTensorOpT.html#ae3e1bb06b350518d340d929958bf2df8">amrex::MLTensorOpT&lt; MF &gt;</a>, and <a class="el" href="classamrex_1_1MLTensorOpT.html#ae3e1bb06b350518d340d929958bf2df8">amrex::MLTensorOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

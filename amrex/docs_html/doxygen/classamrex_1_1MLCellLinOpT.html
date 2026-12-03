@@ -174,6 +174,8 @@ requires (!std::same_as&lt;MF,AMF&gt;)</td></tr>
 <tr class="memdesc:a116deee661b635f1872ac7eded5f28a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average fine solution/RHS onto the next coarser AMR level.  <br /></td></tr>
 <tr class="memitem:a8755fe1a7a09db77e7d810dd9dfdb107" id="r_a8755fe1a7a09db77e7d810dd9dfdb107"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8755fe1a7a09db77e7d810dd9dfdb107">apply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;out, MF &amp;in, <a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a> bc_mode, <a class="el" href="#afaa558995ac0e6dace1b2539572250a7">StateMode</a> s_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry=nullptr) const override</td></tr>
 <tr class="memdesc:a8755fe1a7a09db77e7d810dd9dfdb107"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the linear operator with boundary conditions.  <br /></td></tr>
+<tr class="memitem:a08d6e34974ec775805e775f6883b1e7f" id="r_a08d6e34974ec775805e775f6883b1e7f"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08d6e34974ec775805e775f6883b1e7f">applyResidual</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, <a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a> bc_mode, <a class="el" href="#afaa558995ac0e6dace1b2539572250a7">StateMode</a> s_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry=nullptr) const</td></tr>
+<tr class="memdesc:a08d6e34974ec775805e775f6883b1e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute <span class="tt">resid = b - A(in)</span> on the valid region, with boundary conditions applied to <span class="tt">in</span> as in <a class="el" href="#a8755fe1a7a09db77e7d810dd9dfdb107" title="Apply the linear operator with boundary conditions.">apply()</a>.  <br /></td></tr>
 <tr class="memitem:a133ab3dba06ba405a2fae618f377e170" id="r_a133ab3dba06ba405a2fae618f377e170"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a133ab3dba06ba405a2fae618f377e170">smooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs, bool skip_fillboundary, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> niter) const override</td></tr>
 <tr class="memdesc:a133ab3dba06ba405a2fae618f377e170"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform <span class="tt">niter</span> smoothing iterations on the supplied residual equation.  <br /></td></tr>
 <tr class="memitem:ad6684ea6b055170aad353ee9a4dcc316" id="r_ad6684ea6b055170aad353ee9a4dcc316"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6684ea6b055170aad353ee9a4dcc316">solutionResidual</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;resid, MF &amp;x, const MF &amp;b, const MF *crse_bcdata=nullptr) override</td></tr>
@@ -957,6 +959,72 @@ template&lt;typename MF&gt; </div>
 </dl>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#af2bffb26bd7e3ee6a1cb7456f4a35d49">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a08d6e34974ec775805e775f6883b1e7f" name="a08d6e34974ec775805e775f6883b1e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08d6e34974ec775805e775f6883b1e7f">&#9670;&#160;</a></span>applyResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::applyResidual </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>mglev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>resid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MF &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a></td>          <td class="paramname"><span class="paramname"><em>bc_mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#afaa558995ac0e6dace1b2539572250a7">StateMode</a></td>          <td class="paramname"><span class="paramname"><em>s_mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *</td>          <td class="paramname"><span class="paramname"><em>bndry</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute <span class="tt">resid = b - A(in)</span> on the valid region, with boundary conditions applied to <span class="tt">in</span> as in <a class="el" href="#a8755fe1a7a09db77e7d810dd9dfdb107" title="Apply the linear operator with boundary conditions.">apply()</a>. </p>
+<p>The default calls <a class="el" href="#a8755fe1a7a09db77e7d810dd9dfdb107" title="Apply the linear operator with boundary conditions.">apply()</a> and subtracts. An operator may override it to compute the residual in a single pass. </p>
+
+<p>Reimplemented in <a class="el" href="classamrex_1_1MLABecLaplacianT.html#a1a67319f28ace37e85afbca50f592885">amrex::MLABecLaplacianT&lt; MF &gt;</a>, <a class="el" href="classamrex_1_1MLABecLaplacianT.html#a1a67319f28ace37e85afbca50f592885">amrex::MLABecLaplacianT&lt; MultiFab &gt;</a>, <a class="el" href="classamrex_1_1MLALaplacianT.html#a672bf519c38715bf1cc89f194a45e9b8">amrex::MLALaplacianT&lt; MF &gt;</a>, <a class="el" href="classamrex_1_1MLALaplacianT.html#a672bf519c38715bf1cc89f194a45e9b8">amrex::MLALaplacianT&lt; MultiFab &gt;</a>, <a class="el" href="classamrex_1_1MLPoissonT.html#afc4059dac77bbe1d4789fc647ec9aa4d">amrex::MLPoissonT&lt; MF &gt;</a>, <a class="el" href="classamrex_1_1MLPoissonT.html#afc4059dac77bbe1d4789fc647ec9aa4d">amrex::MLPoissonT&lt; MultiFab &gt;</a>, <a class="el" href="classamrex_1_1MLTensorOpT.html#ae3e1bb06b350518d340d929958bf2df8">amrex::MLTensorOpT&lt; MF &gt;</a>, and <a class="el" href="classamrex_1_1MLTensorOpT.html#ae3e1bb06b350518d340d929958bf2df8">amrex::MLTensorOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

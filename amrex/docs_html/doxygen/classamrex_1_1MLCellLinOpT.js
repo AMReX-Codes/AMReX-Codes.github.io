@@ -16,6 +16,7 @@ var classamrex_1_1MLCellLinOpT =
     [ "apply", "classamrex_1_1MLCellLinOpT.html#a8755fe1a7a09db77e7d810dd9dfdb107", null ],
     [ "applyBC", "classamrex_1_1MLCellLinOpT.html#a251a2f1de9fea9f0d0230e04b19c078e", null ],
     [ "applyMetricTerm", "classamrex_1_1MLCellLinOpT.html#a87bccd5330e4295f7108cf56c0a1cd20", null ],
+    [ "applyResidual", "classamrex_1_1MLCellLinOpT.html#a08d6e34974ec775805e775f6883b1e7f", null ],
     [ "averageDownAndSync", "classamrex_1_1MLCellLinOpT.html#a118fb8de26be373907091016e1207645", null ],
     [ "averageDownSolutionRHS", "classamrex_1_1MLCellLinOpT.html#a116deee661b635f1872ac7eded5f28a7", null ],
     [ "avgDownResAmr", "classamrex_1_1MLCellLinOpT.html#a33f2c8cbf69e58cbe60e9be048181f5d", null ],

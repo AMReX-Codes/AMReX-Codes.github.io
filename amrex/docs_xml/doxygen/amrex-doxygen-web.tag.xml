@@ -45161,6 +45161,20 @@
       <arglist></arglist>
     </member>
     <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::BCMode</type>
+      <name>BCMode</name>
+      <anchorfile>classamrex_1_1MLABecLaplacianT.html</anchorfile>
+      <anchor>a73023abfb8a01b1411c88641ecb1ecb5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::StateMode</type>
+      <name>StateMode</name>
+      <anchorfile>classamrex_1_1MLABecLaplacianT.html</anchorfile>
+      <anchor>a3b6cf99a8db76e1d8c5388b144089212</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
       <type>typename MLLinOpT&lt; MF &gt;::Location</type>
       <name>Location</name>
       <anchorfile>classamrex_1_1MLABecLaplacianT.html</anchorfile>
@@ -45334,6 +45348,13 @@
       <anchorfile>classamrex_1_1MLABecLaplacianT.html</anchorfile>
       <anchor>af9734ef15b9914e58c3e22a9d4ad7288</anchor>
       <arglist>(int amrlev, int mglev, MF &amp;out, const MF &amp;in) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLABecLaplacianT.html</anchorfile>
+      <anchor>a1a67319f28ace37e85afbca50f592885</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -45531,6 +45552,20 @@
       <arglist></arglist>
     </member>
     <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::BCMode</type>
+      <name>BCMode</name>
+      <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
+      <anchor>a4a329c3753068270cbfa69c7c6e08e9a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::StateMode</type>
+      <name>StateMode</name>
+      <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
+      <anchor>a8225e73d6a7ba25d10dea8bdda304885</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
       <type>typename MLLinOpT&lt; MF &gt;::Location</type>
       <name>Location</name>
       <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
@@ -45672,6 +45707,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
+      <anchor>a672bf519c38715bf1cc89f194a45e9b8</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const final</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>Fsmooth</name>
       <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
       <anchor>abcdd9ab9f087bf18744643b24d2e7471</anchor>
@@ -45746,6 +45788,13 @@
       <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
       <anchor>a2b1498534b8ffba453655d1dfdfa6033</anchor>
       <arglist>(int flev)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>Fapply_doit</name>
+      <anchorfile>classamrex_1_1MLALaplacianT.html</anchorfile>
+      <anchor>a2797cd8ee601b0c50becdf4af7af483b</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;out, const MF &amp;in, const MF *b) const</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -46267,6 +46316,13 @@
       <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
       <anchor>a8755fe1a7a09db77e7d810dd9dfdb107</anchor>
       <arglist>(int amrlev, int mglev, MF &amp;out, MF &amp;in, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const override</arglist>
+    </member>
+    <member kind="function" virtualness="virtual">
+      <type>virtual void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a08d6e34974ec775805e775f6883b1e7f</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -47292,6 +47348,13 @@
       <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
       <anchor>a8e392e42b5c238124145af83776d575a</anchor>
       <arglist>(int amrlev, int mglev, MultiFab &amp;out, MultiFab &amp;in, BCMode bc_mode, StateMode s_mode, const MLMGBndry *bndry=nullptr) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLEBABecLap.html</anchorfile>
+      <anchor>a55a9a5f183eb4f54802d0ade8e0ac79d</anchor>
+      <arglist>(int amrlev, int mglev, MultiFab &amp;resid, MultiFab &amp;in, const MultiFab &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndry *bndry=nullptr) const override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -51932,6 +51995,20 @@
       <arglist></arglist>
     </member>
     <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::BCMode</type>
+      <name>BCMode</name>
+      <anchorfile>classamrex_1_1MLPoissonT.html</anchorfile>
+      <anchor>a121998c2f5ebdfc6af3dd3935bdd3452</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>typename MLLinOpT&lt; MF &gt;::StateMode</type>
+      <name>StateMode</name>
+      <anchorfile>classamrex_1_1MLPoissonT.html</anchorfile>
+      <anchor>a03a9a0d52276586ed533effb06e7c735</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
       <type>typename MLLinOpT&lt; MF &gt;::Location</type>
       <name>Location</name>
       <anchorfile>classamrex_1_1MLPoissonT.html</anchorfile>
@@ -52042,6 +52119,13 @@
       <anchorfile>classamrex_1_1MLPoissonT.html</anchorfile>
       <anchor>a51fb5455fbb2f0940a4f4b99a03f1c44</anchor>
       <arglist>(int amrlev, int mglev, MF &amp;out, const MF &amp;in) const final</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLPoissonT.html</anchorfile>
+      <anchor>afc4059dac77bbe1d4789fc647ec9aa4d</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const final</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -52338,6 +52422,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>applyResidual</name>
+      <anchorfile>classamrex_1_1MLTensorOpT.html</anchorfile>
+      <anchor>ae3e1bb06b350518d340d929958bf2df8</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;resid, MF &amp;in, const MF &amp;b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry=nullptr) const final</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>smooth</name>
       <anchorfile>classamrex_1_1MLTensorOpT.html</anchorfile>
       <anchor>af669ab834efd13a800f381e4d0e518ae</anchor>
@@ -52398,6 +52489,13 @@
       <anchorfile>classamrex_1_1MLTensorOpT.html</anchorfile>
       <anchor>ac24f984672d27ce342229d7ecf5593e4</anchor>
       <arglist>(int amrlev, int mglev, MF &amp;vel, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>apply_doit</name>
+      <anchorfile>classamrex_1_1MLTensorOpT.html</anchorfile>
+      <anchor>a9d35a139817b6475ef8a4644ac3745c4</anchor>
+      <arglist>(int amrlev, int mglev, MF &amp;out, MF &amp;in, const MF *b, BCMode bc_mode, StateMode s_mode, const MLMGBndryT&lt; MF &gt; *bndry) const</arglist>
     </member>
     <member kind="variable" protection="protected">
       <type>bool</type>

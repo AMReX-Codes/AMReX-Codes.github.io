@@ -1,9 +1,11 @@
 var classamrex_1_1MLABecLaplacianT =
 [
+    [ "BCMode", "classamrex_1_1MLABecLaplacianT.html#a73023abfb8a01b1411c88641ecb1ecb5", null ],
     [ "BCType", "classamrex_1_1MLABecLaplacianT.html#a2ad4b24859222a5dc0a6e68b4f63f2d4", null ],
     [ "FAB", "classamrex_1_1MLABecLaplacianT.html#a3bb997a55fd71a5bb98769faff3a40e2", null ],
     [ "Location", "classamrex_1_1MLABecLaplacianT.html#aed1bdc13923f234ac4e4c6425210db69", null ],
     [ "RT", "classamrex_1_1MLABecLaplacianT.html#a5709a608f0c8d3f1bab91ff0ab584d2b", null ],
+    [ "StateMode", "classamrex_1_1MLABecLaplacianT.html#a3b6cf99a8db76e1d8c5388b144089212", null ],
     [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#aea3792c445ead80060a95cd955c2a449", null ],
     [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#ab4e68066e0f668c0272d29a86023221d", null ],
     [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#a71e9f511fa3a065551e46bad82c9b748", null ],
@@ -11,6 +13,7 @@ var classamrex_1_1MLABecLaplacianT =
     [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#afc885b7be043f3de2fa34de950743987", null ],
     [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html#acb5023f996e6910bb5bbd4dff90c2f05", null ],
     [ "applyMetricTermsCoeffs", "classamrex_1_1MLABecLaplacianT.html#adf470c2b5166676692960bdae13495d1", null ],
+    [ "applyResidual", "classamrex_1_1MLABecLaplacianT.html#a1a67319f28ace37e85afbca50f592885", null ],
     [ "applyRobinBCTermsCoeffs", "classamrex_1_1MLABecLaplacianT.html#a2bf9b621e5517b046e8ab5bef786666f", null ],
     [ "averageDownCoeffs", "classamrex_1_1MLABecLaplacianT.html#aa88b116b953af82b50e0019a4dba6448", null ],
     [ "averageDownCoeffsSameAmrLevel", "classamrex_1_1MLABecLaplacianT.html#a90683feaa6f1ff8ee3fe9fc5bff412ed", null ],
