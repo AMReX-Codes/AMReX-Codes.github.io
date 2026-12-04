@@ -158,7 +158,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a77c233486d4da9aaa3670738f86bd379" id="r_a77c233486d4da9aaa3670738f86bd379"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c233486d4da9aaa3670738f86bd379">setNormalizationThreshold</a> (<a class="el" href="#ae639341b5ec71b4f1748495395c89884">RT</a> t) noexcept</td></tr>
 <tr class="memdesc:a77c233486d4da9aaa3670738f86bd379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Threshold for normalization (prevents dividing by tiny averages).  <br /></td></tr>
 <tr class="memitem:aca35b5f710668c2ba3034c2c35a491f2" id="r_aca35b5f710668c2ba3034c2c35a491f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca35b5f710668c2ba3034c2c35a491f2">setSigma</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const MF &amp;a_sigma)</td></tr>
-<tr class="memdesc:aca35b5f710668c2ba3034c2c35a491f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provide per-level conductivity (cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a>). A multi-component input also triggers mapped-coordinate mode.  <br /></td></tr>
+<tr class="memdesc:aca35b5f710668c2ba3034c2c35a491f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provide per-level conductivity (cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a>). A multi-component input also triggers mapped-coordinate mode. With CoarseningStrategy::RAP, only component 0 is used.  <br /></td></tr>
 <tr class="memitem:a697fe45edd5e809ea1525d9320f1031a" id="r_a697fe45edd5e809ea1525d9320f1031a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a697fe45edd5e809ea1525d9320f1031a">spForwardSigma</a> ()</td></tr>
 <tr class="memitem:a21e9dc9279594ca045abe8bb2a0fe5db" id="r_a21e9dc9279594ca045abe8bb2a0fe5db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21e9dc9279594ca045abe8bb2a0fe5db">compDivergence</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF * &gt; &amp;rhs, const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF * &gt; &amp;vel)</td></tr>
 <tr class="memdesc:a21e9dc9279594ca045abe8bb2a0fe5db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute <span class="tt">rhs = div(vel)</span> on nodal grids (used for projections).  <br /></td></tr>
@@ -2776,7 +2776,7 @@ template&lt;typename MF&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Provide per-level conductivity (cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a>). A multi-component input also triggers mapped-coordinate mode. </p>
+<p>Provide per-level conductivity (cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a>). A multi-component input also triggers mapped-coordinate mode. With CoarseningStrategy::RAP, only component 0 is used. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">amrlev</td><td>AMR level receiving the coefficients. </td></tr>
