@@ -1,5 +1,13 @@
 var NAVTREEINDEX78 =
 {
+"structamrex_1_1composite_1_1ReusedSolve.html":[2,0,0,35,3],
+"structamrex_1_1composite_1_1ReusedSolve.html":[4,0,0,13,3],
+"structamrex_1_1composite_1_1ReusedSolve.html#a85007ed1eb44ebe9c9f903cd83bf9ff0":[2,0,0,35,3,3],
+"structamrex_1_1composite_1_1ReusedSolve.html#a85007ed1eb44ebe9c9f903cd83bf9ff0":[4,0,0,13,3,3],
+"structamrex_1_1composite_1_1ReusedSolve.html#aa5ec5c29787ba56680bb8029127462f6":[2,0,0,35,3,0],
+"structamrex_1_1composite_1_1ReusedSolve.html#aa5ec5c29787ba56680bb8029127462f6":[4,0,0,13,3,0],
+"structamrex_1_1composite_1_1ReusedSolve.html#ad4826d101f746ae84c0606eecf8eabc2":[2,0,0,35,3,2],
+"structamrex_1_1composite_1_1ReusedSolve.html#ad4826d101f746ae84c0606eecf8eabc2":[4,0,0,13,3,2],
 "structamrex_1_1composite_1_1ReusedSolve.html#aff2e16c67d874b217e5f086002bebdc5":[2,0,0,35,3,1],
 "structamrex_1_1composite_1_1ReusedSolve.html#aff2e16c67d874b217e5f086002bebdc5":[4,0,0,13,3,1],
 "structamrex_1_1composite_1_1SetupReuse.html":[2,0,0,35,2],

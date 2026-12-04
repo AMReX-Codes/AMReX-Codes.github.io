@@ -1936,6 +1936,34 @@ value is used to fill the ghost cell. It ought to be the case the values in
 those overlapping valid cells are the same up to roundoff errors.  If
 a ghost cell does not overlap with any valid cells, its value will not
 be modified by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FillBoundary</span></code>.</p>
+<p>There is one exception to the last rule. Some applications keep data in the
+ghost cells outside a domain boundary, for example in an absorbing layer, and
+need neighboring Boxes to agree on that data. For this purpose,
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setFaceGhostSource</span></code> lets <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FillBoundary</span></code> use face ghost cells as
+sources in the chosen directions. A face ghost cell is a ghost cell that is
+outside its valid Box in one direction only.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Use the face ghost cells in the x-direction as sources.</span>
+<span class="n">mf</span><span class="p">.</span><span class="n">setFaceGhostSource</span><span class="p">({</span><span class="n">AMREX_D_DECL</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)});</span>
+<span class="n">mf</span><span class="p">.</span><span class="n">FillBoundary</span><span class="p">(</span><span class="n">geom</span><span class="p">.</span><span class="n">periodicity</span><span class="p">());</span>
+</pre></div>
+</div>
+<p>A ghost cell that is outside its valid Box in more than one direction and does
+not overlap with any valid cell is then filled from the face ghost cell of
+another Box that it overlaps with. In 3D, a corner ghost cell that does not
+overlap with any face ghost cell in a chosen direction either is filled from
+an edge ghost cell of another Box, that is a ghost cell outside its valid Box
+in two directions, if both are chosen directions. Ghost cells that overlap
+with valid cells are still filled from the valid cells, and face ghost cells
+that do not overlap with any valid cell are never modified. For nodal data,
+this includes the face ghost nodes shared by two Boxes, which are therefore
+not made consistent. If a ghost cell can be filled from more than one Box, it
+is unspecified which one is used. The setting is kept by the <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>
+and applies to all its subsequent <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FillBoundary</span></code> and
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FillBoundaryAndSync</span></code> calls. It belongs to the <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> it was set
+on. An alias <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> does not inherit it, and it can change when the
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> is assigned to or swapped with another one, so
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setFaceGhostSource</span></code> must be called again in these cases. The setting
+cannot be used together with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setMultiGhost</span></code>.</p>
 <p>Another type of parallel communication is copying data from one <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>
 to another <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> with a different <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">BoxArray</span></code> or the same
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">BoxArray</span></code> with a different <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">DistributionMapping</span></code>. The data copy is

@@ -2077,6 +2077,7 @@
     <name>AMReX_FabArrayBase.H</name>
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__FabArrayBase_8H.html</filename>
+    <includes id="AMReX__Array_8H" name="AMReX_Array.H" local="no" import="no" module="no" objc="no">AMReX_Array.H</includes>
     <includes id="AMReX__BoxArray_8H" name="AMReX_BoxArray.H" local="no" import="no" module="no" objc="no">AMReX_BoxArray.H</includes>
     <includes id="AMReX__DataAllocator_8H" name="AMReX_DataAllocator.H" local="no" import="no" module="no" objc="no">AMReX_DataAllocator.H</includes>
     <includes id="AMReX__DistributionMapping_8H" name="AMReX_DistributionMapping.H" local="no" import="no" module="no" objc="no">AMReX_DistributionMapping.H</includes>
@@ -30659,6 +30660,20 @@
       <arglist>(bool a_multi_ghost)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>setFaceGhostSource</name>
+      <anchorfile>classamrex_1_1FabArrayBase.html</anchorfile>
+      <anchor>a09bce699c86e46e7185bdd0508c35957</anchor>
+      <arglist>(Array&lt; bool, 3 &gt; const &amp;a_face_ghost_src)</arglist>
+    </member>
+    <member kind="function">
+      <type>Array&lt; bool, 3 &gt; const &amp;</type>
+      <name>faceGhostSource</name>
+      <anchorfile>classamrex_1_1FabArrayBase.html</anchorfile>
+      <anchor>ad94bf06a287498a38df88f4d2002f0e2</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>IntVect</type>
       <name>nGrowFilled</name>
       <anchorfile>classamrex_1_1FabArrayBase.html</anchorfile>
@@ -31055,6 +31070,13 @@
       <name>m_multi_ghost</name>
       <anchorfile>classamrex_1_1FabArrayBase.html</anchorfile>
       <anchor>ac8c10e1b5a28a55c6dc388f7df101a97</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>Array&lt; bool, 3 &gt;</type>
+      <name>m_face_ghost_src</name>
+      <anchorfile>classamrex_1_1FabArrayBase.html</anchorfile>
+      <anchor>a651ba7692d4a1486cbb783cd90c700a2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -33363,8 +33385,8 @@
       <type></type>
       <name>FB</name>
       <anchorfile>structamrex_1_1FabArrayBase_1_1FB.html</anchorfile>
-      <anchor>a721ec24a4b6eadf3ae9974c76afa6701</anchor>
-      <arglist>(const FabArrayBase &amp;fa, const IntVect &amp;nghost, bool cross, const Periodicity &amp;period, bool enforce_periodicity_only, bool override_sync, bool multi_ghost, IntVect const &amp;sumboundary_src_nghost)</arglist>
+      <anchor>afae4f4395b412843fdd6a2409678e528</anchor>
+      <arglist>(const FabArrayBase &amp;fa, const IntVect &amp;nghost, bool cross, const Periodicity &amp;period, bool enforce_periodicity_only, bool override_sync, bool multi_ghost, IntVect const &amp;sumboundary_src_nghost, Array&lt; bool, 3 &gt; const &amp;face_ghost_src={})</arglist>
     </member>
     <member kind="function">
       <type>Long</type>
@@ -33448,6 +33470,13 @@
       <name>m_multi_ghost</name>
       <anchorfile>structamrex_1_1FabArrayBase_1_1FB.html</anchorfile>
       <anchor>a042c8672d37a4a51f885ab940987ed71</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>Array&lt; bool, 3 &gt;</type>
+      <name>m_face_ghost_src</name>
+      <anchorfile>structamrex_1_1FabArrayBase_1_1FB.html</anchorfile>
+      <anchor>a7a9311a273f3c39dddc3136e766fc200</anchor>
       <arglist></arglist>
     </member>
   </compound>
