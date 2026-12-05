@@ -1,5 +1,6 @@
 var NAVTREEINDEX71 =
 {
+"structamrex_1_1NonLocalBC_1_1PackComponents.html#a30d08fef2b14e838731f87056d78a617":[2,0,0,22,17,0],
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#a30d08fef2b14e838731f87056d78a617":[4,0,0,7,17,0],
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#abde0cfb7cbd64033b3462d65905c5831":[2,0,0,22,17,2],
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#abde0cfb7cbd64033b3462d65905c5831":[4,0,0,7,17,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX71 =
 "structamrex_1_1ParticleBase.html":[2,0,0,441],
 "structamrex_1_1ParticleBase.html":[4,0,0,413],
 "structamrex_1_1ParticleBase.html#a366f10b761dd77036582e32b7bdb2c77":[2,0,0,441,3],
-"structamrex_1_1ParticleBase.html#a366f10b761dd77036582e32b7bdb2c77":[2,0,0,442,3],
-"structamrex_1_1ParticleBase.html#a366f10b761dd77036582e32b7bdb2c77":[2,0,0,444,3]
+"structamrex_1_1ParticleBase.html#a366f10b761dd77036582e32b7bdb2c77":[2,0,0,442,3]
 };

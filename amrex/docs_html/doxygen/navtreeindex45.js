@@ -1,5 +1,6 @@
 var NAVTREEINDEX45 =
 {
+"classamrex_1_1RealVectND.html#ae0a0cb29f737b147dd363ba8fbcbaf41":[1,2,5,0],
 "classamrex_1_1RealVectND.html#ae40d48a6beebe5c352d0bfe2bab43468":[1,2,5,13],
 "classamrex_1_1RealVectND.html#ae46ac86da652486446bcf101340f1fdb":[1,2,5,48],
 "classamrex_1_1RealVectND.html#ae62fc59588f27d5725f45a704a7940df":[1,2,5,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX45 =
 "classamrex_1_1SparseBins.html#aacee8f0ffcd3fbd6c14e58c08460d232":[2,0,0,493,9],
 "classamrex_1_1SparseBins.html#aacee8f0ffcd3fbd6c14e58c08460d232":[4,0,0,465,9],
 "classamrex_1_1SparseBins.html#acf01a3502124d40b6f58035020394573":[2,0,0,493,5],
-"classamrex_1_1SparseBins.html#acf01a3502124d40b6f58035020394573":[4,0,0,465,5],
-"classamrex_1_1SparseBins.html#ad02c3af4cef644fc771271d4375a61c5":[2,0,0,493,2]
+"classamrex_1_1SparseBins.html#acf01a3502124d40b6f58035020394573":[4,0,0,465,5]
 };

@@ -288,7 +288,13 @@ boundaries. Its implementation utilizes <code class="code highlight cpp c++ docu
 be used for implementing convolution based solvers with a user provided
 Green’s function. If users want to extend the open BC solver to 2D or other
 types of Green’s function, they could use <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">PoissonOpenBC</span></code> as an
-example. Below is an example of solving Poisson’s equation with open
+example. <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">OpenBCSolver</span><span class="o">::</span><span class="n">greensFunctionBox</span><span class="p">()</span></code> returns the index box
+in which the calling process evaluates the Green’s function. It can be used
+to prepare data that the function needs, such as a table. The box is empty
+on a process that does not evaluate the function. With
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Info</span><span class="o">::</span><span class="n">setTwoDMode</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span></code>, the Green’s function must not depend on
+its third index, and the z-range of this box is not a z-range of the
+domain. Below is an example of solving Poisson’s equation with open
 boundaries.</p>
 <p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">OpenBCSolver</span></code> currently supports one right-hand-side component per
 solve. It does not support <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Info</span><span class="o">::</span><span class="n">setBatchSize</span></code> values greater than

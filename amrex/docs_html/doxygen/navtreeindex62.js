@@ -1,5 +1,6 @@
 var NAVTREEINDEX62 =
 {
+"structamrex_1_1CommRecvBufTag.html#a8b83d0ecba5eb972abe7de7c84358c7b":[2,0,0,269,3],
 "structamrex_1_1CommRecvBufTag.html#a8b83d0ecba5eb972abe7de7c84358c7b":[4,0,0,241,3],
 "structamrex_1_1CommRecvBufTag.html#ad7875505498c6fe9a5a7673dcf8f0ce1":[2,0,0,269,2],
 "structamrex_1_1CommRecvBufTag.html#ad7875505498c6fe9a5a7673dcf8f0ce1":[4,0,0,241,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX62 =
 "structamrex_1_1DefaultAssignor.html":[4,0,0,463],
 "structamrex_1_1DefaultAssignor.html#a1ec6f87fb5519806517b8031b1e49d4f":[2,0,0,491,0],
 "structamrex_1_1DefaultAssignor.html#a1ec6f87fb5519806517b8031b1e49d4f":[4,0,0,463,0],
-"structamrex_1_1DefinitelyNotHostRunnable.html":[2,0,0,304],
-"structamrex_1_1DefinitelyNotHostRunnable.html":[4,0,0,276]
+"structamrex_1_1DefinitelyNotHostRunnable.html":[2,0,0,304]
 };

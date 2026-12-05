@@ -1827,7 +1827,7 @@ $(function(){initNavTree('AMReX__FFT__Helper_8H_source.html','',''); });
 <div class="line"><a id="l01935" name="l01935"></a><span class="lineno"> 1935</span>    }</div>
 <div class="line"><a id="l01936" name="l01936"></a><span class="lineno"> 1936</span> </div>
 <div class="line"><a id="l01937" name="l01937"></a><span class="lineno"> 1937</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> FA&gt;</div>
-<div class="line"><a id="l01938" name="l01938"></a><span class="lineno"> 1938</span>    <span class="keyword">typename</span> FA::FABType::value_type * get_fab (FA&amp; fa)</div>
+<div class="line"><a id="l01938" name="l01938"></a><span class="lineno"> 1938</span>    <span class="keyword">auto</span> get_fab (FA&amp; fa) -&gt; <span class="keyword">decltype</span>(fa.fabPtr(0))</div>
 <div class="line"><a id="l01939" name="l01939"></a><span class="lineno"> 1939</span>    {</div>
 <div class="line"><a id="l01940" name="l01940"></a><span class="lineno"> 1940</span>        <span class="keyword">auto</span> myproc = ParallelContext::MyProcSub();</div>
 <div class="line"><a id="l01941" name="l01941"></a><span class="lineno"> 1941</span>        <span class="keywordflow">if</span> (myproc &lt; fa.size()) {</div>

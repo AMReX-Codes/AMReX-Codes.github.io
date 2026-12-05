@@ -1,5 +1,6 @@
 var NAVTREEINDEX66 =
 {
+"structamrex_1_1FabCopyDescriptor.html#a4a58dd4059b5619450bff0c324a84dba":[4,0,0,129,4],
 "structamrex_1_1FabCopyDescriptor.html#a75c15143e48c0f0f2961f94a3a2b0c29":[2,0,0,157,1],
 "structamrex_1_1FabCopyDescriptor.html#a75c15143e48c0f0f2961f94a3a2b0c29":[4,0,0,129,1],
 "structamrex_1_1FabCopyDescriptor.html#a799a901c3f374cb4499799fce9b67d2e":[2,0,0,157,16],
@@ -248,6 +249,5 @@ var NAVTREEINDEX66 =
 "structamrex_1_1Gpu_1_1DeviceScalar.html#af33c36bd1d8f74337a01ea7f27518191":[4,0,0,1,25,7],
 "structamrex_1_1Gpu_1_1DeviceScalar.html#af42aef9168e56c43a5bd84896868c012":[2,0,0,6,26,0],
 "structamrex_1_1Gpu_1_1DeviceScalar.html#af42aef9168e56c43a5bd84896868c012":[4,0,0,1,25,0],
-"structamrex_1_1Gpu_1_1DeviceScalar.html#af49173c8a478cd2368159d5b72220dc9":[2,0,0,6,26,9],
-"structamrex_1_1Gpu_1_1DeviceScalar.html#af49173c8a478cd2368159d5b72220dc9":[4,0,0,1,25,9]
+"structamrex_1_1Gpu_1_1DeviceScalar.html#af49173c8a478cd2368159d5b72220dc9":[2,0,0,6,26,9]
 };

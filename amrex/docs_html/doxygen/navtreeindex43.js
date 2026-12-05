@@ -1,5 +1,6 @@
 var NAVTREEINDEX43 =
 {
+"classamrex_1_1ParticleContainer__impl.html#a3eb505b47edc7093c1b416c4db35f925":[1,11,1,28],
 "classamrex_1_1ParticleContainer__impl.html#a4348f22ec8abc2cab803f8a1aea6e494":[1,11,1,134],
 "classamrex_1_1ParticleContainer__impl.html#a448d1854177c7b246db5a02823eb32df":[1,11,1,24],
 "classamrex_1_1ParticleContainer__impl.html#a4820e40e502374a1e7b31736b3df0f29":[1,11,1,123],
@@ -248,6 +249,5 @@ var NAVTREEINDEX43 =
 "classamrex_1_1PlotFileDataImpl.html#a2f5cde5043c237321cf187c70995db98":[4,0,0,206,1],
 "classamrex_1_1PlotFileDataImpl.html#a306673fff5e5d4e3f2315ad0d454ed9b":[2,0,0,234,14],
 "classamrex_1_1PlotFileDataImpl.html#a306673fff5e5d4e3f2315ad0d454ed9b":[4,0,0,206,14],
-"classamrex_1_1PlotFileDataImpl.html#a39729422dd4546cbb66774377a9717f8":[2,0,0,234,4],
-"classamrex_1_1PlotFileDataImpl.html#a39729422dd4546cbb66774377a9717f8":[4,0,0,206,4]
+"classamrex_1_1PlotFileDataImpl.html#a39729422dd4546cbb66774377a9717f8":[2,0,0,234,4]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX67 =
 {
+"structamrex_1_1Gpu_1_1DeviceScalar.html#af49173c8a478cd2368159d5b72220dc9":[4,0,0,1,25,9],
 "structamrex_1_1Gpu_1_1DeviceScalar.html#aff1c15a243de23977d5dc00c37f984db":[2,0,0,6,26,6],
 "structamrex_1_1Gpu_1_1DeviceScalar.html#aff1c15a243de23977d5dc00c37f984db":[4,0,0,1,25,6],
 "structamrex_1_1Gpu_1_1DeviceToDevice.html":[2,0,0,6,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX67 =
 "structamrex_1_1IParserExecutor.html#a0532f34eedf8465baf431815b8807182":[4,0,0,298,2],
 "structamrex_1_1IParserExecutor.html#a47e58b2ffa31fa7664608518e4887c5e":[2,0,0,326,4],
 "structamrex_1_1IParserExecutor.html#a47e58b2ffa31fa7664608518e4887c5e":[4,0,0,298,4],
-"structamrex_1_1IParserExecutor.html#a934783e8451cda26c042eae27931cb48":[2,0,0,326,3],
-"structamrex_1_1IParserExecutor.html#a934783e8451cda26c042eae27931cb48":[4,0,0,298,3]
+"structamrex_1_1IParserExecutor.html#a934783e8451cda26c042eae27931cb48":[2,0,0,326,3]
 };

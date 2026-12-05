@@ -1,5 +1,6 @@
 var NAVTREEINDEX48 =
 {
+"classamrex_1_1TinyProfiler.html#a3f756ce713ed44b05aa8f65f9169119b":[2,0,0,125,2],
 "classamrex_1_1TinyProfiler.html#a3f756ce713ed44b05aa8f65f9169119b":[4,0,0,97,2],
 "classamrex_1_1TinyProfiler.html#a5689250282f22646ec14959dc491f748":[2,0,0,125,4],
 "classamrex_1_1TinyProfiler.html#a5689250282f22646ec14959dc491f748":[4,0,0,97,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX48 =
 "classamrex_1_1YAFluxRegisterT.html#aff22da71f69c429c1433db376bf3a1db":[2,0,0,333,7],
 "classamrex_1_1YAFluxRegisterT.html#aff22da71f69c429c1433db376bf3a1db":[4,0,0,305,7],
 "classamrex_1_1distFcnElement2d.html":[2,0,0,340],
-"classamrex_1_1distFcnElement2d.html":[4,0,0,312],
-"classamrex_1_1distFcnElement2d.html#a31d8d114c1774a3fbba8f39d37a41e4c":[2,0,0,340,1]
+"classamrex_1_1distFcnElement2d.html":[4,0,0,312]
 };

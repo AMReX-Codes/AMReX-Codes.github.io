@@ -1,5 +1,6 @@
 var NAVTREEINDEX50 =
 {
+"globals.html":[5,1,0,0],
 "globals_a.html":[5,1,0,1],
 "globals_b.html":[5,1,0,2],
 "globals_c.html":[5,1,0,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX50 =
 "group__amrex__mpi.html#ga52669e7fe9560a57fc8084c7137ebfd3":[1,8,93],
 "group__amrex__mpi.html#ga52cd6d76e8a30d6a2dd9ff1835f036dc":[1,8,15],
 "group__amrex__mpi.html#ga56e15e93755954b067dd5a2769037fed":[1,8,29],
-"group__amrex__mpi.html#ga56fb59f9a47b9d625ef97d4549007c1e":[1,8,74],
-"group__amrex__mpi.html#ga59249aca8cd899bf8c6a83b24ee27c3d":[1,8,42]
+"group__amrex__mpi.html#ga56fb59f9a47b9d625ef97d4549007c1e":[1,8,74]
 };

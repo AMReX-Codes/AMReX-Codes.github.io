@@ -1,5 +1,6 @@
 var NAVTREEINDEX44 =
 {
+"classamrex_1_1PlotFileDataImpl.html#a39729422dd4546cbb66774377a9717f8":[4,0,0,206,4],
 "classamrex_1_1PlotFileDataImpl.html#a493f2666f351bd922bb6ca42eaf6b7f5":[2,0,0,234,20],
 "classamrex_1_1PlotFileDataImpl.html#a493f2666f351bd922bb6ca42eaf6b7f5":[4,0,0,206,20],
 "classamrex_1_1PlotFileDataImpl.html#a50b9d30dc4dd8eb86bf58684654d34cb":[2,0,0,234,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX44 =
 "classamrex_1_1RealVectND.html#accd33f8db9033576acdd8326dfd3b0be":[1,2,5,63],
 "classamrex_1_1RealVectND.html#ad3dc9ef4eda5aa69f9c4db0a3d61ad44":[1,2,5,37],
 "classamrex_1_1RealVectND.html#ada50dec1d66a073668fe3830845df703":[1,2,5,51],
-"classamrex_1_1RealVectND.html#ade01c6984f7e62c18962cc9aaacd2816":[1,2,5,39],
-"classamrex_1_1RealVectND.html#ae0a0cb29f737b147dd363ba8fbcbaf41":[1,2,5,0]
+"classamrex_1_1RealVectND.html#ade01c6984f7e62c18962cc9aaacd2816":[1,2,5,39]
 };

@@ -113,6 +113,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4473041097a7c465260bf1c28950457b" id="r_a4473041097a7c465260bf1c28950457b"><td class="memTemplParams" colspan="2">template&lt;class F&gt; </td></tr>
 <tr class="memitem:a4473041097a7c465260bf1c28950457b template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4473041097a7c465260bf1c28950457b">setGreensFunction</a> (F const &amp;greens_function)</td></tr>
 <tr class="memdesc:a4473041097a7c465260bf1c28950457b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate the spectral Green's function used by subsequent solves.  <br /></td></tr>
+<tr class="memitem:aba06dd295554b5361f606af5e2d0dafa" id="r_aba06dd295554b5361f606af5e2d0dafa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba06dd295554b5361f606af5e2d0dafa">greensFunctionBox</a> () const</td></tr>
+<tr class="memdesc:aba06dd295554b5361f606af5e2d0dafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index box in which this process evaluates the Green's function.  <br /></td></tr>
 <tr class="memitem:a2c7e99165d9c0407123ed74b333a3568" id="r_a2c7e99165d9c0407123ed74b333a3568"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c7e99165d9c0407123ed74b333a3568">solve</a> (<a class="el" href="#a198bbf163fe0dc2eea190a0892e14e94">MF</a> &amp;phi, <a class="el" href="#a198bbf163fe0dc2eea190a0892e14e94">MF</a> const &amp;rho)</td></tr>
 <tr class="memdesc:a2c7e99165d9c0407123ed74b333a3568"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve for <code class="param">phi</code> given right-hand side <code class="param">rho</code>.  <br /></td></tr>
 <tr class="memitem:a0b521c9a9a081f79d8f029be6f79bd9d" id="r_a0b521c9a9a081f79d8f029be6f79bd9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a> const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b521c9a9a081f79d8f029be6f79bd9d">Domain</a> () const</td></tr>
@@ -230,6 +232,38 @@ template&lt;typename T = Real&gt; </div>
 
 <p>Access the physical domain this solver was built for. </p>
 <dl class="section return"><dt>Returns</dt><dd>Original (un-extended) problem domain. </dd></dl>
+
+</div>
+</div>
+<a id="aba06dd295554b5361f606af5e2d0dafa" name="aba06dd295554b5361f606af5e2d0dafa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba06dd295554b5361f606af5e2d0dafa">&#9670;&#160;</a></span>greensFunctionBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a> <a class="el" href="classamrex_1_1FFT_1_1OpenBCSolver.html">amrex::FFT::OpenBCSolver</a>&lt; T &gt;::greensFunctionBox </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Index box in which this process evaluates the Green's function. </p>
+<p><a class="el" href="#a4473041097a7c465260bf1c28950457b" title="Populate the spectral Green&#39;s function used by subsequent solves.">setGreensFunction()</a> calls its functor only at indices in this box. A caller can use it to prepare data the functor needs, such as a table.</p>
+<dl class="section note"><dt>Note</dt><dd>With <a class="el" href="structamrex_1_1FFT_1_1Info.html#a21e4123f8628883a90c04ca33bdcafd1">FFT::Info::twod_mode</a>, the z range of the box is that of the functor's <span class="tt">k</span>. It is not a z range of the domain.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The box, or an empty box if this process makes no calls. </dd></dl>
 
 </div>
 </div>
@@ -353,10 +387,11 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">greens_function</td><td>Functor that evaluates the physical-space Green's function. </td></tr>
+    <tr><td class="paramname">greens_function</td><td>Functor that evaluates the physical-space Green's function.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>With <a class="el" href="structamrex_1_1FFT_1_1Info.html#a21e4123f8628883a90c04ca33bdcafd1">FFT::Info::twod_mode</a>, the function must not depend on <span class="tt">k</span>, which is not a z index of the domain. </dd></dl>
 
 </div>
 </div>
