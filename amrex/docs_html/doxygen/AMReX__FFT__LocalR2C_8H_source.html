@@ -247,8 +247,8 @@ $(function(){initNavTree('AMReX__FFT__LocalR2C_8H_source.html','',''); });
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#aeca8cc3c735c90e9f4e3b9f25f619ef5">  224</a></span><a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a4704104dbe80abddfc33f0a0f51f08ee">LocalR2C&lt;T,D,M&gt;::LocalR2C</a> (<a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">LocalR2C</a> &amp;&amp; rhs) noexcept</div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    : m_p_fwd(rhs.m_p_fwd),</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      m_p_bwd(rhs.m_p_bwd),</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      m_fft_fwd(rhs.m_fft_fwd),</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>      m_fft_bwd(rhs.m_fft_bwd),</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      m_fft_fwd(std::move(rhs.m_fft_fwd)),</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>      m_fft_bwd(std::move(rhs.m_fft_bwd)),</div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>      m_gpu_stream(rhs.m_gpu_stream),</div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="preprocessor">#endif</span></div>
@@ -256,153 +256,161 @@ $(function(){initNavTree('AMReX__FFT__LocalR2C_8H_source.html','',''); });
 <div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>      m_spectral_size(rhs.m_spectral_size),</div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      m_cache_plan(rhs.m_cache_plan)</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>{</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    rhs.m_cache_plan = <span class="keyword">true</span>; <span class="comment">// So that plans in rhs are not destroyed.</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>}</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="comment">// rhs owns no plans now. On CPU, using it again re-plans.</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    rhs.m_fft_fwd = <a class="code hl_struct" href="structamrex_1_1FFT_1_1Plan.html">Plan&lt;T&gt;</a>{};</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    rhs.m_fft_bwd = <a class="code hl_struct" href="structamrex_1_1FFT_1_1Plan.html">Plan&lt;T&gt;</a>{};</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    rhs.m_p_fwd = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    rhs.m_p_bwd = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>}</div>
 </div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
-<div class="foldopen" id="foldopen00240" data-start="{" data-end="}">
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">  240</a></span><a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">LocalR2C&lt;T,D,M&gt;</a>&amp; <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">LocalR2C&lt;T,D,M&gt;::operator= </a>(<a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">LocalR2C</a> &amp;&amp; rhs) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>{</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordflow">if</span> (<span class="keyword">this</span> == &amp;rhs) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    this-&gt;<a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a3edc75d2958b9d4daccffef78bfab311">clear</a>();</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    m_p_fwd = rhs.m_p_fwd;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    m_p_bwd = rhs.m_p_bwd;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    m_fft_fwd = rhs.m_fft_fwd;</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    m_fft_bwd = rhs.m_fft_bwd;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    m_gpu_stream = rhs.m_gpu_stream;</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    m_real_size = rhs.m_real_size;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    m_spectral_size = rhs.m_spectral_size;</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    m_cache_plan = rhs.m_cache_plan;</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    rhs.m_cache_plan = <span class="keyword">true</span>; <span class="comment">// So that plans in rhs are not destroyed.</span></div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>}</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
+<div class="foldopen" id="foldopen00244" data-start="{" data-end="}">
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">  244</a></span><a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">LocalR2C&lt;T,D,M&gt;</a>&amp; <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">LocalR2C&lt;T,D,M&gt;::operator= </a>(<a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">LocalR2C</a> &amp;&amp; rhs) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>{</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordflow">if</span> (<span class="keyword">this</span> == &amp;rhs) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    this-&gt;<a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a3edc75d2958b9d4daccffef78bfab311">clear</a>();</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    m_p_fwd = rhs.m_p_fwd;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    m_p_bwd = rhs.m_p_bwd;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    m_fft_fwd = std::move(rhs.m_fft_fwd);</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    m_fft_bwd = std::move(rhs.m_fft_bwd);</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    m_gpu_stream = rhs.m_gpu_stream;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    m_real_size = rhs.m_real_size;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    m_spectral_size = rhs.m_spectral_size;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    m_cache_plan = rhs.m_cache_plan;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="comment">// rhs owns no plans now. On CPU, using it again re-plans.</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    rhs.m_fft_fwd = <a class="code hl_struct" href="structamrex_1_1FFT_1_1Plan.html">Plan&lt;T&gt;</a>{};</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    rhs.m_fft_bwd = <a class="code hl_struct" href="structamrex_1_1FFT_1_1Plan.html">Plan&lt;T&gt;</a>{};</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    rhs.m_p_fwd = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    rhs.m_p_bwd = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>}</div>
 </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span><span class="keyword">template</span> &lt;Direction DIR&gt;</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span><span class="keyword">requires</span> ((DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8">Direction::forward</a>) || (DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>))</div>
-<div class="foldopen" id="foldopen00265" data-start="{" data-end="}">
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">  265</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">LocalR2C&lt;T,D,M&gt;::forward</a> (T <span class="keyword">const</span>* indata, <a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>* outdata)</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>{</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <a class="code hl_define" href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a>(<span class="stringliteral">&quot;FFT::LocalR2C::forward&quot;</span>);</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span><span class="preprocessor">#if defined(AMREX_USE_GPU)</span></div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    m_fft_fwd.set_ptrs((<span class="keywordtype">void</span>*)indata, (<span class="keywordtype">void</span>*)outdata);</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keyword">auto</span> current_stream = <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#ae1a0966ad8daf3a49564123b8dbdb3fa">Gpu::gpuStream</a>();</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize</a>();</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(m_gpu_stream);</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="keyword">template</span> &lt;Direction DIR&gt;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="keyword">requires</span> ((DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8">Direction::forward</a>) || (DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>))</div>
+<div class="foldopen" id="foldopen00273" data-start="{" data-end="}">
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">  273</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">LocalR2C&lt;T,D,M&gt;::forward</a> (T <span class="keyword">const</span>* indata, <a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>* outdata)</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>{</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <a class="code hl_define" href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a>(<span class="stringliteral">&quot;FFT::LocalR2C::forward&quot;</span>);</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="preprocessor">#if defined(AMREX_USE_GPU)</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    m_fft_fwd.set_ptrs((<span class="keywordtype">void</span>*)indata, (<span class="keywordtype">void</span>*)outdata);</div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="preprocessor">#else </span><span class="comment">/* FFTW */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordflow">if</span> (((T*)indata != m_p_fwd) || (outdata != m_p_bwd)) {</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        m_p_fwd = (T*)indata;</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        m_p_bwd = outdata;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keyword">auto</span>* pf = (<span class="keywordtype">void</span>*)m_p_fwd;</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keyword">auto</span>* pb = (<span class="keywordtype">void</span>*)m_p_bwd;</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        m_fft_fwd.destroy();</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        m_fft_fwd.template init_r2c&lt;Direction::forward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (D == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>) {</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            m_fft_bwd.destroy();</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            m_fft_bwd.template init_r2c&lt;Direction::backward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        }</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    }</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    m_fft_fwd.template compute_r2c&lt;Direction::forward&gt;();</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(current_stream);</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    }</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keyword">auto</span> current_stream = <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#ae1a0966ad8daf3a49564123b8dbdb3fa">Gpu::gpuStream</a>();</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize</a>();</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(m_gpu_stream);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    }</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="preprocessor">#else </span><span class="comment">/* FFTW */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">if</span> (((T*)indata != m_p_fwd) || (outdata != m_p_bwd)) {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        m_p_fwd = (T*)indata;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        m_p_bwd = outdata;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keyword">auto</span>* pf = (<span class="keywordtype">void</span>*)m_p_fwd;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        <span class="keyword">auto</span>* pb = (<span class="keywordtype">void</span>*)m_p_bwd;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        m_fft_fwd.destroy();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        m_fft_fwd.template init_r2c&lt;Direction::forward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (D == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>) {</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>            m_fft_bwd.destroy();</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>            m_fft_bwd.template init_r2c&lt;Direction::backward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        }</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    }</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span> </div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>}</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    m_fft_fwd.template compute_r2c&lt;Direction::forward&gt;();</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(current_stream);</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    }</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>}</div>
 </div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span> </div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="keyword">template</span> &lt;Direction DIR&gt;</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="keyword">requires</span> ((DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502">Direction::backward</a>) || (DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>))</div>
-<div class="foldopen" id="foldopen00310" data-start="{" data-end="}">
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">  310</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">LocalR2C&lt;T,D,M&gt;::backward</a> (<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a> <span class="keyword">const</span>* indata, T* outdata)</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>{</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <a class="code hl_define" href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a>(<span class="stringliteral">&quot;FFT::LocalR2C::backward&quot;</span>);</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="preprocessor">#if defined(AMREX_USE_GPU)</span></div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    m_fft_bwd.set_ptrs((<span class="keywordtype">void</span>*)outdata, (<span class="keywordtype">void</span>*)indata);</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keyword">auto</span> current_stream = <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#ae1a0966ad8daf3a49564123b8dbdb3fa">Gpu::gpuStream</a>();</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize</a>();</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(m_gpu_stream);</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    }</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="keyword">template</span> &lt;Direction DIR&gt;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="keyword">requires</span> ((DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502">Direction::backward</a>) || (DIR == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>))</div>
+<div class="foldopen" id="foldopen00318" data-start="{" data-end="}">
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">  318</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">LocalR2C&lt;T,D,M&gt;::backward</a> (<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a> <span class="keyword">const</span>* indata, T* outdata)</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>{</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <a class="code hl_define" href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a>(<span class="stringliteral">&quot;FFT::LocalR2C::backward&quot;</span>);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span> </div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="preprocessor">#if defined(AMREX_USE_GPU)</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    m_fft_bwd.set_ptrs((<span class="keywordtype">void</span>*)outdata, (<span class="keywordtype">void</span>*)indata);</div>
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span> </div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="preprocessor">#else </span><span class="comment">/* FFTW */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span> </div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keywordflow">if</span> (((<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>*)indata != m_p_bwd) || (outdata != m_p_fwd)) {</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        m_p_fwd = outdata;</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        m_p_bwd = (<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>*)indata;</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>        <span class="keyword">auto</span>* pf = (<span class="keywordtype">void</span>*)m_p_fwd;</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        <span class="keyword">auto</span>* pb = (<span class="keywordtype">void</span>*)m_p_bwd;</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        m_fft_bwd.destroy();</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        m_fft_bwd.template init_r2c&lt;Direction::backward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (D == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>) {</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            m_fft_fwd.destroy();</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            m_fft_fwd.template init_r2c&lt;Direction::forward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        }</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    }</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span> </div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    m_fft_bwd.template compute_r2c&lt;Direction::backward&gt;();</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(current_stream);</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    }</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keyword">auto</span> current_stream = <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#ae1a0966ad8daf3a49564123b8dbdb3fa">Gpu::gpuStream</a>();</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize</a>();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(m_gpu_stream);</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    }</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span><span class="preprocessor">#else </span><span class="comment">/* FFTW */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordflow">if</span> (((<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>*)indata != m_p_bwd) || (outdata != m_p_fwd)) {</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        m_p_fwd = outdata;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        m_p_bwd = (<a class="code hl_struct" href="structamrex_1_1GpuComplex.html">GpuComplex&lt;T&gt;</a>*)indata;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        <span class="keyword">auto</span>* pf = (<span class="keywordtype">void</span>*)m_p_fwd;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        <span class="keyword">auto</span>* pb = (<span class="keywordtype">void</span>*)m_p_bwd;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        m_fft_bwd.destroy();</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        m_fft_bwd.template init_r2c&lt;Direction::backward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (D == <a class="code hl_enumvalue" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">Direction::both</a>) {</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            m_fft_fwd.destroy();</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            m_fft_fwd.template init_r2c&lt;Direction::forward,M&gt;(m_real_size, pf, pb, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    }</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>}</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    m_fft_bwd.template compute_r2c&lt;Direction::backward&gt;();</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span><span class="preprocessor">#if defined(AMREX_USE_SYCL)</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordflow">if</span> (current_stream != m_gpu_stream) {</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <a class="code hl_function" href="classamrex_1_1Gpu_1_1Device.html#a02723429d759214d88aab6044423995e">Gpu::Device::setStream</a>(current_stream);</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    }</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>}</div>
 </div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
-<div class="foldopen" id="foldopen00353" data-start="{" data-end="}">
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">  353</a></span>T <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">LocalR2C&lt;T,D,M&gt;::scalingFactor</a> ()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    T r = 1;</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> s : m_real_size) {</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        r *= T(s);</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    }</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="keywordflow">return</span> T(1)/r;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>}</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, FFT::Direction D, <span class="keywordtype">int</span> M&gt;</div>
+<div class="foldopen" id="foldopen00361" data-start="{" data-end="}">
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno"><a class="line" href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">  361</a></span>T <a class="code hl_function" href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">LocalR2C&lt;T,D,M&gt;::scalingFactor</a> ()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    T r = 1;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> s : m_real_size) {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        r *= T(s);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    }</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <span class="keywordflow">return</span> T(1)/r;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>}</div>
 </div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span> </div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>}</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>}</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aAMReX__Arena_8H_html"><div class="ttname"><a href="AMReX__Arena_8H.html">AMReX_Arena.H</a></div><div class="ttdoc">Memory arena base class and global arena accessors.</div></div>
 <div class="ttc" id="aAMReX__BLProfiler_8H_html_a548fbd9b2cd72a927f463003f4adb0b1"><div class="ttname"><a href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a></div><div class="ttdeci">#define BL_PROFILE(a)</div><div class="ttdef"><b>Definition</b> AMReX_BLProfiler.H:593</div></div>
 <div class="ttc" id="aAMReX__FFT__Helper_8H_html"><div class="ttname"><a href="AMReX__FFT__Helper_8H.html">AMReX_FFT_Helper.H</a></div></div>
-<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a11f95625718d6346fc2067bb71f6cc86"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">amrex::FFT::LocalR2C::forward</a></div><div class="ttdeci">void forward(T const *indata, GpuComplex&lt; T &gt; *outdata)</div><div class="ttdoc">Forward transform.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:265</div></div>
-<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a14d25505caba8ca5fe02cf2c20ee9a02"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">amrex::FFT::LocalR2C::scalingFactor</a></div><div class="ttdeci">T scalingFactor() const</div><div class="ttdoc">Scaling factor for normalization.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:353</div></div>
+<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a11f95625718d6346fc2067bb71f6cc86"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a11f95625718d6346fc2067bb71f6cc86">amrex::FFT::LocalR2C::forward</a></div><div class="ttdeci">void forward(T const *indata, GpuComplex&lt; T &gt; *outdata)</div><div class="ttdoc">Forward transform.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:273</div></div>
+<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a14d25505caba8ca5fe02cf2c20ee9a02"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a14d25505caba8ca5fe02cf2c20ee9a02">amrex::FFT::LocalR2C::scalingFactor</a></div><div class="ttdeci">T scalingFactor() const</div><div class="ttdoc">Scaling factor for normalization.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:361</div></div>
 <div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a3edc75d2958b9d4daccffef78bfab311"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a3edc75d2958b9d4daccffef78bfab311">amrex::FFT::LocalR2C::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Destroy any cached FFT plans; leaves the object in an uninitialized state.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:203</div></div>
 <div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a4704104dbe80abddfc33f0a0f51f08ee"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a4704104dbe80abddfc33f0a0f51f08ee">amrex::FFT::LocalR2C::LocalR2C</a></div><div class="ttdeci">LocalR2C()=default</div></div>
-<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a4f706e596851142757a6e9c1f6199faa"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">amrex::FFT::LocalR2C::operator=</a></div><div class="ttdeci">LocalR2C &amp; operator=(LocalR2C &amp;&amp;) noexcept</div><div class="ttdoc">Move assignment; releases current plans and adopts those from rhs.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:240</div></div>
-<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a5f22dc213c39df85ce6666175496171e"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">amrex::FFT::LocalR2C::backward</a></div><div class="ttdeci">void backward(GpuComplex&lt; T &gt; const *indata, T *outdata)</div><div class="ttdoc">Backward transform.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:310</div></div>
+<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a4f706e596851142757a6e9c1f6199faa"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a4f706e596851142757a6e9c1f6199faa">amrex::FFT::LocalR2C::operator=</a></div><div class="ttdeci">LocalR2C &amp; operator=(LocalR2C &amp;&amp;) noexcept</div><div class="ttdoc">Move assignment; releases current plans and adopts those from rhs.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:244</div></div>
+<div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_a5f22dc213c39df85ce6666175496171e"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#a5f22dc213c39df85ce6666175496171e">amrex::FFT::LocalR2C::backward</a></div><div class="ttdeci">void backward(GpuComplex&lt; T &gt; const *indata, T *outdata)</div><div class="ttdoc">Backward transform.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:318</div></div>
 <div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_af1bd7bd75d3e53a24a6e8889712f3f29"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29">amrex::FFT::LocalR2C::LocalR2C</a></div><div class="ttdeci">LocalR2C(IntVectND&lt; M &gt; const &amp;fft_size, T *p_fwd=nullptr, GpuComplex&lt; T &gt; *p_bwd=nullptr, bool cache_plan=true)</div><div class="ttdoc">Constructor.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:157</div></div>
 <div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_af70ba0bdd58d25163651936ef627225c"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#af70ba0bdd58d25163651936ef627225c">amrex::FFT::LocalR2C::~LocalR2C</a></div><div class="ttdeci">~LocalR2C()</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:217</div></div>
 <div class="ttc" id="aclassamrex_1_1FFT_1_1LocalR2C_html_afe70f4a8216901f28d94885873b18c45"><div class="ttname"><a href="classamrex_1_1FFT_1_1LocalR2C.html#afe70f4a8216901f28d94885873b18c45">amrex::FFT::LocalR2C::spectralSize</a></div><div class="ttdeci">IntVectND&lt; M &gt; const &amp; spectralSize() const</div><div class="ttdoc">Spectral domain extents associated with this plan.</div><div class="ttdef"><b>Definition</b> AMReX_FFT_LocalR2C.H:134</div></div>
@@ -410,15 +418,15 @@ $(function(){initNavTree('AMReX__FFT__LocalR2C_8H_source.html','',''); });
 <div class="ttc" id="aclassamrex_1_1Gpu_1_1Device_html_aae61fa0d560ee3c25d7deca229a31f60"><div class="ttname"><a href="classamrex_1_1Gpu_1_1Device.html#aae61fa0d560ee3c25d7deca229a31f60">amrex::Gpu::Device::resetStreamIndex</a></div><div class="ttdeci">static void resetStreamIndex() noexcept</div><div class="ttdef"><b>Definition</b> AMReX_GpuDevice.H:115</div></div>
 <div class="ttc" id="aclassamrex_1_1IntVectND_html"><div class="ttname"><a href="classamrex_1_1IntVectND.html">amrex::IntVectND</a></div><div class="ttdoc">An Integer Vector in dim-Dimensional Space.</div><div class="ttdef"><b>Definition</b> AMReX_IntVect.H:156</div></div>
 <div class="ttc" id="anamespaceamrex_1_1FFT_html"><div class="ttname"><a href="namespaceamrex_1_1FFT.html">amrex::FFT</a></div><div class="ttdef"><b>Definition</b> AMReX_FFT_CrossProj.H:8</div></div>
-<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0">amrex::FFT::Direction</a></div><div class="ttdeci">Direction</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:57</div></div>
-<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502">amrex::FFT::Direction::backward</a></div><div class="ttdeci">@ backward</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:57</div></div>
-<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8">amrex::FFT::Direction::forward</a></div><div class="ttdeci">@ forward</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:57</div></div>
-<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">amrex::FFT::Direction::both</a></div><div class="ttdeci">@ both</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:57</div></div>
+<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0">amrex::FFT::Direction</a></div><div class="ttdeci">Direction</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:58</div></div>
+<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502">amrex::FFT::Direction::backward</a></div><div class="ttdeci">@ backward</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:58</div></div>
+<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8">amrex::FFT::Direction::forward</a></div><div class="ttdeci">@ forward</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:58</div></div>
+<div class="ttc" id="anamespaceamrex_1_1FFT_html_a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f"><div class="ttname"><a href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f">amrex::FFT::Direction::both</a></div><div class="ttdeci">@ both</div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:58</div></div>
 <div class="ttc" id="anamespaceamrex_1_1Gpu_html_a67a618504ee5fb94bd65a5d393e344b4"><div class="ttname"><a href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">amrex::Gpu::streamSynchronize</a></div><div class="ttdeci">void streamSynchronize() noexcept</div><div class="ttdef"><b>Definition</b> AMReX_GpuDevice.H:329</div></div>
 <div class="ttc" id="anamespaceamrex_1_1Gpu_html_ae1a0966ad8daf3a49564123b8dbdb3fa"><div class="ttname"><a href="namespaceamrex_1_1Gpu.html#ae1a0966ad8daf3a49564123b8dbdb3fa">amrex::Gpu::gpuStream</a></div><div class="ttdeci">gpuStream_t gpuStream() noexcept</div><div class="ttdef"><b>Definition</b> AMReX_GpuDevice.H:310</div></div>
 <div class="ttc" id="anamespaceamrex_html_a0a525af3444a2814c6dbda9e71a965a5"><div class="ttname"><a href="namespaceamrex.html#a0a525af3444a2814c6dbda9e71a965a5">amrex::ignore_unused</a></div><div class="ttdeci">__host__ __device__ void ignore_unused(const Ts &amp;...)</div><div class="ttdoc">No-op helper that marks variables as intentionally unused.</div><div class="ttdef"><b>Definition</b> AMReX.H:273</div></div>
 <div class="ttc" id="anamespaceamrex_html_ace9e77c1af1ac9a5a30458cd13da6ca1"><div class="ttname"><a href="namespaceamrex.html#ace9e77c1af1ac9a5a30458cd13da6ca1">amrex::gpuStream_t</a></div><div class="ttdeci">cudaStream_t gpuStream_t</div><div class="ttdef"><b>Definition</b> AMReX_GpuControl.H:79</div></div>
-<div class="ttc" id="astructamrex_1_1FFT_1_1Plan_html"><div class="ttname"><a href="structamrex_1_1FFT_1_1Plan.html">amrex::FFT::Plan</a></div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:377</div></div>
+<div class="ttc" id="astructamrex_1_1FFT_1_1Plan_html"><div class="ttname"><a href="structamrex_1_1FFT_1_1Plan.html">amrex::FFT::Plan</a></div><div class="ttdef"><b>Definition</b> AMReX_FFT_Helper.H:384</div></div>
 <div class="ttc" id="astructamrex_1_1GpuComplex_html"><div class="ttname"><a href="structamrex_1_1GpuComplex.html">amrex::GpuComplex</a></div><div class="ttdoc">A host / device complex number type, because std::complex doesn&#39;t work in device code with Cuda yet.</div><div class="ttdef"><b>Definition</b> AMReX_GpuComplex.H:30</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
