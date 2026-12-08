@@ -1,5 +1,7 @@
 var NAVTREEINDEX28 =
 {
+"classamrex_1_1InterpBndryDataT.html#a3c85030c4d51afacd2d7fe15effa1fc1":[4,0,0,304,7],
+"classamrex_1_1InterpBndryDataT.html#a46045099a99335613063cba938a27623":[2,0,0,332,11],
 "classamrex_1_1InterpBndryDataT.html#a46045099a99335613063cba938a27623":[4,0,0,304,11],
 "classamrex_1_1InterpBndryDataT.html#a58930dee10ca630b2f499dc6f20aa0ac":[2,0,0,332,5],
 "classamrex_1_1InterpBndryDataT.html#a58930dee10ca630b2f499dc6f20aa0ac":[4,0,0,304,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX28 =
 "classamrex_1_1MFCellConsLinInterp.html#a74654ff59b479f8515f47d0104c5d44c":[4,0,0,62,1],
 "classamrex_1_1MFCellConsLinInterp.html#a91c24df4c8841c52503e3ce919f6a223":[2,0,0,90,4],
 "classamrex_1_1MFCellConsLinInterp.html#a91c24df4c8841c52503e3ce919f6a223":[4,0,0,62,4],
-"classamrex_1_1MFCellConsLinMinmaxLimitInterp.html":[2,0,0,91],
-"classamrex_1_1MFCellConsLinMinmaxLimitInterp.html":[4,0,0,63],
-"classamrex_1_1MFCellConsLinMinmaxLimitInterp.html#a5f943556caa9c3b333032429b73de0ff":[2,0,0,91,1]
+"classamrex_1_1MFCellConsLinMinmaxLimitInterp.html":[2,0,0,91]
 };

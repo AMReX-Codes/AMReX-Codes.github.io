@@ -660,6 +660,7 @@ var hierarchy =
       [ "amrex::MLCellLinOpT< MF >", "classamrex_1_1MLCellLinOpT.html", [
         [ "amrex::MLCellABecLapT< MF >", "classamrex_1_1MLCellABecLapT.html", [
           [ "amrex::MLABecLaplacianT< MF >", "classamrex_1_1MLABecLaplacianT.html", [
+            [ "amrex::MLABecLapDriftT< MF >", "classamrex_1_1MLABecLapDriftT.html", null ],
             [ "amrex::MLTensorOpT< MF >", "classamrex_1_1MLTensorOpT.html", null ]
           ] ],
           [ "amrex::MLALaplacianT< MF >", "classamrex_1_1MLALaplacianT.html", null ],
@@ -677,6 +678,7 @@ var hierarchy =
       [ "amrex::MLCellLinOpT< MultiFab >", "classamrex_1_1MLCellLinOpT.html", [
         [ "amrex::MLCellABecLapT< MultiFab >", "classamrex_1_1MLCellABecLapT.html", [
           [ "amrex::MLABecLaplacianT< MultiFab >", "classamrex_1_1MLABecLaplacianT.html", [
+            [ "amrex::MLABecLapDriftT< MultiFab >", "classamrex_1_1MLABecLapDriftT.html", null ],
             [ "amrex::MLTensorOpT< MultiFab >", "classamrex_1_1MLTensorOpT.html", null ]
           ] ],
           [ "amrex::MLALaplacianT< MultiFab >", "classamrex_1_1MLALaplacianT.html", null ],

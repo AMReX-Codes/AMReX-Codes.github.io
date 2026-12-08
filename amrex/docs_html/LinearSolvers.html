@@ -210,6 +210,64 @@ there is the option to use</p>
 <p>Note, however, that the solver behavior is the same regardless of which functions you
 use to set the coefficients. These functions solely copy the constant value(s) to a MultiFab
 internal to <code class="docutils literal notranslate"><span class="pre">MLMG</span></code> and so no appreciable efficiency gains can be expected.</p>
+<p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLABecLapDrift</span></code> (header <code class="docutils literal notranslate"><span class="pre">AMReX_MLABecLapDrift.H</span></code>) is an
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLABecLaplacian</span></code> with an upwind drift term,</p>
+<div class="math notranslate nohighlight">
+\[(A \alpha - B \nabla \cdot \beta \nabla - C \nabla \cdot \vec{c}) \phi = f,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\vec{c}\)</span> holds face velocities. This is, for example, the
+drift-diffusion operator of the electrons in a plasma. The flux through a face
+is <span class="math notranslate nohighlight">\(\vec{c}\)</span> times the cell value upwind of it. Through a Dirichlet face
+the drift brings in the boundary value, and through a coarse/fine face the
+coarse value (first-order upwind from the coarse cell), so that upwinding
+holds at any cell Péclet number. Set the three scalars and the face velocities
+on every AMR level:</p>
+<blockquote>
+<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">setScalars</span><span class="w"> </span><span class="p">(</span><span class="n">Real</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">setDriftCoeffs</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amrlev</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="n">MultiFab</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="p">,</span><span class="n">AMREX_SPACEDIM</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">setDriftRelaxation</span><span class="w"> </span><span class="p">(</span><span class="n">Real</span><span class="w"> </span><span class="n">omega</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span><span class="w"> </span><span class="c1">// optional, default 1</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>The term is stable when <span class="math notranslate nohighlight">\(C\)</span> has the sign opposite to <span class="math notranslate nohighlight">\(B\)</span>’s.
+<span class="math notranslate nohighlight">\(\vec{c}\)</span> must not enter through a Neumann face (of the domain, or the
+coarse/fine boundary of a level 0 that does not cover it), where the ghost cell
+is the cell itself and the inflow would be a source proportional to
+<span class="math notranslate nohighlight">\(\phi\)</span>; the solver aborts if it does. Use a Dirichlet face or
+<span class="math notranslate nohighlight">\(\vec{c} = 0\)</span> there. <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setScalars</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span></code> keeps <span class="math notranslate nohighlight">\(C\)</span>, and
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setScalars</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></code> turns the term off; with <span class="math notranslate nohighlight">\(C = 0\)</span> (the
+default) the operator matches <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLABecLaplacian</span></code>. <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">define</span></code> also keeps
+the scalars and removes the face velocities, so after a regrid call
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setDriftCoeffs</span></code> again on every level; the solver aborts if a level is
+missing. A cell with <span class="math notranslate nohighlight">\(a = 0\)</span> and <span class="math notranslate nohighlight">\(\beta = 0\)</span> on all its faces
+needs the drift to flow out of it through at least one face; otherwise its
+equation has no diagonal term and the smoother cannot update it.</p>
+<p>The operator is not symmetric: the smoother relaxes the whole operator
+(Gauss-Seidel or Jacobi, damped by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setDriftRelaxation</span></code>), and BiCGStab,
+the default, is the bottom solver to use; the CG bottom solvers are allowed but
+may not converge. The hypre, PETSc and AlgMG bottom solvers, semi-coarsening,
+a hidden dimension, and Robin or inhomogeneous Neumann boundary conditions are
+not available with drift, and mixed precision, overset masks and NSolve are
+not available with this operator at all. Without Dirichlet boundaries and with
+<span class="math notranslate nohighlight">\(A = 0\)</span>, the operator is singular when no drift crosses the boundary of
+the level, and MLMG then makes the right-hand side solvable as without drift;
+with several components, the drift of either all or none of them must cross
+it.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getFluxes</span></code> includes the drift flux, divided by <span class="math notranslate nohighlight">\(B\)</span> like the
+diffusive flux unless <span class="math notranslate nohighlight">\(B = 0\)</span>.</p>
+<p>Multigrid cycles rebuild the operator on each coarser level, where the cell
+Péclet number <span class="math notranslate nohighlight">\(|C \vec{c}| h / |B \beta|\)</span> doubles. When the drift
+dominates there, for example where it flows towards walls or stagnation
+points, the cycles alone can stall or diverge (“MLMG failing so lets stop
+here”). Then solve with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GMRESMLMG</span></code> (section
+<a class="reference internal" href="#sec-linearsolver-gmres"><span class="std std-ref">GMRES</span></a>), which uses MLMG as its preconditioner and
+converges in a few tens of iterations in such cases, or limit the coarsening
+with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">LPInfo</span><span class="o">::</span><span class="n">setMaxCoarseningLevel</span></code>.</p>
+<p>The relaxation factor of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setDriftRelaxation</span></code> is 1 by default. Unlike the
+1.15 of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLABecLaplacian</span></code>’s 3D Gauss-Seidel, over-relaxation with drift
+helps only while the drift is weak: in 3D tests, 1.15 took 10-20% fewer
+iterations when the cell Péclet number was below about 4, but more beyond
+about 10, until the solve diverged, while 1 stayed robust. With weak drift
+throughout, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">setDriftRelaxation</span><span class="p">(</span><span class="mf">1.15</span><span class="p">)</span></code> can be worth setting.</p>
 <p>For <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLNodeLaplacian</span></code>,
 one can set the variable <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">sigma</span></code> with the member function</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">setSigma</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amrlev</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">MultiFab</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_sigma</span><span class="p">);</span>
@@ -283,6 +341,9 @@ following functions to compute gradient <span class="math notranslate nohighligh
 <span class="kt">void</span><span class="w"> </span><span class="nf">getFluxes</span><span class="w">       </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Vector</span><span class="o">&lt;</span><span class="n">Array</span><span class="o">&lt;</span><span class="n">MultiFab</span><span class="o">*</span><span class="p">,</span><span class="n">AMREX_SPACEDIM</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">a_fluxes</span><span class="p">);</span>
 </pre></div>
 </div>
+<p>For the cell-centered ABecLaplacian operators, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getFluxes</span></code> returns the
+fluxes divided by <span class="math notranslate nohighlight">\(B\)</span>, that is <span class="math notranslate nohighlight">\(-\beta \nabla \phi\)</span>, unless
+<span class="math notranslate nohighlight">\(B = 0\)</span>, where they are not scaled.</p>
 </section>
 </section>
 <section id="boundary-conditions">

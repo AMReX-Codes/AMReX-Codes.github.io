@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"AMReX__iMultiFab_8H_source.html":[5,0,0,2,129],
+"AMReX__iMultiFab_8cpp.html":[5,0,0,2,128],
 "AMReX__mc__jgt__table_8H.html":[5,0,0,4,80],
 "AMReX__mc__jgt__table_8H_source.html":[5,0,0,4,80],
 "AMReX__parstream_8H.html":[5,0,0,2,188],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "classamrex_1_1AlgPartition.html#a92217d5d86f2431d832aab6dd2d3088b":[2,0,0,374,4],
 "classamrex_1_1AlgPartition.html#a92217d5d86f2431d832aab6dd2d3088b":[4,0,0,346,4],
 "classamrex_1_1AlgPartition.html#a9b3a156ee6253024e7c53fc692695bac":[2,0,0,374,5],
-"classamrex_1_1AlgPartition.html#a9b3a156ee6253024e7c53fc692695bac":[4,0,0,346,5],
-"classamrex_1_1AlgPartition.html#aaa09828d430364ce6ca8cdc0a89cb341":[2,0,0,374,13],
-"classamrex_1_1AlgPartition.html#aaa09828d430364ce6ca8cdc0a89cb341":[4,0,0,346,13]
+"classamrex_1_1AlgPartition.html#a9b3a156ee6253024e7c53fc692695bac":[4,0,0,346,5]
 };

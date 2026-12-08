@@ -549,6 +549,7 @@ var annotated_dup =
       [ "CsrSorted", "structamrex_1_1CsrSorted.html", "structamrex_1_1CsrSorted" ],
       [ "CsrValid", "structamrex_1_1CsrValid.html", "structamrex_1_1CsrValid" ],
       [ "SpMatrix", "classamrex_1_1SpMatrix.html", "classamrex_1_1SpMatrix" ],
+      [ "MLABecLapDriftT", "classamrex_1_1MLABecLapDriftT.html", "classamrex_1_1MLABecLapDriftT" ],
       [ "MLABecLaplacianT", "classamrex_1_1MLABecLaplacianT.html", "classamrex_1_1MLABecLaplacianT" ],
       [ "MLALaplacianT", "classamrex_1_1MLALaplacianT.html", "classamrex_1_1MLALaplacianT" ],
       [ "MLAlgMG", "classamrex_1_1MLAlgMG.html", "classamrex_1_1MLAlgMG" ],
