@@ -1,5 +1,7 @@
 var NAVTREEINDEX13 =
 {
+"classamrex_1_1CellQuadratic.html":[2,0,0,81],
+"classamrex_1_1CellQuadratic.html":[4,0,0,53],
 "classamrex_1_1CellQuadratic.html#a29356c571502616f35a19405ce0ab31d":[2,0,0,81,0],
 "classamrex_1_1CellQuadratic.html#a29356c571502616f35a19405ce0ab31d":[4,0,0,53,0],
 "classamrex_1_1CellQuadratic.html#ac42aae63c74e1e3dbacbde8f2f0d8a0a":[2,0,0,81,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX13 =
 "classamrex_1_1DenseBins.html#ae473c8e815b04d40ff93bff59c3513d5":[2,0,0,420,11],
 "classamrex_1_1DenseBins.html#ae473c8e815b04d40ff93bff59c3513d5":[4,0,0,392,11],
 "classamrex_1_1DenseBins.html#ae914634726f075979b5e855a5fda0924":[2,0,0,420,0],
-"classamrex_1_1DenseBins.html#ae914634726f075979b5e855a5fda0924":[4,0,0,392,0],
-"classamrex_1_1DenseBins.html#af98199a3fd0f724083761ddea28e4606":[2,0,0,420,15],
-"classamrex_1_1DenseBins.html#af98199a3fd0f724083761ddea28e4606":[4,0,0,392,15]
+"classamrex_1_1DenseBins.html#ae914634726f075979b5e855a5fda0924":[4,0,0,392,0]
 };

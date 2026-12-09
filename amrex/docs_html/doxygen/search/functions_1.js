@@ -69,7 +69,7 @@ var searchData=
   ['alloc_5fin_5fplace_66',['alloc_in_place',['../classamrex_1_1Arena.html#a18a5c53c39c116ad9f84779dbd455154',1,'amrex::Arena::alloc_in_place()'],['../classamrex_1_1CArena.html#a61c3deadcb0c3c69b91ecec373b086ee',1,'amrex::CArena::alloc_in_place(void *pt, std::size_t szmin, std::size_t szmax) final']]],
   ['alloc_5fprotected_67',['alloc_protected',['../classamrex_1_1CArena.html#acb20836b76ef5e5c0fb002637132c442',1,'amrex::CArena']]],
   ['alloc_5fscratch_5fspace_68',['alloc_scratch_space',['../structamrex_1_1FFT_1_1Plan.html#acf9983cf90ff0dd8d773191c58f64bb6',1,'amrex::FFT::Plan']]],
-  ['allocate_69',['allocate',['../structamrex_1_1ArenaAllocatorBase.html#a4919b893b36a2d5ae0687fcfab9e622c',1,'amrex::ArenaAllocatorBase']]],
+  ['allocate_69',['allocate',['../structamrex_1_1ArenaAllocatorBase.html#a4919b893b36a2d5ae0687fcfab9e622c',1,'amrex::ArenaAllocatorBase::allocate()'],['../classamrex_1_1ParticleLevelAllocator.html#ae8c1894042050f0b8cdfeb10fe013cb3',1,'amrex::ParticleLevelAllocator::allocate()']]],
   ['allocate_5fin_5fplace_70',['allocate_in_place',['../structamrex_1_1ArenaAllocatorBase.html#aacfd8a11b41714538a068f8a0003d0b0',1,'amrex::ArenaAllocatorBase']]],
   ['allocate_5fsystem_71',['allocate_system',['../classamrex_1_1Arena.html#afc721e195430f79b2d1b287c490ef0fb',1,'amrex::Arena']]],
   ['allocolddata_72',['allocOldData',['../classamrex_1_1AmrLevel.html#a6508a7e48f0d9da16e52fe4c79917ed3',1,'amrex::AmrLevel::allocOldData()'],['../classamrex_1_1StateData.html#ac696f694c50d2b6251f9576fabfdedcb',1,'amrex::StateData::allocOldData()']]],

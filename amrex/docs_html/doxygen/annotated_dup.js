@@ -631,6 +631,8 @@ var annotated_dup =
       [ "TransformerGhost", "structamrex_1_1TransformerGhost.html", "structamrex_1_1TransformerGhost" ],
       [ "ParticleHeader", "structamrex_1_1ParticleHeader.html", "structamrex_1_1ParticleHeader" ],
       [ "FilterPositiveID", "structamrex_1_1FilterPositiveID.html", "structamrex_1_1FilterPositiveID" ],
+      [ "ParticleTileConfig", "structamrex_1_1ParticleTileConfig.html", "structamrex_1_1ParticleTileConfig" ],
+      [ "ParticleLevelAllocator", "classamrex_1_1ParticleLevelAllocator.html", "classamrex_1_1ParticleLevelAllocator" ],
       [ "AssignGrid", "structamrex_1_1AssignGrid.html", "structamrex_1_1AssignGrid" ],
       [ "ParticleLocator", "classamrex_1_1ParticleLocator.html", "classamrex_1_1ParticleLocator" ],
       [ "AmrAssignGrid", "structamrex_1_1AmrAssignGrid.html", "structamrex_1_1AmrAssignGrid" ],

@@ -21,6 +21,7 @@ var structamrex_1_1ParticleTile =
     [ "cpu", "structamrex_1_1ParticleTile.html#acd6829f21f92c9aba7864a790b9200df", null ],
     [ "cpu", "structamrex_1_1ParticleTile.html#abddb89433aca18a1eb4c513c44a9c621", null ],
     [ "define", "structamrex_1_1ParticleTile.html#acf5558fefbc76e04f45b4a34363067bc", null ],
+    [ "defineComponents", "structamrex_1_1ParticleTile.html#a3f663e7a13a2a3de296fc9826d7096a9", null ],
     [ "empty", "structamrex_1_1ParticleTile.html#abe6aa2080bb4a68eaded92e7e3e6efd6", null ],
     [ "GetArrayOfStructs", "structamrex_1_1ParticleTile.html#aa92e6f89cc1ffded2a7e6063eaa359f8", null ],
     [ "GetArrayOfStructs", "structamrex_1_1ParticleTile.html#a79cba7c6371b7d37766d6dd434a12ea8", null ],

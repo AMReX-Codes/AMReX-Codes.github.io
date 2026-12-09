@@ -796,6 +796,10 @@ Classes</h2></td></tr>
 <tr class="memitem:ParticleHeader" id="r_ParticleHeader"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1ParticleHeader.html">ParticleHeader</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metadata prefix of an <a class="el" href="classamrex_1_1AMReX.html" title="Runtime context stored for each active amrex::Initialize() call.">AMReX</a> particle "Header" file.  <a href="structamrex_1_1ParticleHeader.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FilterPositiveID" id="r_FilterPositiveID"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1FilterPositiveID.html">FilterPositiveID</a></td></tr>
+<tr class="memitem:ParticleTileConfig" id="r_ParticleTileConfig"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1ParticleTileConfig.html">ParticleTileConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a particle tile needs to know about its particle container: the number and names of its Struct-of-Arrays components, and the memory arena it allocates from.  <a href="structamrex_1_1ParticleTileConfig.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ParticleLevelAllocator" id="r_ParticleLevelAllocator"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1ParticleLevelAllocator.html">ParticleLevelAllocator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The allocator of a ParticleLevel. It allocates memory like std::allocator, and sets up the particle tiles that the map creates without being given one.  <a href="classamrex_1_1ParticleLevelAllocator.html#details">More...</a><br /></td></tr>
 <tr class="memitem:AssignGrid" id="r_AssignGrid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1AssignGrid.html">AssignGrid</a></td></tr>
 <tr class="memitem:ParticleLocator" id="r_ParticleLocator"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1ParticleLocator.html">ParticleLocator</a></td></tr>
 <tr class="memitem:AmrAssignGrid" id="r_AmrAssignGrid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1AmrAssignGrid.html">AmrAssignGrid</a></td></tr>
@@ -994,6 +998,9 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a8648cbd4e6106b3c326f25bc408e68c7 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8648cbd4e6106b3c326f25bc408e68c7">ParticleContainerPureSoA</a> = <a class="el" href="classamrex_1_1ParticleContainer__impl.html">ParticleContainer_impl</a>&lt;<a class="el" href="structamrex_1_1SoAParticle.html">SoAParticle</a>&lt;T_NArrayReal, T_NArrayInt&gt;, T_NArrayReal, T_NArrayInt, Allocator, CellAssignor&gt;</td></tr>
 <tr class="memitem:a10df8a4d0d4fecc94079527bf9f3b2f5" id="r_a10df8a4d0d4fecc94079527bf9f3b2f5"><td class="memTemplParams" colspan="2">template&lt;class RType = ParticleReal, class IType = int, class CellAssignor = DefaultAssignor&gt; </td></tr>
 <tr class="memitem:a10df8a4d0d4fecc94079527bf9f3b2f5 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10df8a4d0d4fecc94079527bf9f3b2f5">ParticleContainerRTSoA</a> = <a class="el" href="classamrex_1_1ParticleContainer__impl.html">ParticleContainer_impl</a>&lt;<a class="el" href="structamrex_1_1RTSoAParticle.html">RTSoAParticle</a>&lt;RType, IType&gt;, 0, 0, <a class="el" href="classamrex_1_1PolymorphicArenaAllocator.html">PolymorphicArenaAllocator</a>, CellAssignor&gt;</td></tr>
+<tr class="memitem:a206ca24827fdf73ff3b138fa9a586223" id="r_a206ca24827fdf73ff3b138fa9a586223"><td class="memTemplParams" colspan="2">template&lt;class Tile&gt; </td></tr>
+<tr class="memitem:a206ca24827fdf73ff3b138fa9a586223 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a206ca24827fdf73ff3b138fa9a586223">ParticleLevelMap</a></td></tr>
+<tr class="memdesc:a206ca24827fdf73ff3b138fa9a586223"><td class="mdescLeft">&#160;</td><td class="mdescRight">The particle tiles of one AMR level, keyed by (grid index, local tile index).  <br /></td></tr>
 <tr class="memitem:a7f06e07a04e54f8a1e164e48c557930d" id="r_a7f06e07a04e54f8a1e164e48c557930d"><td class="memTemplParams" colspan="2">template&lt;class RType, class IType&gt; </td></tr>
 <tr class="memitem:a7f06e07a04e54f8a1e164e48c557930d template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f06e07a04e54f8a1e164e48c557930d">ConstParticleTileDataRT</a> = <a class="el" href="structamrex_1_1ParticleTileDataRT.html">ParticleTileDataRT</a>&lt;const RType, const IType&gt;</td></tr>
 <tr class="memitem:a619405b743283b7611cc3151f4a20f9d" id="r_a619405b743283b7611cc3151f4a20f9d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a619405b743283b7611cc3151f4a20f9d">TracerParIter</a> = <a class="el" href="#abf22aeebd97596ca71817e90d0d39f2f">ParIter</a>&lt;3&gt;</td></tr>
@@ -3556,6 +3563,12 @@ requires (<a class="el" href="structamrex_1_1IsParticleContainer.html">IsParticl
 <tr class="memitem:a98a4510c386952b8df2cc667425e3654" id="r_a98a4510c386952b8df2cc667425e3654"><td class="memTemplParams" colspan="2">template&lt;class PC, class Buffer, class UnpackPolicy&gt; <br />
 requires (<a class="el" href="structamrex_1_1IsParticleContainer.html">IsParticleContainer</a>&lt;PC&gt;::value)</td></tr>
 <tr class="memitem:a98a4510c386952b8df2cc667425e3654 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98a4510c386952b8df2cc667425e3654">unpackRemotes</a> (PC &amp;pc, const <a class="el" href="structamrex_1_1ParticleCopyPlan.html">ParticleCopyPlan</a> &amp;plan, Buffer &amp;rcv_buffer, UnpackPolicy const &amp;policy)</td></tr>
+<tr class="memitem:a9da0227ff2f22f21593188a6fa551e2b" id="r_a9da0227ff2f22f21593188a6fa551e2b"><td class="memTemplParams" colspan="2">template&lt;class Tile&gt; </td></tr>
+<tr class="memitem:a9da0227ff2f22f21593188a6fa551e2b template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9da0227ff2f22f21593188a6fa551e2b">defineParticleTile</a> (Tile &amp;tile, <a class="el" href="structamrex_1_1ParticleTileConfig.html">ParticleTileConfig</a> &amp;c)</td></tr>
+<tr class="memdesc:a9da0227ff2f22f21593188a6fa551e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Give tile all the components in a_config, including the ones added at runtime.  <br /></td></tr>
+<tr class="memitem:afce3013ea9e8ddf8ad7338006954e2a5" id="r_afce3013ea9e8ddf8ad7338006954e2a5"><td class="memTemplParams" colspan="2">template&lt;class Tile&gt; </td></tr>
+<tr class="memitem:afce3013ea9e8ddf8ad7338006954e2a5 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afce3013ea9e8ddf8ad7338006954e2a5">setParticleLevelConfig</a> (<a class="el" href="#a206ca24827fdf73ff3b138fa9a586223">ParticleLevelMap</a>&lt; Tile &gt; &amp;pmap, std::shared_ptr&lt; <a class="el" href="structamrex_1_1ParticleTileConfig.html">ParticleTileConfig</a> &gt; const &amp;a_config)</td></tr>
+<tr class="memdesc:afce3013ea9e8ddf8ad7338006954e2a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the tiles that pmap creates from now on be set up from a_config. The tiles pmap already has are kept as they are.  <br /></td></tr>
 <tr class="memitem:a47897d234837878ab6265c66c1ad1189" id="r_a47897d234837878ab6265c66c1ad1189"><td class="memTemplParams" colspan="2">template&lt;class PC, class MF, class F&gt; <br />
 requires (<a class="el" href="structamrex_1_1IsParticleContainer.html">IsParticleContainer</a>&lt;PC&gt;::value)</td></tr>
 <tr class="memitem:a47897d234837878ab6265c66c1ad1189 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47897d234837878ab6265c66c1ad1189">ParticleToMesh</a> (PC const &amp;pc, MF &amp;mf, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> lev, F const &amp;f, bool zero_out_input=true)</td></tr>
@@ -5123,6 +5136,29 @@ template&lt;class RType = ParticleReal, class IType = int, class CellAssignor = 
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a206ca24827fdf73ff3b138fa9a586223" name="a206ca24827fdf73ff3b138fa9a586223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a206ca24827fdf73ff3b138fa9a586223">&#9670;&#160;</a></span>ParticleLevelMap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Tile&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a206ca24827fdf73ff3b138fa9a586223">amrex::ParticleLevelMap</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> std::map&lt;std::pair&lt;int, int&gt;, Tile, std::less&lt;std::pair&lt;int, int&gt;&gt;,</div>
+<div class="line">                                  <a class="code hl_class" href="classamrex_1_1ParticleLevelAllocator.html">ParticleLevelAllocator&lt;std::pair&lt;const std::pair&lt;int, int&gt;</a>, Tile&gt;, Tile&gt;&gt;</div>
+<div class="ttc" id="aclassamrex_1_1ParticleLevelAllocator_html"><div class="ttname"><a href="classamrex_1_1ParticleLevelAllocator.html">amrex::ParticleLevelAllocator</a></div><div class="ttdoc">The allocator of a ParticleLevel. It allocates memory like std::allocator, and sets up the particle t...</div><div class="ttdef"><b>Definition</b> AMReX_ParticleLevel.H:95</div></div>
+</div><!-- fragment -->
+<p>The particle tiles of one AMR level, keyed by (grid index, local tile index). </p>
+<p>This is a std::map with a <a class="el" href="classamrex_1_1ParticleLevelAllocator.html" title="The allocator of a ParticleLevel. It allocates memory like std::allocator, and sets up the particle t...">ParticleLevelAllocator</a>. A tile it creates without being given one, with operator[] or try_emplace(key), has all the components of its <a class="el" href="group__amrex__particles.html#ga129a233bd6984e1406add174096ea1db">ParticleContainer</a>, including the ones added at runtime. For a <a class="el" href="group__amrex__particles.html#ga129a233bd6984e1406add174096ea1db">ParticleContainer</a> with a <a class="el" href="classamrex_1_1PolymorphicArenaAllocator.html">PolymorphicArenaAllocator</a>, the tile also uses the container's arena, if it has been set. Tiles added with insert, or with emplace from a tile, are added as they are given.</p>
+<p>Code that names this type should use <a class="el" href="classamrex_1_1ParticleContainer__impl.html#aff4bb5dd1c3e10c1d4c5083056d690a9">ParticleContainer::ParticleLevel</a> (or auto), not std::map&lt;std::pair&lt;int,int&gt;, Tile&gt;, which is a different type. </p>
 
 </div>
 </div>
@@ -11780,6 +11816,32 @@ template&lt;typename DstTile, typename SrcTile, std::integral Index, typename N&
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a9da0227ff2f22f21593188a6fa551e2b" name="a9da0227ff2f22f21593188a6fa551e2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9da0227ff2f22f21593188a6fa551e2b">&#9670;&#160;</a></span>defineParticleTile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Tile&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::defineParticleTile </td>
+          <td>(</td>
+          <td class="paramtype">Tile &amp;</td>          <td class="paramname"><span class="paramname"><em>tile</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structamrex_1_1ParticleTileConfig.html">ParticleTileConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Give tile all the components in a_config, including the ones added at runtime. </p>
+<p>For a tile with a <a class="el" href="classamrex_1_1PolymorphicArenaAllocator.html">PolymorphicArenaAllocator</a>, the tile also gets the arena in a_config if it has been set; otherwise only its components are set up. A <a class="el" href="structamrex_1_1ParticleTileRT.html">ParticleTileRT</a> cannot be defined without an arena, so it is left as it is until the arena is set. </p>
 
 </div>
 </div>
@@ -44358,6 +44420,31 @@ template&lt;MultiFabLike MF&gt; </div>
 </div><div class="memdoc">
 <p>Set the idcpu value at once, based on a particle id and cpuid</p>
 <p>This can be used in initialization and assignments, to avoid writing twice into the same memory bank. </p>
+
+</div>
+</div>
+<a id="afce3013ea9e8ddf8ad7338006954e2a5" name="afce3013ea9e8ddf8ad7338006954e2a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afce3013ea9e8ddf8ad7338006954e2a5">&#9670;&#160;</a></span>setParticleLevelConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Tile&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::setParticleLevelConfig </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a206ca24827fdf73ff3b138fa9a586223">ParticleLevelMap</a>&lt; Tile &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pmap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="structamrex_1_1ParticleTileConfig.html">ParticleTileConfig</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a_config</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Make the tiles that pmap creates from now on be set up from a_config. The tiles pmap already has are kept as they are. </p>
 
 </div>
 </div>

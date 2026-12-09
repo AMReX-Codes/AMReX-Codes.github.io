@@ -12,9 +12,10 @@ var searchData=
   ['intvector_9',['IntVector',['../classamrex_1_1NeighborParticleContainer__impl.html#ab857ed49316fabe89d7990e0caff819c',1,'amrex::NeighborParticleContainer_impl::IntVector'],['../classamrex_1_1ParIterBase__impl.html#af511bb0ba2cf4fa1b60188914ec13cb7',1,'amrex::ParIterBase_impl::IntVector'],['../classamrex_1_1ParIter__impl.html#add93f64ceb09f7385f2c85b3130bf62f',1,'amrex::ParIter_impl::IntVector'],['../classamrex_1_1ParConstIter__impl.html#ae6b60527dc650e6fd9cc30ea98dc5dfd',1,'amrex::ParConstIter_impl::IntVector'],['../classamrex_1_1ParticleContainer__impl.html#acc301a126a29e5a25eba6ae159190ff4',1,'amrex::ParticleContainer_impl::IntVector'],['../structamrex_1_1ParticleTile.html#ab198bf3467e469c8c1bfa13f1c53799a',1,'amrex::ParticleTile::IntVector'],['../structamrex_1_1ParticleTileRT.html#aa39da5ca7b9aa924beb07931433615f9',1,'amrex::ParticleTileRT::IntVector'],['../structamrex_1_1StructOfArrays.html#af1be308a287422ae2a6580556249eb3d',1,'amrex::StructOfArrays::IntVector']]],
   ['inverse_5ft_10',['Inverse_t',['../namespaceamrex_1_1NonLocalBC.html#a430c8082ad574a6b6dccc89f82cd76a1',1,'amrex::NonLocalBC']]],
   ['io_5fbuffer_11',['IO_Buffer',['../classamrex_1_1VisMFBuffer.html#a1b2038a46c20c406d77023b6cdc956c0',1,'amrex::VisMFBuffer']]],
-  ['isconvertible_12',['IsConvertible',['../namespaceamrex.html#a7f0b8e516fca3f16ab31d7f8c7bf4bdd',1,'amrex']]],
-  ['isdetected_13',['IsDetected',['../namespaceamrex.html#a6dac3c25dd640bed3dcb9e6834b789e8',1,'amrex']]],
-  ['isdetectedexact_14',['IsDetectedExact',['../namespaceamrex.html#aef3e07c8211720301816ce3bf0fb8976',1,'amrex']]],
-  ['iterator_15',['Iterator',['../classamrex_1_1ArrayOfStructs.html#ab633fb0409feac5e4f6630b0d307a116',1,'amrex::ArrayOfStructs']]],
-  ['iterator_16',['iterator',['../classamrex_1_1BoxList.html#ad652e92fe1eaacabb971a11038426ff6',1,'amrex::BoxList::iterator'],['../classamrex_1_1PODVector.html#a5895b3a2414fe5808db523612e438ab8',1,'amrex::PODVector::iterator']]]
+  ['is_5falways_5fequal_12',['is_always_equal',['../classamrex_1_1ParticleLevelAllocator.html#a45101e8a48388f134a5bf137e0bacace',1,'amrex::ParticleLevelAllocator']]],
+  ['isconvertible_13',['IsConvertible',['../namespaceamrex.html#a7f0b8e516fca3f16ab31d7f8c7bf4bdd',1,'amrex']]],
+  ['isdetected_14',['IsDetected',['../namespaceamrex.html#a6dac3c25dd640bed3dcb9e6834b789e8',1,'amrex']]],
+  ['isdetectedexact_15',['IsDetectedExact',['../namespaceamrex.html#aef3e07c8211720301816ce3bf0fb8976',1,'amrex']]],
+  ['iterator_16',['Iterator',['../classamrex_1_1ArrayOfStructs.html#ab633fb0409feac5e4f6630b0d307a116',1,'amrex::ArrayOfStructs']]],
+  ['iterator_17',['iterator',['../classamrex_1_1BoxList.html#ad652e92fe1eaacabb971a11038426ff6',1,'amrex::BoxList::iterator'],['../classamrex_1_1PODVector.html#a5895b3a2414fe5808db523612e438ab8',1,'amrex::PODVector::iterator']]]
 ];

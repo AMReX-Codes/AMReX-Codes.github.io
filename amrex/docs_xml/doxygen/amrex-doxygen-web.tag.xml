@@ -8425,6 +8425,7 @@
     <includes id="AMReX__iMultiFab_8H" name="AMReX_iMultiFab.H" local="no" import="no" module="no" objc="no">AMReX_iMultiFab.H</includes>
     <includes id="AMReX__ParticleLocator_8H" name="AMReX_ParticleLocator.H" local="no" import="no" module="no" objc="no">AMReX_ParticleLocator.H</includes>
     <includes id="AMReX__DenseBins_8H" name="AMReX_DenseBins.H" local="no" import="no" module="no" objc="no">AMReX_DenseBins.H</includes>
+    <includes id="AMReX__ParticleLevel_8H" name="AMReX_ParticleLevel.H" local="no" import="no" module="no" objc="no">AMReX_ParticleLevel.H</includes>
     <class kind="struct">amrex::ParticleHandshakeWindow</class>
     <class kind="class">amrex::ParticleContainerBase</class>
     <namespace>amrex</namespace>
@@ -8486,6 +8487,17 @@
     <includes id="AMReX__WriteBinaryParticleData_8H" name="AMReX_WriteBinaryParticleData.H" local="no" import="no" module="no" objc="no">AMReX_WriteBinaryParticleData.H</includes>
     <includes id="AMReX__VisMF_8H" name="AMReX_VisMF.H" local="no" import="no" module="no" objc="no">AMReX_VisMF.H</includes>
     <class kind="struct">amrex::FilterPositiveID</class>
+    <namespace>amrex</namespace>
+  </compound>
+  <compound kind="file">
+    <name>AMReX_ParticleLevel.H</name>
+    <path>/home/runner/work/amrex/amrex/Src/Particle/</path>
+    <filename>AMReX__ParticleLevel_8H.html</filename>
+    <includes id="AMReX__Arena_8H" name="AMReX_Arena.H" local="no" import="no" module="no" objc="no">AMReX_Arena.H</includes>
+    <includes id="AMReX__BLassert_8H" name="AMReX_BLassert.H" local="no" import="no" module="no" objc="no">AMReX_BLassert.H</includes>
+    <class kind="struct">amrex::ParticleTileConfig</class>
+    <class kind="class">amrex::ParticleLevelAllocator</class>
+    <class kind="struct">amrex::ParticleLevelAllocator::rebind</class>
     <namespace>amrex</namespace>
   </compound>
   <compound kind="file">
@@ -60500,10 +60512,10 @@
       <arglist></arglist>
     </member>
     <member kind="typedef">
-      <type>std::map&lt; std::pair&lt; int, int &gt;, ParticleTileType &gt;</type>
+      <type>ParticleLevelMap&lt; ParticleTileType &gt;</type>
       <name>ParticleLevel</name>
       <anchorfile>classamrex_1_1ParticleContainer__impl.html</anchorfile>
-      <anchor>a2a95432c01c58984730881db4e162f02</anchor>
+      <anchor>aff4bb5dd1c3e10c1d4c5083056d690a9</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -62127,6 +62139,20 @@
       <anchor>acaa5cea3d2bd6ed396a169f4057f45d3</anchor>
       <arglist>() const</arglist>
     </member>
+    <member kind="function" protection="protected">
+      <type>ParticleTileConfig &amp;</type>
+      <name>tileConfig</name>
+      <anchorfile>classamrex_1_1ParticleContainerBase.html</anchorfile>
+      <anchor>ac3a74cb5d61c53a5546dc8278a0441f1</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>ParticleTileConfig const &amp;</type>
+      <name>tileConfig</name>
+      <anchorfile>classamrex_1_1ParticleContainerBase.html</anchorfile>
+      <anchor>a17e9b985f0817eff5f88a200572cde6a</anchor>
+      <arglist>() const</arglist>
+    </member>
     <member kind="variable" protection="protected">
       <type>int</type>
       <name>m_verbose</name>
@@ -62163,10 +62189,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="protected">
-      <type>Arena *</type>
-      <name>m_arena</name>
+      <type>std::shared_ptr&lt; ParticleTileConfig &gt;</type>
+      <name>m_tile_config</name>
       <anchorfile>classamrex_1_1ParticleContainerBase.html</anchorfile>
-      <anchor>ae968111a4e6a727889fa145dff69406e</anchor>
+      <anchor>afad4148124be750304464dcce5b618e8</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="protected">
@@ -63035,6 +63061,132 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>amrex::ParticleLevelAllocator</name>
+    <filename>classamrex_1_1ParticleLevelAllocator.html</filename>
+    <templarg>class T</templarg>
+    <templarg>class Tile</templarg>
+    <class kind="struct">amrex::ParticleLevelAllocator::rebind</class>
+    <member kind="typedef">
+      <type>T</type>
+      <name>value_type</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a8d1e20a7a6252e502ff7bc986b812729</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::true_type</type>
+      <name>propagate_on_container_copy_assignment</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a092b78f4357d8d2a6d4894530a725a3e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::true_type</type>
+      <name>propagate_on_container_move_assignment</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a9fa7785da4ae769c117d9a20e627aa95</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::true_type</type>
+      <name>propagate_on_container_swap</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a9f2d0213c5782106b358152304b2a2b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::true_type</type>
+      <name>is_always_equal</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a45101e8a48388f134a5bf137e0bacace</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>ParticleLevelAllocator</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>ab275ccb1d68d0be90938abfb4aee8049</anchor>
+      <arglist>() noexcept=default</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>ParticleLevelAllocator</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>ac95107226b11cf061dd45abc0d031eec</anchor>
+      <arglist>(std::shared_ptr&lt; ParticleTileConfig &gt; a_config) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>ParticleLevelAllocator</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a2be651505fc4294a5ee8183100f58b34</anchor>
+      <arglist>(ParticleLevelAllocator const &amp;) noexcept=default</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~ParticleLevelAllocator</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a240354b56d4288cf6c36de81d387ecef</anchor>
+      <arglist>()=default</arglist>
+    </member>
+    <member kind="function">
+      <type>ParticleLevelAllocator &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>abc342f5a48777719e0f0b946899aea6d</anchor>
+      <arglist>(ParticleLevelAllocator const &amp;other) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>ParticleLevelAllocator</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a80dcb9813a9ca5bb4c2f8d91ba52ca3e</anchor>
+      <arglist>(ParticleLevelAllocator&lt; U, Tile &gt; const &amp;other) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>T *</type>
+      <name>allocate</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>ae8c1894042050f0b8cdfeb10fe013cb3</anchor>
+      <arglist>(std::size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>deallocate</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a2be0722c42e2122e3aff94702bd33681</anchor>
+      <arglist>(T *p, std::size_t n) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>construct</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>aed7f38adc47947af392c723fae30540d</anchor>
+      <arglist>(U *p, Args &amp;&amp;... args)</arglist>
+    </member>
+    <member kind="function">
+      <type>std::shared_ptr&lt; ParticleTileConfig &gt; const &amp;</type>
+      <name>config</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>abedf68ac23cdaea6f5060dc1593c0ada</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="friend">
+      <type>friend void</type>
+      <name>swap</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>a5f29fe7a4c750a8902fd6cfbee80ee59</anchor>
+      <arglist>(ParticleLevelAllocator &amp;a, ParticleLevelAllocator &amp;b) noexcept</arglist>
+    </member>
+    <member kind="friend">
+      <type>friend bool</type>
+      <name>operator==</name>
+      <anchorfile>classamrex_1_1ParticleLevelAllocator.html</anchorfile>
+      <anchor>ac4ba9de085be171bf10ca8b9a6e78142</anchor>
+      <arglist>(ParticleLevelAllocator const &amp;, ParticleLevelAllocator&lt; U, Tile &gt; const &amp;) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>amrex::ParticleLocator</name>
     <filename>classamrex_1_1ParticleLocator.html</filename>
     <templarg>class Bins</templarg>
@@ -63350,6 +63502,13 @@
       <anchorfile>structamrex_1_1ParticleTile.html</anchorfile>
       <anchor>a207649c83f3dc2af085a3f5600c6cc72</anchor>
       <arglist>(ParticleTile &amp;&amp;) noexcept=default</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>defineComponents</name>
+      <anchorfile>structamrex_1_1ParticleTile.html</anchorfile>
+      <anchor>a3f663e7a13a2a3de296fc9826d7096a9</anchor>
+      <arglist>(int a_num_runtime_real, int a_num_runtime_int, std::vector&lt; std::string &gt; *soa_rdata_names=nullptr, std::vector&lt; std::string &gt; *soa_idata_names=nullptr)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -63706,6 +63865,45 @@
       <name>has_polymorphic_allocator</name>
       <anchorfile>structamrex_1_1ParticleTile.html</anchorfile>
       <anchor>a4e84b52c63a1a0e132c1b231a570cdf1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>amrex::ParticleTileConfig</name>
+    <filename>structamrex_1_1ParticleTileConfig.html</filename>
+    <member kind="variable">
+      <type>int</type>
+      <name>num_runtime_real</name>
+      <anchorfile>structamrex_1_1ParticleTileConfig.html</anchorfile>
+      <anchor>ab37dcc515ca3c0f19b49043e175fcc0d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>num_runtime_int</name>
+      <anchorfile>structamrex_1_1ParticleTileConfig.html</anchorfile>
+      <anchor>ad50ba5ce409030e4a8824d75a8c531f2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::vector&lt; std::string &gt;</type>
+      <name>soa_rdata_names</name>
+      <anchorfile>structamrex_1_1ParticleTileConfig.html</anchorfile>
+      <anchor>a273d1db51c98bccb3793ae1d797b8627</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::vector&lt; std::string &gt;</type>
+      <name>soa_idata_names</name>
+      <anchorfile>structamrex_1_1ParticleTileConfig.html</anchorfile>
+      <anchor>a98830a0678d1c3727570b1a0b209a0cf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>Arena *</type>
+      <name>arena</name>
+      <anchorfile>structamrex_1_1ParticleTileConfig.html</anchorfile>
+      <anchor>afa89a9c96094e6aefea75d1f2b054f3d</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -68518,6 +68716,18 @@
       <anchorfile>classamrex_1_1RealVectND.html</anchorfile>
       <anchor>ae40d48a6beebe5c352d0bfe2bab43468</anchor>
       <arglist>() noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>amrex::ParticleLevelAllocator::rebind</name>
+    <filename>structamrex_1_1ParticleLevelAllocator_1_1rebind.html</filename>
+    <templarg>class U</templarg>
+    <member kind="typedef">
+      <type>ParticleLevelAllocator&lt; U, Tile &gt;</type>
+      <name>other</name>
+      <anchorfile>structamrex_1_1ParticleLevelAllocator_1_1rebind.html</anchorfile>
+      <anchor>acf7b95984baf482744f497fdd5b8a56b</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -77046,6 +77256,8 @@
     <class kind="struct">amrex::TransformerGhost</class>
     <class kind="struct">amrex::ParticleHeader</class>
     <class kind="struct">amrex::FilterPositiveID</class>
+    <class kind="struct">amrex::ParticleTileConfig</class>
+    <class kind="class">amrex::ParticleLevelAllocator</class>
     <class kind="struct">amrex::AssignGrid</class>
     <class kind="class">amrex::ParticleLocator</class>
     <class kind="struct">amrex::AmrAssignGrid</class>
@@ -77761,6 +77973,13 @@
       <name>ParticleContainerRTSoA</name>
       <anchorfile>namespaceamrex.html</anchorfile>
       <anchor>a10df8a4d0d4fecc94079527bf9f3b2f5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::map&lt; std::pair&lt; int, int &gt;, Tile, std::less&lt; std::pair&lt; int, int &gt; &gt;, ParticleLevelAllocator&lt; std::pair&lt; const std::pair&lt; int, int &gt;, Tile &gt;, Tile &gt; &gt;</type>
+      <name>ParticleLevelMap</name>
+      <anchorfile>namespaceamrex.html</anchorfile>
+      <anchor>a206ca24827fdf73ff3b138fa9a586223</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -85340,6 +85559,20 @@
       <anchorfile>namespaceamrex.html</anchorfile>
       <anchor>a98a4510c386952b8df2cc667425e3654</anchor>
       <arglist>(PC &amp;pc, const ParticleCopyPlan &amp;plan, Buffer &amp;rcv_buffer, UnpackPolicy const &amp;policy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>defineParticleTile</name>
+      <anchorfile>namespaceamrex.html</anchorfile>
+      <anchor>a9da0227ff2f22f21593188a6fa551e2b</anchor>
+      <arglist>(Tile &amp;tile, ParticleTileConfig &amp;c)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setParticleLevelConfig</name>
+      <anchorfile>namespaceamrex.html</anchorfile>
+      <anchor>afce3013ea9e8ddf8ad7338006954e2a5</anchor>
+      <arglist>(ParticleLevelMap&lt; Tile &gt; &amp;pmap, std::shared_ptr&lt; ParticleTileConfig &gt; const &amp;a_config)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -95876,6 +96109,7 @@
     <file>AMReX_ParticleInit.H</file>
     <file>AMReX_ParticleInterpolators.H</file>
     <file>AMReX_ParticleIO.H</file>
+    <file>AMReX_ParticleLevel.H</file>
     <file>AMReX_ParticleLocator.H</file>
     <file>AMReX_ParticleMesh.H</file>
     <file>AMReX_ParticleMPIUtil.cpp</file>

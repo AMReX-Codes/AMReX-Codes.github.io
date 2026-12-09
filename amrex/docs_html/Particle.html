@@ -368,7 +368,10 @@ conditions for both SoA and AoS data. We loop over all the tiles using
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code>, and add as many particles as we want to each one. We get each
 tile with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">DefineAndReturnParticleTile</span></code>, which creates the tile if it
 does not exist yet and sets it up for every component of the container,
-including any <a class="reference internal" href="#sec-particles-runtime"><span class="std std-ref">components added at runtime</span></a>.</p>
+including any <a class="reference internal" href="#sec-particles-runtime"><span class="std std-ref">components added at runtime</span></a>.
+Indexing the map of tiles returned by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span></code>, for example
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">)[</span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">mfi</span><span class="p">.</span><span class="n">index</span><span class="p">(),</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">LocalTileIndex</span><span class="p">())]</span></code>,
+creates and sets up a tile in the same way.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">MFIter</span><span class="w"> </span><span class="n">mfi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MakeMFIter</span><span class="p">(</span><span class="n">lev</span><span class="p">);</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">isValid</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">mfi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">    </span><span class="c1">// ``particles'' starts off empty</span>
@@ -449,13 +452,50 @@ get the same default names as <code class="code highlight cpp c++ docutils liter
 (<code class="docutils literal notranslate"><span class="pre">real_compN</span></code> and <code class="docutils literal notranslate"><span class="pre">int_compN</span></code>), and an exception is thrown if one of these
 names is already in use. Shrinking removes the last runtime components together
 with their names.</p>
-<p>When you add particles to a container that has runtime components, get each
-tile with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">DefineAndReturnParticleTile</span></code> before adding any particles, as in
-the section on <a class="reference internal" href="#sec-particles-initializing"><span class="std std-ref">initializing particle data</span></a>.
-This makes sure the tile has storage for the runtime components. Do not create
-tiles by indexing the map returned by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span></code> (for example,
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">)[</span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">tile</span><span class="p">)]</span></code>): a tile created this way
-has no runtime components.</p>
+<p>A tile created with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">DefineAndReturnParticleTile</span></code>, or by indexing the map
+returned by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span></code> (for example,
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">)[</span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">tile</span><span class="p">)]</span></code>, or
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">).</span><span class="n">try_emplace</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></code>), has storage for all the runtime
+components that have been added to the container, as in the section on
+<a class="reference internal" href="#sec-particles-initializing"><span class="std std-ref">initializing particle data</span></a>. A tile added to
+that map from an existing tile, for example with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">insert</span></code> or
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">emplace</span></code>, is added as it is given.</p>
+<p>The map of tiles of a level is a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">std</span><span class="o">::</span><span class="n">map</span></code> with an allocator that sets up
+the tiles it creates. Its type is <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ParticleContainer</span><span class="o">::</span><span class="n">ParticleLevel</span></code>. Refer
+to it by that name or with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="k">auto</span></code>, not as
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ParticleTileType</span><span class="o">&gt;</span></code>, which is a different
+type.</p>
+<p>The map of a level belongs to its container. You can swap or assign it with a
+map of the same container, or with a temporary, for example to set its tiles
+aside and put them back later:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">ParticleLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MyParticleContainer</span><span class="o">::</span><span class="n">ParticleLevel</span><span class="p">;</span>
+
+<span class="n">ParticleLevel</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">pc</span><span class="p">.</span><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">));</span><span class="w"> </span><span class="c1">// tmp now holds the tiles</span>
+<span class="c1">// ...</span>
+<span class="n">pc</span><span class="p">.</span><span class="n">GetParticles</span><span class="p">(</span><span class="n">lev</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">tmp</span><span class="p">);</span><span class="w"> </span><span class="c1">// put them back</span>
+</pre></div>
+</div>
+<p>Tiles created afterwards in the map of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">pc</span></code> still have all of the
+components of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">pc</span></code>. Do not swap or assign the maps of two different
+containers, even if they have the same components: the tiles would not match the
+container they end up in, and would refer to the component names of the other
+container. Debug builds abort if this is tried. To move particles from one
+container to another, use <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">addParticles</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">copyParticles</span></code> instead. To
+make a container with the same components as an existing one, for example
+with a different allocator or memory arena, use <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">make_alike</span></code>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pc</span><span class="p">.</span><span class="n">make_alike</span><span class="o">&lt;</span><span class="n">amrex</span><span class="o">::</span><span class="n">PolymorphicArenaAllocator</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">tmp</span><span class="p">.</span><span class="n">SetArena</span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">The_Pinned_Arena</span><span class="p">());</span>
+<span class="n">tmp</span><span class="p">.</span><span class="n">copyParticles</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>For a container with a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">PolymorphicArenaAllocator</span></code>, a tile created by
+indexing the map before <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">SetArena</span></code> has been called gets its components,
+but uses the container’s arena only once it is defined with it, for example by
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">DefineAndReturnParticleTile</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Redistribute</span></code>. The exception is a
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ParticleContainerRTSoA</span></code>: a tile created by indexing its map before
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">SetArena</span></code> has been called has no components at all, so call
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">SetArena</span></code> before creating any tiles.</p>
 <p>Every component of a tile must hold one value per particle. <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">push_back</span><span class="p">(</span><span class="n">p</span><span class="p">)</span></code>
 and the array overloads of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">push_back_real</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">push_back_int</span></code> only
 add the components given as template parameters, so also add a value for each

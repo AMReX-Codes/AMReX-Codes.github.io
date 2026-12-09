@@ -1,5 +1,7 @@
 var NAVTREEINDEX14 =
 {
+"classamrex_1_1DenseBins.html#af98199a3fd0f724083761ddea28e4606":[2,0,0,420,15],
+"classamrex_1_1DenseBins.html#af98199a3fd0f724083761ddea28e4606":[4,0,0,392,15],
 "classamrex_1_1DenseBins.html#afb28e12cb0ad471d97bd65a94a2e7c3a":[2,0,0,420,5],
 "classamrex_1_1DenseBins.html#afb28e12cb0ad471d97bd65a94a2e7c3a":[4,0,0,392,5],
 "classamrex_1_1DeriveList.html":[2,0,0,52],
@@ -247,7 +249,5 @@ var NAVTREEINDEX14 =
 "classamrex_1_1EB2_1_1ComplementIF.html#af0c24caf403adfee862c7036defc2692":[4,0,0,4,12,2],
 "classamrex_1_1EB2_1_1CylinderIF.html":[2,0,0,11,15],
 "classamrex_1_1EB2_1_1CylinderIF.html":[4,0,0,4,14],
-"classamrex_1_1EB2_1_1CylinderIF.html#a5e0afe35657ac28fca148215c31180d9":[2,0,0,11,15,4],
-"classamrex_1_1EB2_1_1CylinderIF.html#a5e0afe35657ac28fca148215c31180d9":[4,0,0,4,14,4],
-"classamrex_1_1EB2_1_1CylinderIF.html#a65cc987a90a62e4c8e29302895bab48c":[2,0,0,11,15,1]
+"classamrex_1_1EB2_1_1CylinderIF.html#a5e0afe35657ac28fca148215c31180d9":[2,0,0,11,15,4]
 };

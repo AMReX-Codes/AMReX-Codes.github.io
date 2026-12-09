@@ -15,7 +15,7 @@ var searchData=
   ['allprocs_12',['AllProcs',['../classamrex_1_1Print.html#ac54860bd8ad68a5551e588ff8e01aa3b',1,'amrex::Print::AllProcs'],['../classamrex_1_1PrintToFile.html#a0067feaedbdfba6996f079b3b44162cc',1,'amrex::PrintToFile::AllProcs']]],
   ['allregular_13',['allregular',['../classamrex_1_1EB2_1_1GeometryShop.html#ad0c200b86624e027898eca991f5ded1c',1,'amrex::EB2::GeometryShop::allregular'],['../classamrex_1_1STLtools.html#a071a8fb28babb5af263c2aa74a0d979b',1,'amrex::STLtools::allregular']]],
   ['amr_5flevel_14',['amr_level',['../classamrex_1_1Amr.html#a48ea3d37aac2f07a6488cb599f45fc8b',1,'amrex::Amr']]],
-  ['arena_15',['arena',['../structamrex_1_1MFInfo.html#a343c7c4fcab4a05e69b24156ea271ed2',1,'amrex::MFInfo::arena'],['../structamrex_1_1FabInfo.html#afca3d5127ba5c2bb5cba6981a60a81ec',1,'amrex::FabInfo::arena']]],
+  ['arena_15',['arena',['../structamrex_1_1MFInfo.html#a343c7c4fcab4a05e69b24156ea271ed2',1,'amrex::MFInfo::arena'],['../structamrex_1_1FabInfo.html#afca3d5127ba5c2bb5cba6981a60a81ec',1,'amrex::FabInfo::arena'],['../structamrex_1_1ParticleTileConfig.html#afa89a9c96094e6aefea75d1f2b054f3d',1,'amrex::ParticleTileConfig::arena']]],
   ['arena_5finfo_16',['arena_info',['../classamrex_1_1Arena.html#aeb2158ba443c9b23ba0d12bcf38a66e1',1,'amrex::Arena']]],
   ['arrayofstructs_3c_20particletype_2c_20allocator_20_3e_3a_3asizeinreal_17',['SizeInReal',['../namespaceamrex.html#ae27a198b2373b3aa47a2487294416c87',1,'amrex']]],
   ['avgmem_18',['avgmem',['../structamrex_1_1MemStat.html#af46944491d4efca70face3a494959165',1,'amrex::MemStat']]]
