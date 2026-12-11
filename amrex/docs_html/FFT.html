@@ -305,7 +305,12 @@ direction. By default, the one-sided length is rounded up with
 changes only the internal FFT work arrays, not the user-provided
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> domains. Users can disable it with
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Info</span><span class="o">::</span><span class="n">setOpenBCPadding</span><span class="p">(</span><span class="nb">false</span><span class="p">)</span></code> or tune the factor count with
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Info</span><span class="o">::</span><span class="n">setOpenBCPaddingNumPrimeFactors</span><span class="p">(</span><span class="n">nfactors</span><span class="p">)</span></code>.</p>
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Info</span><span class="o">::</span><span class="n">setOpenBCPaddingNumPrimeFactors</span><span class="p">(</span><span class="n">nfactors</span><span class="p">)</span></code>.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">OpenBCSolver</span><span class="o">::</span><span class="n">solve</span></code> computes the solution only inside the domain
+the solver was built on. Values in ghost cells of the solution outside that
+domain are unspecified. To get the solution there, build the solver on a grown
+domain, as
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">PoissonOpenBC</span></code> does with its <code class="docutils literal notranslate"><span class="pre">ngrow</span></code> argument.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Geometry</span><span class="w"> </span><span class="nf">geom</span><span class="p">(...);</span>
 <span class="n">MultiFab</span><span class="w"> </span><span class="nf">soln</span><span class="p">(...);</span><span class="w"> </span><span class="c1">// soln can be either nodal or cell-centered.</span>
 <span class="n">MultiFab</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(...);</span><span class="w">  </span><span class="c1">// rhs must have the same index type as soln.</span>
