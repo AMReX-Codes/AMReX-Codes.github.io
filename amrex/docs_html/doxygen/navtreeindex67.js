@@ -1,5 +1,7 @@
 var NAVTREEINDEX67 =
 {
+"structamrex_1_1GpuArray.html#ace9a7049bbdbe82fa3111b74327c4e89":[1,5,0,0,2],
+"structamrex_1_1GpuArray.html#ad78667c1cb8624dd038f4631739608a7":[1,5,0,0,11],
 "structamrex_1_1GpuArray.html#add05bf3652e95bd7e0be382be6ba8f44":[1,5,0,0,13],
 "structamrex_1_1GpuArray.html#af3db8364fbbda3e885732664081842aa":[1,5,0,0,10],
 "structamrex_1_1GpuArray.html#afb80bdc6709c12fa9cab7ac2c8e994be":[1,5,0,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX67 =
 "structamrex_1_1Gpu_1_1SyncAtExitOnly.html#a7e595bce0f473280b55f22af555f5506":[4,0,0,1,17,0],
 "structamrex_1_1Gpu_1_1TrackedVector.html":[2,0,0,6,45],
 "structamrex_1_1Gpu_1_1TrackedVector.html":[4,0,0,1,44],
-"structamrex_1_1Gpu_1_1TrackedVector.html#a142a6aa7749753138069f15eca54b888":[2,0,0,6,45,19],
-"structamrex_1_1Gpu_1_1TrackedVector.html#a142a6aa7749753138069f15eca54b888":[4,0,0,1,44,19],
-"structamrex_1_1Gpu_1_1TrackedVector.html#a1768ec9f61df31d696be3564745ad1ef":[2,0,0,6,45,9]
+"structamrex_1_1Gpu_1_1TrackedVector.html#a142a6aa7749753138069f15eca54b888":[2,0,0,6,45,19]
 };

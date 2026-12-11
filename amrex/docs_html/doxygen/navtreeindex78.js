@@ -1,5 +1,7 @@
 var NAVTREEINDEX78 =
 {
+"structamrex_1_1ValLocPair.html#ab807eb6f06e61dab7ba41259b82dc50b":[2,0,0,322,6],
+"structamrex_1_1ValLocPair.html#ab807eb6f06e61dab7ba41259b82dc50b":[4,0,0,294,6],
 "structamrex_1_1VectorTag.html":[2,0,0,268],
 "structamrex_1_1VectorTag.html":[4,0,0,240],
 "structamrex_1_1VectorTag.html#a3769fec569be6c2c4379be5bdd1329b6":[2,0,0,268,2],

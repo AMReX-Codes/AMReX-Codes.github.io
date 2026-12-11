@@ -27,5 +27,6 @@ var structamrex_1_1FFT_1_1Plan =
     [ "pf", "structamrex_1_1FFT_1_1Plan.html#a1345bafb389a68bbb0569712f44a25d7", null ],
     [ "plan", "structamrex_1_1FFT_1_1Plan.html#ad4f253204db5955887d78cf793f6d02f", null ],
     [ "plan2", "structamrex_1_1FFT_1_1Plan.html#a30af3871ac8a1d0c955e492de9c3b891", null ],
-    [ "r2r_data_is_complex", "structamrex_1_1FFT_1_1Plan.html#acb5c971f2fa4d4d4d244d65f2df703ce", null ]
+    [ "r2r_data_is_complex", "structamrex_1_1FFT_1_1Plan.html#acb5c971f2fa4d4d4d244d65f2df703ce", null ],
+    [ "r2r_twiddle", "structamrex_1_1FFT_1_1Plan.html#a4e3372e678da3b77e976bcfe65829e42", null ]
 ];

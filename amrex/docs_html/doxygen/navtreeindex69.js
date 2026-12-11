@@ -1,5 +1,7 @@
 var NAVTREEINDEX69 =
 {
+"structamrex_1_1LinOpEnumType.html#acc2058c2f5b3c370c08f75fc71ff3bb4ad1a130e88790663b2124d7dbd3e9f81e":[4,0,0,379,1,0],
+"structamrex_1_1LinOpEnumType.html#acc2058c2f5b3c370c08f75fc71ff3bb4af5c101b5f19e97166e7531ffa1c706c4":[2,0,0,407,1,2],
 "structamrex_1_1LinOpEnumType.html#acc2058c2f5b3c370c08f75fc71ff3bb4af5c101b5f19e97166e7531ffa1c706c4":[4,0,0,379,1,2],
 "structamrex_1_1LogicalAnd.html":[1,15,10],
 "structamrex_1_1LogicalAnd.html#a5c318952861df63dc7c10b951dc3e434":[1,15,10,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX69 =
 "structamrex_1_1MLAlgMG_1_1Impl.html#ab099c9deb12c3a457c83fdb1366b8f89":[2,0,0,396,0,2],
 "structamrex_1_1MLAlgMG_1_1Impl.html#ab099c9deb12c3a457c83fdb1366b8f89":[4,0,0,368,0,2],
 "structamrex_1_1MLAlgMG_1_1Impl.html#abb4e7cc54804c3d0bf34602404cdbd78":[2,0,0,396,0,9],
-"structamrex_1_1MLAlgMG_1_1Impl.html#abb4e7cc54804c3d0bf34602404cdbd78":[4,0,0,368,0,9],
-"structamrex_1_1MLAlgMG_1_1Impl.html#abe1cf7a70a931c3566f1b15421b25fdf":[2,0,0,396,0,8],
-"structamrex_1_1MLAlgMG_1_1Impl.html#abe1cf7a70a931c3566f1b15421b25fdf":[4,0,0,368,0,8]
+"structamrex_1_1MLAlgMG_1_1Impl.html#abb4e7cc54804c3d0bf34602404cdbd78":[4,0,0,368,0,9]
 };

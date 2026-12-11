@@ -134,11 +134,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acad6002c4399f55c70311f005ccf711a template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acad6002c4399f55c70311f005ccf711a">compute_c2c</a> ()</td></tr>
 <tr class="memdesc:acad6002c4399f55c70311f005ccf711a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute the complex-to-complex plan in place.  <br /></td></tr>
 <tr class="memitem:acf9983cf90ff0dd8d773191c58f64bb6" id="r_acf9983cf90ff0dd8d773191c58f64bb6"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf9983cf90ff0dd8d773191c58f64bb6">alloc_scratch_space</a> () const</td></tr>
-<tr class="memdesc:acf9983cf90ff0dd8d773191c58f64bb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate GPU scratch space large enough to hold packed R2R data.  <br /></td></tr>
+<tr class="memdesc:acf9983cf90ff0dd8d773191c58f64bb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate GPU scratch space for the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> behind an R2R transform.  <br /></td></tr>
 <tr class="memitem:a6290c31392b5e57ad4487d10ba742a2a" id="r_a6290c31392b5e57ad4487d10ba742a2a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6290c31392b5e57ad4487d10ba742a2a">pack_r2r_buffer</a> (void *pbuf, T const *psrc) const</td></tr>
-<tr class="memdesc:a6290c31392b5e57ad4487d10ba742a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand the real R2R input into the symmetry-extended buffer expected by CUFFT/rocFFT.  <br /></td></tr>
+<tr class="memdesc:a6290c31392b5e57ad4487d10ba742a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the scratch buffer with the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> input of an R2R transform.  <br /></td></tr>
 <tr class="memitem:a28a8099234f1d2adf12743efe3efff7e" id="r_a28a8099234f1d2adf12743efe3efff7e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28a8099234f1d2adf12743efe3efff7e">unpack_r2r_buffer</a> (T *pdst, void const *pbuf) const</td></tr>
-<tr class="memdesc:a28a8099234f1d2adf12743efe3efff7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collapse the spectral R2R result back into the original real layout.  <br /></td></tr>
+<tr class="memdesc:a28a8099234f1d2adf12743efe3efff7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the R2R result from the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> output in the scratch buffer.  <br /></td></tr>
 <tr class="memitem:ac01681d91fc3c3b78d3b0bc83f728422" id="r_ac01681d91fc3c3b78d3b0bc83f728422"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0">Direction</a> D&gt; </td></tr>
 <tr class="memitem:ac01681d91fc3c3b78d3b0bc83f728422 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac01681d91fc3c3b78d3b0bc83f728422">compute_r2r</a> ()</td></tr>
 <tr class="memdesc:ac01681d91fc3c3b78d3b0bc83f728422"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute the real-to-real plan, including GPU packing/unpacking.  <br /></td></tr>
@@ -146,7 +146,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a77c84431716c58741f7938208b075136" id="r_a77c84431716c58741f7938208b075136"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c84431716c58741f7938208b075136">free_scratch_space</a> (void *<a class="el" href="AMReX__Parser__Exe__Body_8H.html#a6bd53fcf84a30c68f3aab597b988b1ba">p</a>)</td></tr>
-<tr class="memdesc:a77c84431716c58741f7938208b075136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release GPU scratch allocated via <a class="el" href="#acf9983cf90ff0dd8d773191c58f64bb6" title="Allocate GPU scratch space large enough to hold packed R2R data.">alloc_scratch_space()</a>.  <br /></td></tr>
+<tr class="memdesc:a77c84431716c58741f7938208b075136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release GPU scratch allocated via <a class="el" href="#acf9983cf90ff0dd8d773191c58f64bb6" title="Allocate GPU scratch space for the FFT behind an R2R transform.">alloc_scratch_space()</a>.  <br /></td></tr>
 <tr class="memitem:a791bb445961d41e01bb43afa0bd07b3c" id="r_a791bb445961d41e01bb43afa0bd07b3c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a791bb445961d41e01bb43afa0bd07b3c">destroy_vendor_plan</a> (<a class="el" href="#a81677e60d5121be0895d57b2483902a4">VendorPlan</a> <a class="el" href="#ad4f253204db5955887d78cf793f6d02f">plan</a>)</td></tr>
 <tr class="memdesc:a791bb445961d41e01bb43afa0bd07b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper that destroys a vendor plan of the appropriate backend type.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -162,6 +162,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a30af3871ac8a1d0c955e492de9c3b891" id="r_a30af3871ac8a1d0c955e492de9c3b891"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a81677e60d5121be0895d57b2483902a4">VendorPlan</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30af3871ac8a1d0c955e492de9c3b891">plan2</a> {}</td></tr>
 <tr class="memitem:a1345bafb389a68bbb0569712f44a25d7" id="r_a1345bafb389a68bbb0569712f44a25d7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1345bafb389a68bbb0569712f44a25d7">pf</a> = nullptr</td></tr>
 <tr class="memitem:aa7b9f4e5058b59101009f12ee378106b" id="r_aa7b9f4e5058b59101009f12ee378106b"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7b9f4e5058b59101009f12ee378106b">pb</a> = nullptr</td></tr>
+<tr class="memitem:a4e3372e678da3b77e976bcfe65829e42" id="r_a4e3372e678da3b77e976bcfe65829e42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1GpuComplex.html">GpuComplex</a>&lt; T &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e3372e678da3b77e976bcfe65829e42">r2r_twiddle</a> = nullptr</td></tr>
+<tr class="memdesc:a4e3372e678da3b77e976bcfe65829e42"><td class="mdescLeft">&#160;</td><td class="mdescRight">(cos,sin) table of an R2R plan  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="ac8d75711326a6fa1f461e4f3c08addf5" name="ac8d75711326a6fa1f461e4f3c08addf5"></a>
@@ -224,7 +226,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocate GPU scratch space large enough to hold packed R2R data. </p>
+<p>Allocate GPU scratch space for the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> behind an R2R transform. </p>
 <dl class="section return"><dt>Returns</dt><dd>Device pointer owned by <a class="el" href="group__amrex__memory.html#gae3d1414946b992f39ca41f135f12a0d1">The_Arena()</a>. </dd></dl>
 
 </div>
@@ -406,7 +408,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Release GPU scratch allocated via <a class="el" href="#acf9983cf90ff0dd8d773191c58f64bb6" title="Allocate GPU scratch space large enough to hold packed R2R data.">alloc_scratch_space()</a>. </p>
+<p>Release GPU scratch allocated via <a class="el" href="#acf9983cf90ff0dd8d773191c58f64bb6" title="Allocate GPU scratch space for the FFT behind an R2R transform.">alloc_scratch_space()</a>. </p>
 
 </div>
 </div>
@@ -746,7 +748,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Expand the real R2R input into the symmetry-extended buffer expected by CUFFT/rocFFT. </p>
+<p>Fill the scratch buffer with the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> input of an R2R transform. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pbuf</td><td>Destination buffer (scratch). </td></tr>
@@ -826,11 +828,11 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Collapse the spectral R2R result back into the original real layout. </p>
+<p>Compute the R2R result from the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> output in the scratch buffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pdst</td><td>Destination real buffer. </td></tr>
-    <tr><td class="paramname">pbuf</td><td>Scratch buffer holding the spectral data. </td></tr>
+    <tr><td class="paramname">pbuf</td><td>Scratch buffer holding the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> output. </td></tr>
   </table>
   </dd>
 </dl>
@@ -995,6 +997,24 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4e3372e678da3b77e976bcfe65829e42" name="a4e3372e678da3b77e976bcfe65829e42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e3372e678da3b77e976bcfe65829e42">&#9670;&#160;</a></span>r2r_twiddle</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structamrex_1_1GpuComplex.html">GpuComplex</a>&lt;T&gt;* <a class="el" href="structamrex_1_1FFT_1_1Plan.html">amrex::FFT::Plan</a>&lt; T &gt;::r2r_twiddle = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(cos,sin) table of an R2R plan </p>
 
 </div>
 </div>

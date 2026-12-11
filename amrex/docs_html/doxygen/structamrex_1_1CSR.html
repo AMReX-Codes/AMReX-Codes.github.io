@@ -246,7 +246,7 @@ template&lt;typename T, template&lt; typename &gt; class V, typename Index = Lon
 </div><div class="memdoc">
 
 <p>Resize the storage to accommodate <code class="param">num_rows</code> and <code class="param">num_non_zeros</code> entries. </p>
-<p>Existing data are discarded; value/column arrays are resized to the specified nonzero count and row offsets to <span class="tt">num_rows+1</span>.</p>
+<p>Value/column arrays are resized to the specified nonzero count and row offsets to <span class="tt">num_rows+1</span>. Like <span class="tt">std::vector::resize</span>, existing entries up to the new size are kept; new entries are uninitialized.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">num_rows</td><td>Row count. </td></tr>
