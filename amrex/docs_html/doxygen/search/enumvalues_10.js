@@ -14,12 +14,13 @@ var searchData=
   ['reflect_5fodd_11',['reflect_odd',['../namespaceamrex_1_1BCType.html#a2842d1189d57039c0e3551676c9910e6acc4996b629bf76870086d2318f1d4050',1,'amrex::BCType::reflect_odd'],['../namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435a07d6d90bb05e400efe2060e963ae72d3',1,'amrex::reflect_odd']]],
   ['regular_12',['regular',['../group__amrex__fab__containers.html#ggabd2e3d292645433cefc947725585f87aaaf37d08ae228a87dc6b265fd1019c97d',1,'amrex']]],
   ['relgrad_13',['RELGRAD',['../classamrex_1_1AMRErrorTag.html#addadf02bf9152fc1767831cd86b163d5a163577f1cd5fa93feb5ba1d11ffd69fb',1,'amrex::AMRErrorTag']]],
-  ['resnorm_14',['resnorm',['../namespaceamrex.html#ad6568bc5df052e827cc522b2c19fd663a0966276f0cacce122761e4b56ba1ebb5',1,'amrex']]],
-  ['reverseorder_15',['ReverseOrder',['../classamrex_1_1IntDescriptor.html#a330214b8c0c3e224aecd2d2d95c0a839a4df03ba7689cd2d0b2bceb929c949b61',1,'amrex::IntDescriptor']]],
-  ['rk4_16',['RK4',['../namespaceamrex.html#afa67f210f2e6c338d52553562f72c564af81fe250c66aad887e2086f79364f2a8',1,'amrex']]],
-  ['robin_17',['Robin',['../namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435a22d5d814d801d8b3e1a1c3fc36796de9',1,'amrex']]],
-  ['roundrobin_18',['ROUNDROBIN',['../classamrex_1_1DistributionMapping.html#ad8e078b643635f0027eb797c2d54d3b8a787ff5451e57a2271607a0143b75a38d',1,'amrex::DistributionMapping']]],
-  ['rowmajor_19',['RowMajor',['../namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20abba47a7c03289a67ca347baa3f55be2f',1,'amrex']]],
-  ['rrsfc_20',['RRSFC',['../classamrex_1_1DistributionMapping.html#ad8e078b643635f0027eb797c2d54d3b8a75876358b1ba6c4d337b466fc4404217',1,'amrex::DistributionMapping']]],
-  ['rz_21',['RZ',['../classamrex_1_1CoordSys.html#afb633344fd17c5565ce2fff188806ebaa090e74483c754250a5e0ee448bdfe8b3',1,'amrex::CoordSys']]]
+  ['reset_14',['reset',['../classamrex_1_1MLCellLinOpT.html#a23621e178183bc65cd2fb8942c2eb6c8a86266ee937d97f812a8e57d22b62ee29',1,'amrex::MLCellLinOpT']]],
+  ['resnorm_15',['resnorm',['../namespaceamrex.html#ad6568bc5df052e827cc522b2c19fd663a0966276f0cacce122761e4b56ba1ebb5',1,'amrex']]],
+  ['reverseorder_16',['ReverseOrder',['../classamrex_1_1IntDescriptor.html#a330214b8c0c3e224aecd2d2d95c0a839a4df03ba7689cd2d0b2bceb929c949b61',1,'amrex::IntDescriptor']]],
+  ['rk4_17',['RK4',['../namespaceamrex.html#afa67f210f2e6c338d52553562f72c564af81fe250c66aad887e2086f79364f2a8',1,'amrex']]],
+  ['robin_18',['Robin',['../namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435a22d5d814d801d8b3e1a1c3fc36796de9',1,'amrex']]],
+  ['roundrobin_19',['ROUNDROBIN',['../classamrex_1_1DistributionMapping.html#ad8e078b643635f0027eb797c2d54d3b8a787ff5451e57a2271607a0143b75a38d',1,'amrex::DistributionMapping']]],
+  ['rowmajor_20',['RowMajor',['../namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20abba47a7c03289a67ca347baa3f55be2f',1,'amrex']]],
+  ['rrsfc_21',['RRSFC',['../classamrex_1_1DistributionMapping.html#ad8e078b643635f0027eb797c2d54d3b8a75876358b1ba6c4d337b466fc4404217',1,'amrex::DistributionMapping']]],
+  ['rz_22',['RZ',['../classamrex_1_1CoordSys.html#afb633344fd17c5565ce2fff188806ebaa090e74483c754250a5e0ee448bdfe8b3',1,'amrex::CoordSys']]]
 ];

@@ -115,6 +115,12 @@ Inheritance diagram for amrex::MLCellLinOpT&lt; MF &gt;:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr class="memitem:a23621e178183bc65cd2fb8942c2eb6c8" id="r_a23621e178183bc65cd2fb8942c2eb6c8"><td class="memItemLeft" align="right" valign="top">enum struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8">CFLimiterMode</a> { <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8a76010858c8362d7302ef5f9436aa6639">fresh</a>
+, <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8a63d15ef0387ee37918a175e4fdd818df">tighten</a>
+, <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8a18ccf61d533b600bbf5a963359223fe4">keep</a>
+, <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8a86266ee937d97f812a8e57d22b62ee29">reset</a>
+ }</td></tr>
+<tr class="memdesc:a23621e178183bc65cd2fb8942c2eb6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">How setCFLimiterWeights sets the limiter weights.  <a href="#a23621e178183bc65cd2fb8942c2eb6c8">More...</a><br /></td></tr>
 <tr class="memitem:abe56cdfd220187e3f449fef9e4934b05" id="r_abe56cdfd220187e3f449fef9e4934b05"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe56cdfd220187e3f449fef9e4934b05">FAB</a> = typename <a class="el" href="structamrex_1_1FabDataType.html">FabDataType</a>&lt;MF&gt;::fab_type</td></tr>
 <tr class="memitem:a3e70378050fb375503b27007d78618b3" id="r_a3e70378050fb375503b27007d78618b3"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e70378050fb375503b27007d78618b3">RT</a> = typename <a class="el" href="structamrex_1_1FabDataType.html">FabDataType</a>&lt;MF&gt;::value_type</td></tr>
 <tr class="memitem:a507cfffa6d7098331e08cc35e7c19e18" id="r_a507cfffa6d7098331e08cc35e7c19e18"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a507cfffa6d7098331e08cc35e7c19e18">BCType</a> = <a class="el" href="namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435">LinOpBCType</a></td></tr>
@@ -157,6 +163,19 @@ requires (!std::same_as&lt;MF,AMF&gt;)</td></tr>
 <tr class="memdesc:aae0589f189ee2d39dadca3a308e3df9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this operator is a tensor solve.  <br /></td></tr>
 <tr class="memitem:a28d4c00dc8448c2c8f10dc519a42ae0f" id="r_a28d4c00dc8448c2c8f10dc519a42ae0f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28d4c00dc8448c2c8f10dc519a42ae0f">updateSolBC</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const MF &amp;crse_bcdata) const</td></tr>
 <tr class="memdesc:a28d4c00dc8448c2c8f10dc519a42ae0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh stored solution BC data from coarse inputs.  <br /></td></tr>
+<tr class="memitem:a79e13aee3fe805c6edf9cccdac9eb1ae" id="r_a79e13aee3fe805c6edf9cccdac9eb1ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79e13aee3fe805c6edf9cccdac9eb1ae">setCFLimiter</a> (bool flag)</td></tr>
+<tr class="memdesc:a79e13aee3fe805c6edf9cccdac9eb1ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable the bound-preserving coarse/fine limiter (opt-in).  <br /></td></tr>
+<tr class="memitem:a05d17fd574e51b13864fcb70a208c357" id="r_a05d17fd574e51b13864fcb70a208c357"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05d17fd574e51b13864fcb70a208c357">hasCFLimiter</a> () const noexcept</td></tr>
+<tr class="memitem:a1471755a8549171c5f40bcdb0ed03692" id="r_a1471755a8549171c5f40bcdb0ed03692"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1471755a8549171c5f40bcdb0ed03692">computeCFLimiter</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;a_sol)</td></tr>
+<tr class="memdesc:a1471755a8549171c5f40bcdb0ed03692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the coarse/fine limiter weights from a solution: each weight is the largest theta in [0,1] that keeps the ghost value of <code class="param">a_sol</code> in [min(c,f0), max(c,f0)].  <br /></td></tr>
+<tr class="memitem:a96d56efd402c42f4a30bcf17ac9def34" id="r_a96d56efd402c42f4a30bcf17ac9def34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96d56efd402c42f4a30bcf17ac9def34">tightenCFLimiter</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;a_sol)</td></tr>
+<tr class="memdesc:a96d56efd402c42f4a30bcf17ac9def34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tighten the coarse/fine limiter weights so that they also bound the ghost values of <code class="param">a_sol:</code> each weight becomes the smaller of its current value and the one computeCFLimiter would give. Decreases of at most 1e-6 are not made, so a return value of 0 means the operator is unchanged.  <br /></td></tr>
+<tr class="memitem:a1fb7d1dbc6ac2c39bf0ed519ff7024da" id="r_a1fb7d1dbc6ac2c39bf0ed519ff7024da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fb7d1dbc6ac2c39bf0ed519ff7024da">resetCFLimiter</a> ()</td></tr>
+<tr class="memdesc:a1fb7d1dbc6ac2c39bf0ed519ff7024da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the coarse/fine limiter weights back to 1 (operator unchanged).  <br /></td></tr>
+<tr class="memitem:a3eddafea0510fd6896762be5deffa189" id="r_a3eddafea0510fd6896762be5deffa189"><td class="memItemLeft" align="right" valign="top">std::pair&lt; <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3eddafea0510fd6896762be5deffa189">setCFLimiterWeights</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;a_sol, <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8">CFLimiterMode</a> mode)</td></tr>
+<tr class="memdesc:a3eddafea0510fd6896762be5deffa189"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the coarse/fine limiter weights and the matching smoother weights (public because it contains a device lambda; use computeCFLimiter, tightenCFLimiter or resetCFLimiter).  <br /></td></tr>
+<tr class="memitem:a53f0c7957d9171bccdc7e2fea4923308" id="r_a53f0c7957d9171bccdc7e2fea4923308"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53f0c7957d9171bccdc7e2fea4923308">applyCFLimiter</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, MF &amp;in, <a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a> bc_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry) const</td></tr>
+<tr class="memdesc:a53f0c7957d9171bccdc7e2fea4923308"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overwrite the coarse/fine ghost values of <code class="param">in</code> with the limited ones (public because it contains a device lambda).  <br /></td></tr>
 <tr class="memitem:a6bb9614b2635f9935e7cb8816074a2ef" id="r_a6bb9614b2635f9935e7cb8816074a2ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bb9614b2635f9935e7cb8816074a2ef">updateCorBC</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const MF &amp;crse_bcdata) const</td></tr>
 <tr class="memdesc:a6bb9614b2635f9935e7cb8816074a2ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh stored correction BC data from coarse inputs.  <br /></td></tr>
 <tr class="memitem:a251a2f1de9fea9f0d0230e04b19c078e" id="r_a251a2f1de9fea9f0d0230e04b19c078e"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a251a2f1de9fea9f0d0230e04b19c078e">applyBC</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;in, <a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a> bc_mode, <a class="el" href="#afaa558995ac0e6dace1b2539572250a7">StateMode</a> s_mode, const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *bndry=nullptr, bool skip_fillboundary=false) const</td></tr>
@@ -416,6 +435,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:adea2b3f1ae225b362412d89a851bb679" id="r_adea2b3f1ae225b362412d89a851bb679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adea2b3f1ae225b362412d89a851bb679">m_bndry_sol_zero</a></td></tr>
 <tr class="memitem:a8ea2fb547b5b9b37d88880948073e00c" id="r_a8ea2fb547b5b9b37d88880948073e00c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; BndryCondLoc &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ea2fb547b5b9b37d88880948073e00c">m_bcondloc</a></td></tr>
 <tr class="memitem:ab50c53ea7ff9c53bf37ac816e0663406" id="r_ab50c53ea7ff9c53bf37ac816e0663406"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1BndryRegisterT.html">BndryRegisterT</a>&lt; MF &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab50c53ea7ff9c53bf37ac816e0663406">m_undrrelxr</a></td></tr>
+<tr class="memitem:ab638d6e18ac7c4bf63074d5a93191cc1" id="r_ab638d6e18ac7c4bf63074d5a93191cc1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab638d6e18ac7c4bf63074d5a93191cc1">m_cf_limit</a> = false</td></tr>
+<tr class="memitem:a084f3dc42a36338fc31bcdd50669d597" id="r_a084f3dc42a36338fc31bcdd50669d597"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1BndryRegisterT.html">BndryRegisterT</a>&lt; MF &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a084f3dc42a36338fc31bcdd50669d597">m_cf_theta</a></td></tr>
 <tr class="memitem:afc7ca30a55c5e8fe02ac7d5dabf1d21f" id="r_afc7ca30a55c5e8fe02ac7d5dabf1d21f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="classamrex_1_1MultiMask.html">MultiMask</a>, 2 *3 &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc7ca30a55c5e8fe02ac7d5dabf1d21f">m_maskvals</a></td></tr>
 <tr class="memitem:af29ed070015666e58d890685cb491900" id="r_af29ed070015666e58d890685cb491900"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::unique_ptr&lt; <a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af29ed070015666e58d890685cb491900">m_norm_fine_mask</a></td></tr>
 <tr class="memitem:a22cdf5d6b191ab3c883b7167e9f94ebe" id="r_a22cdf5d6b191ab3c883b7167e9f94ebe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1YAFluxRegisterT.html">YAFluxRegisterT</a>&lt; MF &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22cdf5d6b191ab3c883b7167e9f94ebe">m_fluxreg</a></td></tr>
@@ -618,6 +639,43 @@ template&lt;typename MF&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a23621e178183bc65cd2fb8942c2eb6c8" name="a23621e178183bc65cd2fb8942c2eb6c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23621e178183bc65cd2fb8942c2eb6c8">&#9670;&#160;</a></span>CFLimiterMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum struct <a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8">amrex::MLCellLinOpT::CFLimiterMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How setCFLimiterWeights sets the limiter weights. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a23621e178183bc65cd2fb8942c2eb6c8a76010858c8362d7302ef5f9436aa6639" name="a23621e178183bc65cd2fb8942c2eb6c8a76010858c8362d7302ef5f9436aa6639"></a>fresh&#160;</td><td class="fielddoc"><p>from the solution </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a23621e178183bc65cd2fb8942c2eb6c8a63d15ef0387ee37918a175e4fdd818df" name="a23621e178183bc65cd2fb8942c2eb6c8a63d15ef0387ee37918a175e4fdd818df"></a>tighten&#160;</td><td class="fielddoc"><p>min of the current weights and those from the solution </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a23621e178183bc65cd2fb8942c2eb6c8a18ccf61d533b600bbf5a963359223fe4" name="a23621e178183bc65cd2fb8942c2eb6c8a18ccf61d533b600bbf5a963359223fe4"></a>keep&#160;</td><td class="fielddoc"><p>keep the weights, refresh the smoother weights </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a23621e178183bc65cd2fb8942c2eb6c8a86266ee937d97f812a8e57d22b62ee29" name="a23621e178183bc65cd2fb8942c2eb6c8a86266ee937d97f812a8e57d22b62ee29"></a>reset&#160;</td><td class="fielddoc"><p>all 1 </p>
+</td></tr>
+</table>
 
 </div>
 </div>
@@ -912,6 +970,50 @@ template&lt;typename MF&gt; </div>
 </dl>
 
 <p>Reimplemented in <a class="el" href="classamrex_1_1MLTerrainPoisson.html#afb269ab75fd0755a720e65252f4b5731">amrex::MLTerrainPoisson</a>.</p>
+
+</div>
+</div>
+<a id="a53f0c7957d9171bccdc7e2fea4923308" name="a53f0c7957d9171bccdc7e2fea4923308"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53f0c7957d9171bccdc7e2fea4923308">&#9670;&#160;</a></span>applyCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::applyCFLimiter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MF &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a5f24e3a713313778626619bfd96ebc96">BCMode</a></td>          <td class="paramname"><span class="paramname"><em>bc_mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt; MF &gt; *</td>          <td class="paramname"><span class="paramname"><em>bndry</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Overwrite the coarse/fine ghost values of <code class="param">in</code> with the limited ones (public because it contains a device lambda). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amrlev</td><td>AMR level (&gt; 0), multigrid level 0. </td></tr>
+    <tr><td class="paramname">in</td><td>Data whose ghost cells are filled. </td></tr>
+    <tr><td class="paramname">bc_mode</td><td>Homogeneous or inhomogeneous boundary values. </td></tr>
+    <tr><td class="paramname">bndry</td><td>Boundary values for the inhomogeneous case. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -1316,6 +1418,35 @@ template&lt;typename MF&gt; </div>
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a2d4d30ced4338e56ab924a5d1e13eb9b">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classamrex_1_1MLTerrainPoisson.html#ad22b4307e32a16e26ed53d7f11177320">amrex::MLTerrainPoisson</a>.</p>
+
+</div>
+</div>
+<a id="a1471755a8549171c5f40bcdb0ed03692" name="a1471755a8549171c5f40bcdb0ed03692"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1471755a8549171c5f40bcdb0ed03692">&#9670;&#160;</a></span>computeCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::computeCFLimiter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a_sol</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the coarse/fine limiter weights from a solution: each weight is the largest theta in [0,1] that keeps the ghost value of <code class="param">a_sol</code> in [min(c,f0), max(c,f0)]. </p>
+<p>setLevelBC must have been called on every level. The coarse/fine boundary values the operator holds become those of <code class="param">a_sol</code>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a_sol</td><td>Per-level solution (valid cells are used). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of ghost values (summed over ranks) with a weight below 1. </dd></dl>
 
 </div>
 </div>
@@ -1757,6 +1888,33 @@ template&lt;typename MF&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Per-component offsets. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#ad442df090fcca5bff7ce7574f21ebecc">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a05d17fd574e51b13864fcb70a208c357" name="a05d17fd574e51b13864fcb70a208c357"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05d17fd574e51b13864fcb70a208c357">&#9670;&#160;</a></span>hasCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::hasCFLimiter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -2325,6 +2483,27 @@ template&lt;typename MF&gt; </div>
 
 </div>
 </div>
+<a id="a1fb7d1dbc6ac2c39bf0ed519ff7024da" name="a1fb7d1dbc6ac2c39bf0ed519ff7024da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb7d1dbc6ac2c39bf0ed519ff7024da">&#9670;&#160;</a></span>resetCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::resetCFLimiter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the coarse/fine limiter weights back to 1 (operator unchanged). </p>
+
+</div>
+</div>
 <a id="a8fe32c0c44457162e10249a3405d3a31" name="a8fe32c0c44457162e10249a3405d3a31"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8fe32c0c44457162e10249a3405d3a31">&#9670;&#160;</a></span>restriction()</h2>
 
@@ -2378,6 +2557,77 @@ template&lt;typename MF&gt; </div>
 <p>Implements <a class="el" href="classamrex_1_1MLLinOpT.html#aee3f3df0d83ef41c04eb1eef68f41797">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classamrex_1_1MLEBABecLap.html#ac3f718d6287795057a0c6935c56d37ba">amrex::MLEBABecLap</a>.</p>
+
+</div>
+</div>
+<a id="a79e13aee3fe805c6edf9cccdac9eb1ae" name="a79e13aee3fe805c6edf9cccdac9eb1ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79e13aee3fe805c6edf9cccdac9eb1ae">&#9670;&#160;</a></span>setCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::setCFLimiter </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>flag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable the bound-preserving coarse/fine limiter (opt-in). </p>
+<p>At a coarse/fine Dirichlet face the fine-level ghost value is extrapolated from the coarse value and up to maxorder-1 fine cells. With maxorder &gt; 2 the extrapolation can overshoot: next to a steep fine profile the ghost value lies outside [c, f0] (c the coarse value, f0 the first fine cell), and the face flux can drain a coarse cell that holds nothing, so a non-negative field turns negative.</p>
+<p>With the limiter, each ghost value (per cell and component) is theta*g_high + (1-theta)*g_linear, with a weight theta in [0,1] held by the operator. The weights are 1 (operator unchanged) until computeCFLimiter or tightenCFLimiter sets them from a solution, and nothing else changes them: solves, apply, residuals and fluxes all use the weights the operator holds, so the operator stays linear.</p>
+<p>The iteration that makes the bound hold for the solution of a solve belongs to the application, e.g.,</p>
+<div class="fragment"><div class="line">op.setCFLimiter(<span class="keyword">true</span>);</div>
+<div class="line">mlmg.solve(sol, rhs, tol_rel, tol_abs);</div>
+<div class="line"><span class="keywordflow">for</span> (<span class="keywordtype">int</span> it = 0; it &lt; max_outer; ++it) {</div>
+<div class="line">    <span class="keywordflow">if</span> (op.tightenCFLimiter(<a class="code hl_function" href="namespaceamrex.html#a51100fabe18e8030b106160d35ee8480">GetVecOfConstPtrs</a>(sol)) == 0) { <span class="keywordflow">break</span>; }</div>
+<div class="line">    mlmg.solve(sol, rhs, tol_rel, tol_abs);</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespaceamrex_html_a51100fabe18e8030b106160d35ee8480"><div class="ttname"><a href="namespaceamrex.html#a51100fabe18e8030b106160d35ee8480">amrex::GetVecOfConstPtrs</a></div><div class="ttdeci">Vector&lt; const T * &gt; GetVecOfConstPtrs(const Vector&lt; T &gt; &amp;a)</div><div class="ttdef"><b>Definition</b> AMReX_Vector.H:94</div></div>
+</div><!-- fragment --><p>Intended for bounded fields (mass fractions, concentrations) in scalar cell-centered operators (<a class="el" href="group__amrex__solver__mlmg.html#ga8fa5f5f75c7efc3ebccc3b680cdf8ce8">MLABecLaplacian</a>, <a class="el" href="group__amrex__solver__mlmg.html#ga399b88e08d312dc6dc61e2e99f93097f">MLPoisson</a>). Not supported with EB, for tensor operators or with mixed precision (<a class="el" href="structamrex_1_1LPInfo.html#ae64587dbfe1fd5294278298c10fae4ce">LPInfo::setMixedPrecision</a>). Applied on AMR levels &gt; 0, normal direction only (the tangential interpolation of the coarse values is not limited).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flag</td><td>Enable (true) or disable (false) the limiter. Disabling discards the weights. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3eddafea0510fd6896762be5deffa189" name="a3eddafea0510fd6896762be5deffa189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eddafea0510fd6896762be5deffa189">&#9670;&#160;</a></span>setCFLimiterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> &gt; <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::setCFLimiterWeights </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a_sol</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a23621e178183bc65cd2fb8942c2eb6c8">CFLimiterMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the coarse/fine limiter weights and the matching smoother weights (public because it contains a device lambda; use computeCFLimiter, tightenCFLimiter or resetCFLimiter). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a_sol</td><td>Per-level solution (modes fresh and tighten only). </td></tr>
+    <tr><td class="paramname">mode</td><td>How the weights are set. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of ghost values (summed over ranks) with a weight below 1, and the number whose weight decreased. </dd></dl>
 
 </div>
 </div>
@@ -2719,6 +2969,35 @@ template&lt;typename MF&gt; </div>
 
 </div>
 </div>
+<a id="a96d56efd402c42f4a30bcf17ac9def34" name="a96d56efd402c42f4a30bcf17ac9def34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96d56efd402c42f4a30bcf17ac9def34">&#9670;&#160;</a></span>tightenCFLimiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::tightenCFLimiter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; MF const * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a_sol</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tighten the coarse/fine limiter weights so that they also bound the ghost values of <code class="param">a_sol:</code> each weight becomes the smaller of its current value and the one computeCFLimiter would give. Decreases of at most 1e-6 are not made, so a return value of 0 means the operator is unchanged. </p>
+<p>setLevelBC must have been called on every level. The coarse/fine boundary values the operator holds become those of <code class="param">a_sol</code>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a_sol</td><td>Per-level solution (valid cells are used). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of ghost values (summed over ranks) whose weight decreased. </dd></dl>
+
+</div>
+</div>
 <a id="a8681147e6aa6a83cba4451adda7b719c" name="a8681147e6aa6a83cba4451adda7b719c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8681147e6aa6a83cba4451adda7b719c">&#9670;&#160;</a></span>unapplyMetricTerm()</h2>
 
@@ -3011,6 +3290,54 @@ template&lt;typename MF&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt;std::unique_ptr&lt;<a class="el" href="classamrex_1_1MLMGBndryT.html">MLMGBndryT</a>&lt;MF&gt; &gt; &gt; <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::m_bndry_sol_zero</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab638d6e18ac7c4bf63074d5a93191cc1" name="ab638d6e18ac7c4bf63074d5a93191cc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab638d6e18ac7c4bf63074d5a93191cc1">&#9670;&#160;</a></span>m_cf_limit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::m_cf_limit = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a084f3dc42a36338fc31bcdd50669d597" name="a084f3dc42a36338fc31bcdd50669d597"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a084f3dc42a36338fc31bcdd50669d597">&#9670;&#160;</a></span>m_cf_theta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt;std::unique_ptr&lt;<a class="el" href="classamrex_1_1BndryRegisterT.html">BndryRegisterT</a>&lt;MF&gt; &gt; &gt; <a class="el" href="classamrex_1_1MLCellLinOpT.html">amrex::MLCellLinOpT</a>&lt; MF &gt;::m_cf_theta</td>
         </tr>
       </table>
   </td>

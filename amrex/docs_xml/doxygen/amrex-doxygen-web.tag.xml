@@ -46359,6 +46359,17 @@
     <filename>classamrex_1_1MLCellLinOpT.html</filename>
     <templarg>typename MF</templarg>
     <base>amrex::MLLinOpT&lt; MF &gt;</base>
+    <member kind="enumeration">
+      <type></type>
+      <name>CFLimiterMode</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a23621e178183bc65cd2fb8942c2eb6c8</anchor>
+      <arglist></arglist>
+      <enumvalue file="classamrex_1_1MLCellLinOpT.html" anchor="a23621e178183bc65cd2fb8942c2eb6c8a76010858c8362d7302ef5f9436aa6639">fresh</enumvalue>
+      <enumvalue file="classamrex_1_1MLCellLinOpT.html" anchor="a23621e178183bc65cd2fb8942c2eb6c8a63d15ef0387ee37918a175e4fdd818df">tighten</enumvalue>
+      <enumvalue file="classamrex_1_1MLCellLinOpT.html" anchor="a23621e178183bc65cd2fb8942c2eb6c8a18ccf61d533b600bbf5a963359223fe4">keep</enumvalue>
+      <enumvalue file="classamrex_1_1MLCellLinOpT.html" anchor="a23621e178183bc65cd2fb8942c2eb6c8a86266ee937d97f812a8e57d22b62ee29">reset</enumvalue>
+    </member>
     <member kind="typedef">
       <type>typename FabDataType&lt; MF &gt;::fab_type</type>
       <name>FAB</name>
@@ -46505,6 +46516,55 @@
       <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
       <anchor>a28d4c00dc8448c2c8f10dc519a42ae0f</anchor>
       <arglist>(int amrlev, const MF &amp;crse_bcdata) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a79e13aee3fe805c6edf9cccdac9eb1ae</anchor>
+      <arglist>(bool flag)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>hasCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a05d17fd574e51b13864fcb70a208c357</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>Long</type>
+      <name>computeCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a1471755a8549171c5f40bcdb0ed03692</anchor>
+      <arglist>(const Vector&lt; MF const * &gt; &amp;a_sol)</arglist>
+    </member>
+    <member kind="function">
+      <type>Long</type>
+      <name>tightenCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a96d56efd402c42f4a30bcf17ac9def34</anchor>
+      <arglist>(const Vector&lt; MF const * &gt; &amp;a_sol)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resetCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a1fb7d1dbc6ac2c39bf0ed519ff7024da</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>std::pair&lt; Long, Long &gt;</type>
+      <name>setCFLimiterWeights</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a3eddafea0510fd6896762be5deffa189</anchor>
+      <arglist>(const Vector&lt; MF const * &gt; &amp;a_sol, CFLimiterMode mode)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>applyCFLimiter</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a53f0c7957d9171bccdc7e2fea4923308</anchor>
+      <arglist>(int amrlev, MF &amp;in, BCMode bc_mode, const MLMGBndryT&lt; MF &gt; *bndry) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -46833,6 +46893,20 @@
       <name>m_undrrelxr</name>
       <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
       <anchor>ab50c53ea7ff9c53bf37ac816e0663406</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>bool</type>
+      <name>m_cf_limit</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>ab638d6e18ac7c4bf63074d5a93191cc1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>Vector&lt; std::unique_ptr&lt; BndryRegisterT&lt; MF &gt; &gt; &gt;</type>
+      <name>m_cf_theta</name>
+      <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
+      <anchor>a084f3dc42a36338fc31bcdd50669d597</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="protected">
