@@ -1135,6 +1135,9 @@ var hierarchy =
     [ "std::vector&lt; amrex::Vector&lt; amrex::iMultiFab &gt;, std::allocator&lt; amrex::Vector&lt; amrex::iMultiFab &gt; &gt; &gt;", null, [
       [ "amrex::Vector< amrex::Vector< amrex::iMultiFab > >", "classamrex_1_1Vector.html", null ]
     ] ],
+    [ "std::vector&lt; amrex::Vector&lt; amrex::LayoutData&lt; amrex::GpuArray&lt; bool, 2 *3 &gt; &gt; &gt;, std::allocator&lt; amrex::Vector&lt; amrex::LayoutData&lt; amrex::GpuArray&lt; bool, 2 *3 &gt; &gt; &gt; &gt; &gt;", null, [
+      [ "amrex::Vector< amrex::Vector< amrex::LayoutData< amrex::GpuArray< bool, 2 *3 > > > >", "classamrex_1_1Vector.html", null ]
+    ] ],
     [ "std::vector&lt; amrex::Vector&lt; amrex::LayoutData&lt; int &gt; &gt;, std::allocator&lt; amrex::Vector&lt; amrex::LayoutData&lt; int &gt; &gt; &gt; &gt;", null, [
       [ "amrex::Vector< amrex::Vector< amrex::LayoutData< int > > >", "classamrex_1_1Vector.html", null ]
     ] ],
