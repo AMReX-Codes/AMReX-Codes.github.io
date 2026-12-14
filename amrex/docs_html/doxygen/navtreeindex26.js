@@ -1,5 +1,7 @@
 var NAVTREEINDEX26 =
 {
+"classamrex_1_1HypreIJIface.html#a8b576bcb75a14d303f4737994eac2b93":[4,0,0,335,5],
+"classamrex_1_1HypreIJIface.html#a91c92171286c63a09c8fe5bd6807f0b6":[2,0,0,363,13],
 "classamrex_1_1HypreIJIface.html#a91c92171286c63a09c8fe5bd6807f0b6":[4,0,0,335,13],
 "classamrex_1_1HypreIJIface.html#aa519417203a86774395f30648b2f8720":[2,0,0,363,7],
 "classamrex_1_1HypreIJIface.html#aa519417203a86774395f30648b2f8720":[4,0,0,335,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX26 =
 "classamrex_1_1IParser.html#aec5f0bb22e4084d50b12adbda2cc56ff":[1,15,15,0],
 "classamrex_1_1IndexTypeND.html":[1,1,5],
 "classamrex_1_1IndexTypeND.html#a042a6d6988a3f2ce079d145a086e0515":[1,1,5,15],
-"classamrex_1_1IndexTypeND.html#a0513be1f47d4c2340c47213356e281df":[1,1,5,21],
-"classamrex_1_1IndexTypeND.html#a08d58549e0f7297273cf3320c685bde9":[1,1,5,29],
-"classamrex_1_1IndexTypeND.html#a1230fcc247da6ba2f6fc05fa619c4b39":[1,1,5,5]
+"classamrex_1_1IndexTypeND.html#a0513be1f47d4c2340c47213356e281df":[1,1,5,21]
 };

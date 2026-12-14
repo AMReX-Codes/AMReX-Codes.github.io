@@ -320,6 +320,32 @@ requires ((sizeof(T) &lt;= 36*8) &amp;&amp; // so there is enough shared memory 
 <tr class="memitem:gab4e0fa80e6873e53208d917854f37129 template"><td class="memItemLeft" align="right" valign="top">OutIter&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__amrex__collectives.html#gab4e0fa80e6873e53208d917854f37129">inclusive_scan</a> (InIter <a class="el" href="namespaceamrex.html#a3c6dee36a8b9ad9c2f5863f0481ec211">begin</a>, InIter <a class="el" href="namespaceamrex.html#adeb4e73030ea3b2bb491a67e4170390a">end</a>, OutIter result)</td></tr>
 <tr class="memitem:ga3f116832e254a3422729b3455b22f18c" id="r_ga3f116832e254a3422729b3455b22f18c"><td class="memTemplParams" colspan="2">template&lt;class InIter, class OutIter&gt; </td></tr>
 <tr class="memitem:ga3f116832e254a3422729b3455b22f18c template"><td class="memItemLeft" align="right" valign="top">OutIter&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__amrex__collectives.html#ga3f116832e254a3422729b3455b22f18c">exclusive_scan</a> (InIter <a class="el" href="namespaceamrex.html#a3c6dee36a8b9ad9c2f5863f0481ec211">begin</a>, InIter <a class="el" href="namespaceamrex.html#adeb4e73030ea3b2bb491a67e4170390a">end</a>, OutIter result)</td></tr>
+<tr class="memitem:ab1beb4b2902985c986687a0092f3a62f" id="r_ab1beb4b2902985c986687a0092f3a62f"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Comp = std::less&lt;T&gt;&gt; </td></tr>
+<tr class="memitem:ab1beb4b2902985c986687a0092f3a62f template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1beb4b2902985c986687a0092f3a62f">sort</a> (T *first, T *last, Comp comp=Comp())</td></tr>
+<tr class="memdesc:ab1beb4b2902985c986687a0092f3a62f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort [first, last) in place.  <br /></td></tr>
+<tr class="memitem:ab64879e2db22097a43a9f6f5d1ebc333" id="r_ab64879e2db22097a43a9f6f5d1ebc333"><td class="memTemplParams" colspan="2">template&lt;typename K, typename V, typename Comp = std::less&lt;K&gt;&gt; </td></tr>
+<tr class="memitem:ab64879e2db22097a43a9f6f5d1ebc333 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab64879e2db22097a43a9f6f5d1ebc333">sort_by_key</a> (K *keys_first, K *keys_last, V *values_first, Comp comp=Comp())</td></tr>
+<tr class="memdesc:ab64879e2db22097a43a9f6f5d1ebc333"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort the keys [keys_first, keys_last) in place, and reorder the values starting at values_first in the same way.  <br /></td></tr>
+<tr class="memitem:ab32fd8409a266a06b424be2c70681398" id="r_ab32fd8409a266a06b424be2c70681398"><td class="memTemplParams" colspan="2">template&lt;typename T, typename O, typename Comp = std::less&lt;T&gt;&gt; <br />
+requires std::integral&lt;O&gt;</td></tr>
+<tr class="memitem:ab32fd8409a266a06b424be2c70681398 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab32fd8409a266a06b424be2c70681398">segmented_sort</a> (T *first, T *last, O const *offsets, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> nsegs, Comp comp=Comp())</td></tr>
+<tr class="memdesc:ab32fd8409a266a06b424be2c70681398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort each segment of [first, last) in place.  <br /></td></tr>
+<tr class="memitem:aeff0df25ac25edcc39541f0a3fd0c837" id="r_aeff0df25ac25edcc39541f0a3fd0c837"><td class="memTemplParams" colspan="2">template&lt;typename K, typename V, typename O, typename Comp = std::less&lt;K&gt;&gt; <br />
+requires std::integral&lt;O&gt;</td></tr>
+<tr class="memitem:aeff0df25ac25edcc39541f0a3fd0c837 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeff0df25ac25edcc39541f0a3fd0c837">segmented_sort_by_key</a> (K *keys_first, K *keys_last, V *values_first, O const *offsets, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> nsegs, Comp comp=Comp())</td></tr>
+<tr class="memdesc:aeff0df25ac25edcc39541f0a3fd0c837"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort the keys of each segment in place, and reorder the values starting at values_first in the same way.  <br /></td></tr>
+<tr class="memitem:a5abec2e8f57b518ff96d89da279d77ba" id="r_a5abec2e8f57b518ff96d89da279d77ba"><td class="memTemplParams" colspan="2">template&lt;typename T, typename A, typename Comp = std::less&lt;T&gt;&gt; </td></tr>
+<tr class="memitem:a5abec2e8f57b518ff96d89da279d77ba template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5abec2e8f57b518ff96d89da279d77ba">sort</a> (<a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; T, A &gt; &amp;v, Comp comp=Comp())</td></tr>
+<tr class="memdesc:a5abec2e8f57b518ff96d89da279d77ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort a <a class="el" href="classamrex_1_1PODVector.html" title="Dynamically allocated vector for trivially copyable data.">PODVector</a> (e.g., <a class="el" href="group__amrex__linear__containers.html#gafbb66695120269df727d7e1bd4121cd1" title="A PODVector that uses the standard memory Arena. Note that the memory might or might not be managed d...">Gpu::DeviceVector</a>) in place.  <br /></td></tr>
+<tr class="memitem:aeb7dec5df9964f52abe5201fd28d12be" id="r_aeb7dec5df9964f52abe5201fd28d12be"><td class="memTemplParams" colspan="2">template&lt;typename K, typename AK, typename V, typename AV, typename Comp = std::less&lt;K&gt;&gt; </td></tr>
+<tr class="memitem:aeb7dec5df9964f52abe5201fd28d12be template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb7dec5df9964f52abe5201fd28d12be">sort_by_key</a> (<a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; K, AK &gt; &amp;keys, <a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; V, AV &gt; &amp;values, Comp comp=Comp())</td></tr>
+<tr class="memdesc:aeb7dec5df9964f52abe5201fd28d12be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort keys in place and reorder values in the same way.  <br /></td></tr>
+<tr class="memitem:ad7167c574dbff6bcc58372946c6a5733" id="r_ad7167c574dbff6bcc58372946c6a5733"><td class="memTemplParams" colspan="2">template&lt;typename T, typename A, typename O, typename AO, typename Comp = std::less&lt;T&gt;&gt; </td></tr>
+<tr class="memitem:ad7167c574dbff6bcc58372946c6a5733 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7167c574dbff6bcc58372946c6a5733">segmented_sort</a> (<a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; T, A &gt; &amp;keys, <a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; O, AO &gt; const &amp;offsets, Comp comp=Comp())</td></tr>
+<tr class="memdesc:ad7167c574dbff6bcc58372946c6a5733"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort each segment of keys in place.  <br /></td></tr>
+<tr class="memitem:adac9f14bfa5c095abc19ee8355718b62" id="r_adac9f14bfa5c095abc19ee8355718b62"><td class="memTemplParams" colspan="2">template&lt;typename K, typename AK, typename V, typename AV, typename O, typename AO, typename Comp = std::less&lt;K&gt;&gt; </td></tr>
+<tr class="memitem:adac9f14bfa5c095abc19ee8355718b62 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adac9f14bfa5c095abc19ee8355718b62">segmented_sort_by_key</a> (<a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; K, AK &gt; &amp;keys, <a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; V, AV &gt; &amp;values, <a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; O, AO &gt; const &amp;offsets, Comp comp=Comp())</td></tr>
+<tr class="memdesc:adac9f14bfa5c095abc19ee8355718b62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort the keys of each segment in place and reorder values in the same way.  <br /></td></tr>
 <tr class="memitem:a49108631fbe797e0b4f4532332081e86" id="r_a49108631fbe797e0b4f4532332081e86"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a49108631fbe797e0b4f4532332081e86 template"><td class="memItemLeft" align="right" valign="top">__host__ __device__ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49108631fbe797e0b4f4532332081e86">isnan</a> (T x) noexcept</td></tr>
 <tr class="memdesc:a49108631fbe797e0b4f4532332081e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if x is NaN. Works under fast math.  <br /></td></tr>
@@ -2796,6 +2822,198 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="ad7167c574dbff6bcc58372946c6a5733" name="ad7167c574dbff6bcc58372946c6a5733"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7167c574dbff6bcc58372946c6a5733">&#9670;&#160;</a></span>segmented_sort() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename A, typename O, typename AO, typename Comp = std::less&lt;T&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::segmented_sort </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; T, A &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>keys</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; O, AO &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>offsets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort each segment of keys in place. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys</td><td>keys to sort </td></tr>
+    <tr><td class="paramname">offsets</td><td>segment offsets, one more entry than the number of segments (see <a class="el" href="#ab32fd8409a266a06b424be2c70681398" title="Sort each segment of [first, last) in place.">Gpu::segmented_sort</a>) </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab32fd8409a266a06b424be2c70681398" name="ab32fd8409a266a06b424be2c70681398"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab32fd8409a266a06b424be2c70681398">&#9670;&#160;</a></span>segmented_sort() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename O, typename Comp = std::less&lt;T&gt;&gt; <br />
+requires std::integral&lt;O&gt;</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::segmented_sort </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">O const *</td>          <td class="paramname"><span class="paramname"><em>offsets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>nsegs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort each segment of [first, last) in place. </p>
+<p>Segment s is [first+offsets[s], first+offsets[s+1]). offsets has nsegs+1 nondecreasing entries with offsets[0] = 0 and offsets[nsegs] = last-first. With GPU support, offsets must be in device-accessible memory. See <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a> for the other requirements.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>pointer to the first element </td></tr>
+    <tr><td class="paramname">last</td><td>pointer past the last element </td></tr>
+    <tr><td class="paramname">offsets</td><td>segment offsets, nsegs+1 entries </td></tr>
+    <tr><td class="paramname">nsegs</td><td>number of segments </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aeff0df25ac25edcc39541f0a3fd0c837" name="aeff0df25ac25edcc39541f0a3fd0c837"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeff0df25ac25edcc39541f0a3fd0c837">&#9670;&#160;</a></span>segmented_sort_by_key() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename K, typename V, typename O, typename Comp = std::less&lt;K&gt;&gt; <br />
+requires std::integral&lt;O&gt;</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::segmented_sort_by_key </td>
+          <td>(</td>
+          <td class="paramtype">K *</td>          <td class="paramname"><span class="paramname"><em>keys_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">K *</td>          <td class="paramname"><span class="paramname"><em>keys_last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V *</td>          <td class="paramname"><span class="paramname"><em>values_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">O const *</td>          <td class="paramname"><span class="paramname"><em>offsets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>nsegs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort the keys of each segment in place, and reorder the values starting at values_first in the same way. </p>
+<p>See <a class="el" href="#ab32fd8409a266a06b424be2c70681398" title="Sort each segment of [first, last) in place.">Gpu::segmented_sort</a> for the segments and <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a> for the other requirements.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys_first</td><td>pointer to the first key </td></tr>
+    <tr><td class="paramname">keys_last</td><td>pointer past the last key </td></tr>
+    <tr><td class="paramname">values_first</td><td>pointer to the first value; there must be as many values as keys </td></tr>
+    <tr><td class="paramname">offsets</td><td>segment offsets, nsegs+1 entries </td></tr>
+    <tr><td class="paramname">nsegs</td><td>number of segments </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering of the keys (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adac9f14bfa5c095abc19ee8355718b62" name="adac9f14bfa5c095abc19ee8355718b62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adac9f14bfa5c095abc19ee8355718b62">&#9670;&#160;</a></span>segmented_sort_by_key() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename K, typename AK, typename V, typename AV, typename O, typename AO, typename Comp = std::less&lt;K&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::segmented_sort_by_key </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; K, AK &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>keys</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; V, AV &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; O, AO &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>offsets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort the keys of each segment in place and reorder values in the same way. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys</td><td>keys to sort </td></tr>
+    <tr><td class="paramname">values</td><td>values to reorder, at least as many as keys </td></tr>
+    <tr><td class="paramname">offsets</td><td>segment offsets, one more entry than the number of segments (see <a class="el" href="#ab32fd8409a266a06b424be2c70681398" title="Sort each segment of [first, last) in place.">Gpu::segmented_sort</a>) </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering of the keys (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="af6e6be180e22b8498cb7476a18baeda3" name="af6e6be180e22b8498cb7476a18baeda3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af6e6be180e22b8498cb7476a18baeda3">&#9670;&#160;</a></span>SelectDeviceBeforeMPIInit()</h2>
 
@@ -2952,6 +3170,160 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5abec2e8f57b518ff96d89da279d77ba" name="a5abec2e8f57b518ff96d89da279d77ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5abec2e8f57b518ff96d89da279d77ba">&#9670;&#160;</a></span>sort() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename A, typename Comp = std::less&lt;T&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::sort </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; T, A &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort a <a class="el" href="classamrex_1_1PODVector.html" title="Dynamically allocated vector for trivially copyable data.">PODVector</a> (e.g., <a class="el" href="group__amrex__linear__containers.html#gafbb66695120269df727d7e1bd4121cd1" title="A PODVector that uses the standard memory Arena. Note that the memory might or might not be managed d...">Gpu::DeviceVector</a>) in place. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>vector to sort </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab1beb4b2902985c986687a0092f3a62f" name="ab1beb4b2902985c986687a0092f3a62f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1beb4b2902985c986687a0092f3a62f">&#9670;&#160;</a></span>sort() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Comp = std::less&lt;T&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::sort </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort [first, last) in place. </p>
+<p>With GPU support, the data must be in device-accessible memory, and at most INT_MAX items are supported. The function returns after the sort is done. The sort is stable: equal elements keep their relative order.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>pointer to the first element </td></tr>
+    <tr><td class="paramname">last</td><td>pointer past the last element </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering, callable on the device (e.g., std::less&lt;T&gt; (default), std::greater&lt;T&gt;, or a lambda marked AMREX_GPU_HOST_DEVICE) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab64879e2db22097a43a9f6f5d1ebc333" name="ab64879e2db22097a43a9f6f5d1ebc333"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab64879e2db22097a43a9f6f5d1ebc333">&#9670;&#160;</a></span>sort_by_key() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename K, typename V, typename Comp = std::less&lt;K&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::sort_by_key </td>
+          <td>(</td>
+          <td class="paramtype">K *</td>          <td class="paramname"><span class="paramname"><em>keys_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">K *</td>          <td class="paramname"><span class="paramname"><em>keys_last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V *</td>          <td class="paramname"><span class="paramname"><em>values_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort the keys [keys_first, keys_last) in place, and reorder the values starting at values_first in the same way. </p>
+<p>See <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a> for the requirements.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys_first</td><td>pointer to the first key </td></tr>
+    <tr><td class="paramname">keys_last</td><td>pointer past the last key </td></tr>
+    <tr><td class="paramname">values_first</td><td>pointer to the first value; there must be as many values as keys </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering of the keys (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aeb7dec5df9964f52abe5201fd28d12be" name="aeb7dec5df9964f52abe5201fd28d12be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb7dec5df9964f52abe5201fd28d12be">&#9670;&#160;</a></span>sort_by_key() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename K, typename AK, typename V, typename AV, typename Comp = std::less&lt;K&gt;&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::sort_by_key </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; K, AK &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>keys</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1PODVector.html">PODVector</a>&lt; V, AV &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Comp</td>          <td class="paramname"><span class="paramname"><em>comp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Comp()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sort keys in place and reorder values in the same way. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys</td><td>keys to sort </td></tr>
+    <tr><td class="paramname">values</td><td>values to reorder, at least as many as keys </td></tr>
+    <tr><td class="paramname">comp</td><td>strict weak ordering of the keys (see <a class="el" href="#ab1beb4b2902985c986687a0092f3a62f" title="Sort [first, last) in place.">Gpu::sort</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

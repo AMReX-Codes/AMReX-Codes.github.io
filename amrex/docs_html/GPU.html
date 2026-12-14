@@ -84,6 +84,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#gpuarray-array1d-array2d-and-array3d">GpuArray, Array1D, Array2D, and Array3D</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#asyncarray">AsyncArray</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gpu-vectors">Gpu Vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sorting">Sorting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gpu-buffer-gpu-managedvector-and-gpu-trackedvector">Gpu::Buffer, Gpu::ManagedVector, and Gpu::TrackedVector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#multifab-reductions">MultiFab Reductions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#box-intvect-and-indextype">Box, IntVect and IndexType</a></li>
@@ -942,6 +943,36 @@ race conditions with concurrent GPU kernels.</p>
 constructed inside of an MFIter loop with GPU kernels and great care should
 be used when accessing <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">ManagedVector</span></code> data on GPUs to avoid race
 conditions.</p>
+</section>
+<section id="sorting">
+<span id="sec-gpu-sort"></span><h2>Sorting<a class="headerlink" href="#sorting" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AMReX_Sort.H</span></code> provides sorting functions that run on the GPU when AMReX
+is built with GPU support and on the CPU otherwise.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">sort</span></code> sorts an array in place, and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">sort_by_key</span></code> sorts
+an array of keys and reorders an array of values in the same way.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">segmented_sort</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">segmented_sort_by_key</span></code> do the
+same for each segment of an array independently, where segment <code class="docutils literal notranslate"><span class="pre">s</span></code> is
+<code class="docutils literal notranslate"><span class="pre">[offsets[s],</span> <span class="pre">offsets[s+1])</span></code>. Each function takes either a pair of
+pointers or a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">PODVector</span></code> such as <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeviceVector</span></code>, and an
+optional comparison function such as <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">std</span><span class="o">::</span><span class="n">greater</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span></code> or a lambda
+marked <code class="docutils literal notranslate"><span class="pre">AMREX_GPU_HOST_DEVICE</span></code>. The default is ascending order. For
+example, the following sorts the particle indices of each cell by
+decreasing weight.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AMReX_Sort.H&gt;</span>
+
+<span class="c1">// w and idx hold np entries grouped by cell; cell_offsets has ncells+1</span>
+<span class="c1">// entries, with cell_offsets[0] = 0 and cell_offsets[ncells] = np.</span>
+<span class="n">Gpu</span><span class="o">::</span><span class="n">DeviceVector</span><span class="o">&lt;</span><span class="n">ParticleReal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="n">Gpu</span><span class="o">::</span><span class="n">DeviceVector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">idx</span><span class="p">;</span>
+<span class="n">Gpu</span><span class="o">::</span><span class="n">DeviceVector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cell_offsets</span><span class="p">;</span>
+<span class="c1">// ...</span>
+<span class="n">Gpu</span><span class="o">::</span><span class="n">segmented_sort_by_key</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="p">,</span><span class="w"> </span><span class="n">cell_offsets</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">greater</span><span class="o">&lt;</span><span class="n">ParticleReal</span><span class="o">&gt;</span><span class="p">{});</span>
+</pre></div>
+</div>
+<p>The data must be in memory accessible on the device. The functions return
+after the sort is complete. The sorts are stable: elements with equal keys
+keep their relative order. With GPU support, at most <code class="docutils literal notranslate"><span class="pre">INT_MAX</span></code> items can be sorted in one
+call.</p>
 </section>
 <section id="gpu-buffer-gpu-managedvector-and-gpu-trackedvector">
 <span id="sec-gpu-buffer-managed-tracked"></span><h2>Gpu::Buffer, Gpu::ManagedVector, and Gpu::TrackedVector<a class="headerlink" href="#gpu-buffer-gpu-managedvector-and-gpu-trackedvector" title="Link to this heading"></a></h2>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX19 =
 {
+"classamrex_1_1ErrorRec.html#a1a8fc733dbbb651b4797e1158446a06c":[2,0,0,66,6],
+"classamrex_1_1ErrorRec.html#a1a8fc733dbbb651b4797e1158446a06c":[4,0,0,38,6],
 "classamrex_1_1ErrorRec.html#a439032fe0843d95b2a6a99a5d76ade4b":[2,0,0,66,14],
 "classamrex_1_1ErrorRec.html#a439032fe0843d95b2a6a99a5d76ade4b":[4,0,0,38,14],
 "classamrex_1_1ErrorRec.html#a4517d9ecf052a6f5af27e5f20a374940":[2,0,0,66,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX19 =
 "classamrex_1_1FFT_1_1LocalR2C.html#af1bd7bd75d3e53a24a6e8889712f3f29":[1,13,1,0],
 "classamrex_1_1FFT_1_1LocalR2C.html#af70ba0bdd58d25163651936ef627225c":[1,13,1,1],
 "classamrex_1_1FFT_1_1LocalR2C.html#afe70f4a8216901f28d94885873b18c45":[1,13,1,11],
-"classamrex_1_1FFT_1_1OpenBCSolver.html":[1,13,2],
-"classamrex_1_1FFT_1_1OpenBCSolver.html#a08bec81c291871be430f0644e81f8425":[1,13,2,5],
-"classamrex_1_1FFT_1_1OpenBCSolver.html#a0b521c9a9a081f79d8f029be6f79bd9d":[1,13,2,3]
+"classamrex_1_1FFT_1_1OpenBCSolver.html":[1,13,2]
 };

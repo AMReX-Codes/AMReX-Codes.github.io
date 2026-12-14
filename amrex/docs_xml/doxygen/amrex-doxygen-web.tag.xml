@@ -5071,6 +5071,18 @@
     <namespace>amrex</namespace>
   </compound>
   <compound kind="file">
+    <name>AMReX_Sort.H</name>
+    <path>/home/runner/work/amrex/amrex/Src/Base/</path>
+    <filename>AMReX__Sort_8H.html</filename>
+    <includes id="AMReX__Algorithm_8H" name="AMReX_Algorithm.H" local="no" import="no" module="no" objc="no">AMReX_Algorithm.H</includes>
+    <includes id="AMReX__Arena_8H" name="AMReX_Arena.H" local="no" import="no" module="no" objc="no">AMReX_Arena.H</includes>
+    <includes id="AMReX__Gpu_8H" name="AMReX_Gpu.H" local="no" import="no" module="no" objc="no">AMReX_Gpu.H</includes>
+    <includes id="AMReX__GpuContainers_8H" name="AMReX_GpuContainers.H" local="no" import="no" module="no" objc="no">AMReX_GpuContainers.H</includes>
+    <includes id="AMReX__INT_8H" name="AMReX_INT.H" local="no" import="no" module="no" objc="no">AMReX_INT.H</includes>
+    <namespace>amrex</namespace>
+    <namespace>amrex::Gpu</namespace>
+  </compound>
+  <compound kind="file">
     <name>AMReX_SPACE.H</name>
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__SPACE_8H.html</filename>
@@ -88939,6 +88951,62 @@
       <arglist>(InIter begin, InIter end, OutIter result)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>sort</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>ab1beb4b2902985c986687a0092f3a62f</anchor>
+      <arglist>(T *first, T *last, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>sort_by_key</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>ab64879e2db22097a43a9f6f5d1ebc333</anchor>
+      <arglist>(K *keys_first, K *keys_last, V *values_first, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>segmented_sort</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>ab32fd8409a266a06b424be2c70681398</anchor>
+      <arglist>(T *first, T *last, O const *offsets, int nsegs, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>segmented_sort_by_key</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>aeff0df25ac25edcc39541f0a3fd0c837</anchor>
+      <arglist>(K *keys_first, K *keys_last, V *values_first, O const *offsets, int nsegs, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>sort</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>a5abec2e8f57b518ff96d89da279d77ba</anchor>
+      <arglist>(PODVector&lt; T, A &gt; &amp;v, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>sort_by_key</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>aeb7dec5df9964f52abe5201fd28d12be</anchor>
+      <arglist>(PODVector&lt; K, AK &gt; &amp;keys, PODVector&lt; V, AV &gt; &amp;values, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>segmented_sort</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>ad7167c574dbff6bcc58372946c6a5733</anchor>
+      <arglist>(PODVector&lt; T, A &gt; &amp;keys, PODVector&lt; O, AO &gt; const &amp;offsets, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>segmented_sort_by_key</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>adac9f14bfa5c095abc19ee8355718b62</anchor>
+      <arglist>(PODVector&lt; K, AK &gt; &amp;keys, PODVector&lt; V, AV &gt; &amp;values, PODVector&lt; O, AO &gt; const &amp;offsets, Comp comp=Comp())</arglist>
+    </member>
+    <member kind="function">
       <type>__host__ __device__ bool</type>
       <name>isnan</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
@@ -95915,6 +95983,7 @@
     <file>AMReX_Scan.H</file>
     <file>AMReX_SIMD.H</file>
     <file>AMReX_SmallMatrix.H</file>
+    <file>AMReX_Sort.H</file>
     <file>AMReX_SPACE.H</file>
     <file>AMReX_Stack.H</file>
     <file>AMReX_String.cpp</file>

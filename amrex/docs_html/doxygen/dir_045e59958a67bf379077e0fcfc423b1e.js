@@ -218,6 +218,7 @@ var dir_045e59958a67bf379077e0fcfc423b1e =
     [ "AMReX_Scan.H", "AMReX__Scan_8H.html", "AMReX__Scan_8H" ],
     [ "AMReX_SIMD.H", "AMReX__SIMD_8H.html", "AMReX__SIMD_8H" ],
     [ "AMReX_SmallMatrix.H", "AMReX__SmallMatrix_8H.html", "AMReX__SmallMatrix_8H" ],
+    [ "AMReX_Sort.H", "AMReX__Sort_8H.html", "AMReX__Sort_8H" ],
     [ "AMReX_SPACE.H", "AMReX__SPACE_8H.html", "AMReX__SPACE_8H" ],
     [ "AMReX_Stack.H", "AMReX__Stack_8H.html", "AMReX__Stack_8H" ],
     [ "AMReX_String.cpp", "AMReX__String_8cpp.html", "AMReX__String_8cpp" ],
