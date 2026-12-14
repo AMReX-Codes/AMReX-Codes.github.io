@@ -1,5 +1,7 @@
 var NAVTREEINDEX50 =
 {
+"functions_b.html":[4,3,0,1],
+"functions_c.html":[4,3,0,2],
 "functions_d.html":[4,3,0,3],
 "functions_e.html":[4,3,0,4],
 "functions_enum.html":[4,3,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX50 =
 "group__amrex__index__space.html#ga28508323d997598b646624d29783b445":[1,1,39],
 "group__amrex__index__space.html#ga308a7efd7f5accc611f61283a11fa158":[1,1,31],
 "group__amrex__index__space.html#ga44efa4a57671e547bdd13a149aeb35c7":[1,1,38],
-"group__amrex__index__space.html#ga47bfcd64af31cb8d262e1505e41d0450":[1,1,12],
-"group__amrex__index__space.html#ga4e810a13db8b0987a2d1829c8be89296":[1,1,32],
-"group__amrex__index__space.html#ga5af1ac4b7471ba90a59e111dd0dd2b22":[1,1,15]
+"group__amrex__index__space.html#ga47bfcd64af31cb8d262e1505e41d0450":[1,1,12]
 };

@@ -1,5 +1,16 @@
 var NAVTREEINDEX77 =
 {
+"structamrex_1_1Stack.html#a9e63e0b6010d96773d6d6ffc15d78373":[4,0,0,226,0],
+"structamrex_1_1Stack.html#aa63bd587bd05afa2db4298e6ded65668":[2,0,0,254,6],
+"structamrex_1_1Stack.html#aa63bd587bd05afa2db4298e6ded65668":[4,0,0,226,6],
+"structamrex_1_1Stack.html#aabddd0df5489ccc6df725b801461fb12":[2,0,0,254,2],
+"structamrex_1_1Stack.html#aabddd0df5489ccc6df725b801461fb12":[4,0,0,226,2],
+"structamrex_1_1Stack.html#ae1ce52b58d0b9732b467285fe66907ba":[2,0,0,254,5],
+"structamrex_1_1Stack.html#ae1ce52b58d0b9732b467285fe66907ba":[4,0,0,226,5],
+"structamrex_1_1StructOfArrays.html":[2,0,0,497],
+"structamrex_1_1StructOfArrays.html":[4,0,0,469],
+"structamrex_1_1StructOfArrays.html#a06cb98e187a840616cfd0c681f596ab2":[2,0,0,497,34],
+"structamrex_1_1StructOfArrays.html#a06cb98e187a840616cfd0c681f596ab2":[4,0,0,469,34],
 "structamrex_1_1StructOfArrays.html#a0c9d45bcfbc55a087faa7c61ecd5c3c5":[2,0,0,497,15],
 "structamrex_1_1StructOfArrays.html#a0c9d45bcfbc55a087faa7c61ecd5c3c5":[4,0,0,469,15],
 "structamrex_1_1StructOfArrays.html#a15e05a661b50a2637a764ccadfb23f53":[2,0,0,497,30],
@@ -238,16 +249,5 @@ var NAVTREEINDEX77 =
 "structamrex_1_1ToTypeList.html#ac8c56088af3165dd61647f444a607839":[4,0,0,254,0],
 "structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html":[2,0,0,283],
 "structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html":[4,0,0,255],
-"structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html#a269fbf8fac51d3d9acd3dfc4d69a6886":[2,0,0,283,0],
-"structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html#a269fbf8fac51d3d9acd3dfc4d69a6886":[4,0,0,255,0],
-"structamrex_1_1TransformerGhost.html":[2,0,0,472],
-"structamrex_1_1TransformerGhost.html":[4,0,0,444],
-"structamrex_1_1TransformerGhost.html#ab0f11107ada47e78f09a744020b26df1":[2,0,0,472,0],
-"structamrex_1_1TransformerGhost.html#ab0f11107ada47e78f09a744020b26df1":[4,0,0,444,0],
-"structamrex_1_1TransformerVirt.html":[2,0,0,470],
-"structamrex_1_1TransformerVirt.html":[4,0,0,442],
-"structamrex_1_1TransformerVirt.html#aeee8000024b307f077ee50c396a8b28c":[2,0,0,470,0],
-"structamrex_1_1TransformerVirt.html#aeee8000024b307f077ee50c396a8b28c":[4,0,0,442,0],
-"structamrex_1_1TypeArray.html":[2,0,0,281],
-"structamrex_1_1TypeArray.html":[4,0,0,253]
+"structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html#a269fbf8fac51d3d9acd3dfc4d69a6886":[2,0,0,283,0]
 };

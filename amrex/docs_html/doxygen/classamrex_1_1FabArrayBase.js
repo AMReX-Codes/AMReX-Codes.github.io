@@ -79,6 +79,7 @@ var classamrex_1_1FabArrayBase =
     [ "getNextCommMetaDataId", "classamrex_1_1FabArrayBase.html#ae20b077acadfa00ea36c0209f20ed61d", null ],
     [ "getParForInfo", "classamrex_1_1FabArrayBase.html#a872d7172ab37377ea10097fa1a8c963a", null ],
     [ "getParForInfo", "classamrex_1_1FabArrayBase.html#ab547309ea5e9a515dfd17c4ebd78229e", null ],
+    [ "getParForInfo", "classamrex_1_1FabArrayBase.html#a26136099f6c0f1a396e9aaf68e3339c9", null ],
     [ "getParForInfoRedBlack", "classamrex_1_1FabArrayBase.html#a1fcf00523e19d5bbd71ffb05d058a7dd", null ],
     [ "getPolarB", "classamrex_1_1FabArrayBase.html#afb5e5edb04762e07920b354fa202da22", null ],
     [ "getRB180", "classamrex_1_1FabArrayBase.html#a7aa1a687d4680a4ac4fa85809879df06", null ],

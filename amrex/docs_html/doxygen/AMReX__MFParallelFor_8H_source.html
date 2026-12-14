@@ -326,41 +326,68 @@ $(function(){initNavTree('AMReX__MFParallelFor_8H_source.html','',''); });
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>}</div>
 </div>
 <div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span></div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span><span class="keywordtype">void</span></div>
-<div class="foldopen" id="foldopen00529" data-start="{" data-end="}">
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno"><a class="line" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">  529</a></span><a class="code hl_function" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">ParallelForRedBlack</a> (MF <span class="keyword">const</span>&amp; mf, <span class="keywordtype">int</span> redblack, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a>&amp;&amp; f)</div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>{</div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>    detail::ParallelForRedBlack_doit(mf, redblack, std::forward&lt;F&gt;(f));</div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>}</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span><span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00530" data-start="{" data-end="}">
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno"><a class="line" href="namespaceamrex.html#a33291aeaff85ef3775b4caeab0c88298">  530</a></span><a class="code hl_function" href="namespaceamrex.html#a574742f7a965fc7a10888ee0e6d379c3">ParallelFor</a> (MF <span class="keyword">const</span>&amp; mf, <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a>&amp;&amp; f)</div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>{</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    detail::ParallelForIndexType_doit(mf, typ, <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a>(0), std::forward&lt;F&gt;(f));</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>}</div>
 </div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span></div>
-<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="keywordtype">void</span></div>
-<div class="foldopen" id="foldopen00548" data-start="{" data-end="}">
-<div class="line"><a id="l00548" name="l00548"></a><span class="lineno"><a class="line" href="namespaceamrex.html#ac04e416ab8882b1cdd8262810cf54643">  548</a></span><a class="code hl_function" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">ParallelForRedBlack</a> (MF <span class="keyword">const</span>&amp; mf, <span class="keywordtype">int</span> ncomp, <span class="keywordtype">int</span> redblack, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a> <span class="keyword">const</span>&amp; f)</div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>{</div>
-<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>    <span class="keywordflow">if</span> (ncomp == 1) {</div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>        detail::ParallelForRedBlack_doit(mf, redblack,</div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>        [=] <a class="code hl_define" href="AMReX__GpuQualifiers_8H.html#a4e626ebf06898d71a9e0790877f1694f">AMREX_GPU_DEVICE</a> (<span class="keywordtype">int</span> box_no, <span class="keywordtype">int</span> i, <span class="keywordtype">int</span> j, <span class="keywordtype">int</span> k) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>        {</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>            f(box_no, i, j, k, 0);</div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>        });</div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>        detail::ParallelForRedBlack_doit(mf, redblack,</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>        [=] <a class="code hl_define" href="AMReX__GpuQualifiers_8H.html#a4e626ebf06898d71a9e0790877f1694f">AMREX_GPU_DEVICE</a> (<span class="keywordtype">int</span> box_no, <span class="keywordtype">int</span> i, <span class="keywordtype">int</span> j, <span class="keywordtype">int</span> k) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>        {</div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> n = 0; n &lt; ncomp; ++n) {</div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>                f(box_no, i, j, k, n);</div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>            }</div>
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>        });</div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>    }</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>}</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span></div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span><span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00549" data-start="{" data-end="}">
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno"><a class="line" href="namespaceamrex.html#a6afdcd5ece2913eb3c3bc0bccd20dfd1">  549</a></span><a class="code hl_function" href="namespaceamrex.html#a574742f7a965fc7a10888ee0e6d379c3">ParallelFor</a> (MF <span class="keyword">const</span>&amp; mf, <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> <span class="keyword">const</span>&amp; ng, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a>&amp;&amp; f)</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>{</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>    detail::ParallelForIndexType_doit(mf, typ, ng, std::forward&lt;F&gt;(f));</div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>}</div>
 </div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span> </div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>}</div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span> </div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span></div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span><span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00569" data-start="{" data-end="}">
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno"><a class="line" href="namespaceamrex.html#a42f28dc9b38dd0f4750a484fc893f6b5">  569</a></span><a class="code hl_function" href="namespaceamrex.html#a574742f7a965fc7a10888ee0e6d379c3">ParallelFor</a> (MF <span class="keyword">const</span>&amp; mf, <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> <span class="keyword">const</span>&amp; ng, <span class="keywordtype">int</span> ncomp, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a>&amp;&amp; f)</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>{</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    detail::ParallelForIndexType_doit(mf, typ, ng, ncomp, std::forward&lt;F&gt;(f));</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>}</div>
+</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span></div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span><span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00595" data-start="{" data-end="}">
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno"><a class="line" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">  595</a></span><a class="code hl_function" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">ParallelForRedBlack</a> (MF <span class="keyword">const</span>&amp; mf, <span class="keywordtype">int</span> redblack, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a>&amp;&amp; f)</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>{</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>    detail::ParallelForRedBlack_doit(mf, redblack, std::forward&lt;F&gt;(f));</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>}</div>
+</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span></div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span><span class="keyword">template</span> &lt;FabArrayType MF, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span><span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00614" data-start="{" data-end="}">
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno"><a class="line" href="namespaceamrex.html#ac04e416ab8882b1cdd8262810cf54643">  614</a></span><a class="code hl_function" href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">ParallelForRedBlack</a> (MF <span class="keyword">const</span>&amp; mf, <span class="keywordtype">int</span> ncomp, <span class="keywordtype">int</span> redblack, <a class="code hl_enumvalue" href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">F</a> <span class="keyword">const</span>&amp; f)</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>{</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>    <span class="keywordflow">if</span> (ncomp == 1) {</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        detail::ParallelForRedBlack_doit(mf, redblack,</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        [=] <a class="code hl_define" href="AMReX__GpuQualifiers_8H.html#a4e626ebf06898d71a9e0790877f1694f">AMREX_GPU_DEVICE</a> (<span class="keywordtype">int</span> box_no, <span class="keywordtype">int</span> i, <span class="keywordtype">int</span> j, <span class="keywordtype">int</span> k) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>        {</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>            f(box_no, i, j, k, 0);</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>        });</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        detail::ParallelForRedBlack_doit(mf, redblack,</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>        [=] <a class="code hl_define" href="AMReX__GpuQualifiers_8H.html#a4e626ebf06898d71a9e0790877f1694f">AMREX_GPU_DEVICE</a> (<span class="keywordtype">int</span> box_no, <span class="keywordtype">int</span> i, <span class="keywordtype">int</span> j, <span class="keywordtype">int</span> k) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>        {</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> n = 0; n &lt; ncomp; ++n) {</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>                f(box_no, i, j, k, n);</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>            }</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>        });</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>    }</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>}</div>
+</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>}</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span> </div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aAMReX__BLassert_8H_html_aad6450907585a147153aef621fdc6007"><div class="ttname"><a href="AMReX__BLassert_8H.html#aad6450907585a147153aef621fdc6007">AMREX_ASSERT</a></div><div class="ttdeci">#define AMREX_ASSERT(EX)</div><div class="ttdef"><b>Definition</b> AMReX_BLassert.H:38</div></div>
 <div class="ttc" id="aAMReX__Concepts_8H_html"><div class="ttname"><a href="AMReX__Concepts_8H.html">AMReX_Concepts.H</a></div></div>
 <div class="ttc" id="aAMReX__FabArrayBase_8H_html"><div class="ttname"><a href="AMReX__FabArrayBase_8H.html">AMReX_FabArrayBase.H</a></div><div class="ttdoc">Common infrastructure shared by FabArray specializations.</div></div>
@@ -373,10 +400,11 @@ $(function(){initNavTree('AMReX__MFParallelFor_8H_source.html','',''); });
 <div class="ttc" id="aclassamrex_1_1IntVectND_html_a170f94e9b15b80de2d44b9e18f1bed99"><div class="ttname"><a href="classamrex_1_1IntVectND.html#a170f94e9b15b80de2d44b9e18f1bed99">amrex::IntVectND::allGT</a></div><div class="ttdeci">__host__ __device__ constexpr bool allGT(const IntVectND&lt; dim &gt; &amp;rhs) const noexcept</div><div class="ttdoc">Returns true if this is greater than argument for all components. NOTE: This is NOT a strict weak ord...</div><div class="ttdef"><b>Definition</b> AMReX_IntVect.H:524</div></div>
 <div class="ttc" id="anamespaceamrex_html"><div class="ttname"><a href="namespaceamrex.html">amrex</a></div><div class="ttdef"><b>Definition</b> AMReX_Amr.cpp:50</div></div>
 <div class="ttc" id="anamespaceamrex_html_a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012"><div class="ttname"><a href="namespaceamrex.html#a1e470da9cdaa55f3e887edb813385d20a800618943025315f869e4e1f09471012">amrex::Order::F</a></div><div class="ttdeci">@ F</div><div class="ttdef"><b>Definition</b> AMReX_Order.H:7</div></div>
-<div class="ttc" id="anamespaceamrex_html_a4750fb967191bbaa529f3284ec553cdf"><div class="ttname"><a href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">amrex::ParallelForRedBlack</a></div><div class="ttdeci">void ParallelForRedBlack(MF const &amp;mf, int redblack, F &amp;&amp;f)</div><div class="ttdoc">ParallelFor over the red or black points of the valid region of a MultiFab/FabArray.</div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:529</div></div>
+<div class="ttc" id="anamespaceamrex_html_a4750fb967191bbaa529f3284ec553cdf"><div class="ttname"><a href="namespaceamrex.html#a4750fb967191bbaa529f3284ec553cdf">amrex::ParallelForRedBlack</a></div><div class="ttdeci">void ParallelForRedBlack(MF const &amp;mf, int redblack, F &amp;&amp;f)</div><div class="ttdoc">ParallelFor over the red or black points of the valid region of a MultiFab/FabArray.</div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:595</div></div>
 <div class="ttc" id="anamespaceamrex_html_a4a317686dceaf7ae5b2ace97d6884d2c"><div class="ttname"><a href="namespaceamrex.html#a4a317686dceaf7ae5b2ace97d6884d2c">amrex::multicolor_offset</a></div><div class="ttdeci">constexpr IntVect multicolor_offset(int color) noexcept</div><div class="ttdoc">Index offset of one color of a multi-color sweep.</div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:470</div></div>
 <div class="ttc" id="anamespaceamrex_html_a574742f7a965fc7a10888ee0e6d379c3"><div class="ttname"><a href="namespaceamrex.html#a574742f7a965fc7a10888ee0e6d379c3">amrex::ParallelFor</a></div><div class="ttdeci">void ParallelFor(TypeList&lt; CTOs... &gt; ctos, std::array&lt; int, sizeof...(CTOs)&gt; const &amp;runtime_options, T N, F &amp;&amp;f)</div><div class="ttdef"><b>Definition</b> AMReX_CTOParallelForImpl.H:202</div></div>
 <div class="ttc" id="anamespaceamrex_html_a72c820b8960ea22754cc26e327524c5a"><div class="ttname"><a href="namespaceamrex.html#a72c820b8960ea22754cc26e327524c5a">amrex::ParallelForStrided</a></div><div class="ttdeci">void ParallelForStrided(MF const &amp;mf, IntVect const &amp;stride, IntVect const &amp;offset, F &amp;&amp;f)</div><div class="ttdoc">ParallelFor over a strided subset of the valid region of a MultiFab/FabArray.</div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:497</div></div>
+<div class="ttc" id="anamespaceamrex_html_a934f024bcab2d4b7e781d2363e6f60de"><div class="ttname"><a href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">amrex::IndexType</a></div><div class="ttdeci">IndexTypeND&lt; 3 &gt; IndexType</div><div class="ttdoc">IndexType is an alias for amrex::IndexTypeND instantiated with AMREX_SPACEDIM.</div><div class="ttdef"><b>Definition</b> AMReX_BaseFwd.H:41</div></div>
 <div class="ttc" id="anamespaceamrex_html_ac0b5a9180f2f28b35ac013759ee93198"><div class="ttname"><a href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">amrex::IntVect</a></div><div class="ttdeci">IntVectND&lt; 3 &gt; IntVect</div><div class="ttdoc">IntVect is an alias for amrex::IntVectND instantiated with AMREX_SPACEDIM.</div><div class="ttdef"><b>Definition</b> AMReX_BaseFwd.H:38</div></div>
 <div class="ttc" id="astructamrex_1_1DynamicTiling_html"><div class="ttname"><a href="structamrex_1_1DynamicTiling.html">amrex::DynamicTiling</a></div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:22</div></div>
 <div class="ttc" id="astructamrex_1_1DynamicTiling_html_a9b6c938ca6b52d48ecf4baba551ecc64"><div class="ttname"><a href="structamrex_1_1DynamicTiling.html#a9b6c938ca6b52d48ecf4baba551ecc64">amrex::DynamicTiling::DynamicTiling</a></div><div class="ttdeci">DynamicTiling(bool f) noexcept</div><div class="ttdef"><b>Definition</b> AMReX_MFParallelFor.H:24</div></div>

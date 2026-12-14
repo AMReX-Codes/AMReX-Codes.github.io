@@ -237,10 +237,11 @@ var searchData=
   ['type_5ft_234',['Type_t',['../namespaceamrex_1_1EB2.html#a02e942d65ec62e6be29c1bbfa96d8e2d',1,'amrex::EB2']]],
   ['typearray_235',['TypeArray',['../structamrex_1_1TypeArray.html',1,'amrex']]],
   ['typeat_236',['TypeAt',['../namespaceamrex.html#ade29187e2456a8a974dbdb290b76360f',1,'amrex']]],
-  ['typelist_237',['TypeList',['../structamrex_1_1TypeList.html',1,'amrex']]],
-  ['typelist_3c_20std_3a_3aintegral_5fconstant_3c_20int_2c_20ctr_20_3e_2e_2e_2e_20_3e_238',['TypeList&lt; std::integral_constant&lt; int, ctr &gt;... &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
-  ['typelist_3c_20t_20_3e_239',['TypeList&lt; T &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
-  ['typelist_3c_20ts_2e_2e_2e_20_3e_240',['TypeList&lt; Ts... &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
-  ['typemultiplier_241',['TypeMultiplier',['../namespaceamrex.html#a8674d1861f634dd9b985dceebccf23a6',1,'amrex']]],
-  ['types_242',['Arithmetic Types',['../group__amrex__arithmetic__types.html',1,'']]]
+  ['typed_237',['typed',['../structamrex_1_1FabArrayBase_1_1ParForInfo.html#a093405130285d5cf6ecb8686d96b2c89a710914450f935be2b55c4a1dbef7aedd',1,'amrex::FabArrayBase::ParForInfo']]],
+  ['typelist_238',['TypeList',['../structamrex_1_1TypeList.html',1,'amrex']]],
+  ['typelist_3c_20std_3a_3aintegral_5fconstant_3c_20int_2c_20ctr_20_3e_2e_2e_2e_20_3e_239',['TypeList&lt; std::integral_constant&lt; int, ctr &gt;... &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
+  ['typelist_3c_20t_20_3e_240',['TypeList&lt; T &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
+  ['typelist_3c_20ts_2e_2e_2e_20_3e_241',['TypeList&lt; Ts... &gt;',['../structamrex_1_1TypeList.html',1,'amrex']]],
+  ['typemultiplier_242',['TypeMultiplier',['../namespaceamrex.html#a8674d1861f634dd9b985dceebccf23a6',1,'amrex']]],
+  ['types_243',['Arithmetic Types',['../group__amrex__arithmetic__types.html',1,'']]]
 ];

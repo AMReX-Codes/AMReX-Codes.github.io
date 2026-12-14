@@ -2829,6 +2829,15 @@ requires (std::is_same_v&lt;T,double&gt; || std::is_same_v&lt;T,float&gt;)</td><
 <tr class="memitem:a72c820b8960ea22754cc26e327524c5a" id="r_a72c820b8960ea22754cc26e327524c5a"><td class="memTemplParams" colspan="2">template&lt;FabArrayType MF, typename F&gt; </td></tr>
 <tr class="memitem:a72c820b8960ea22754cc26e327524c5a template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72c820b8960ea22754cc26e327524c5a">ParallelForStrided</a> (MF const &amp;mf, <a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;stride, <a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;offset, F &amp;&amp;f)</td></tr>
 <tr class="memdesc:a72c820b8960ea22754cc26e327524c5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">ParallelFor over a strided subset of the valid region of a MultiFab/FabArray.  <br /></td></tr>
+<tr class="memitem:a33291aeaff85ef3775b4caeab0c88298" id="r_a33291aeaff85ef3775b4caeab0c88298"><td class="memTemplParams" colspan="2">template&lt;FabArrayType MF, typename F&gt; </td></tr>
+<tr class="memitem:a33291aeaff85ef3775b4caeab0c88298 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33291aeaff85ef3775b4caeab0c88298">ParallelFor</a> (MF const &amp;mf, <a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, F &amp;&amp;f)</td></tr>
+<tr class="memdesc:a33291aeaff85ef3775b4caeab0c88298"><td class="mdescLeft">&#160;</td><td class="mdescRight">ParallelFor for MultiFab/FabArray with a given index type.  <br /></td></tr>
+<tr class="memitem:a6afdcd5ece2913eb3c3bc0bccd20dfd1" id="r_a6afdcd5ece2913eb3c3bc0bccd20dfd1"><td class="memTemplParams" colspan="2">template&lt;FabArrayType MF, typename F&gt; </td></tr>
+<tr class="memitem:a6afdcd5ece2913eb3c3bc0bccd20dfd1 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6afdcd5ece2913eb3c3bc0bccd20dfd1">ParallelFor</a> (MF const &amp;mf, <a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, <a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;ng, F &amp;&amp;f)</td></tr>
+<tr class="memdesc:a6afdcd5ece2913eb3c3bc0bccd20dfd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">ParallelFor for MultiFab/FabArray with a given index type.  <br /></td></tr>
+<tr class="memitem:a42f28dc9b38dd0f4750a484fc893f6b5" id="r_a42f28dc9b38dd0f4750a484fc893f6b5"><td class="memTemplParams" colspan="2">template&lt;FabArrayType MF, typename F&gt; </td></tr>
+<tr class="memitem:a42f28dc9b38dd0f4750a484fc893f6b5 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42f28dc9b38dd0f4750a484fc893f6b5">ParallelFor</a> (MF const &amp;mf, <a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, <a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;ng, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> ncomp, F &amp;&amp;f)</td></tr>
+<tr class="memdesc:a42f28dc9b38dd0f4750a484fc893f6b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">ParallelFor for MultiFab/FabArray with a given index type.  <br /></td></tr>
 <tr class="memitem:a4750fb967191bbaa529f3284ec553cdf" id="r_a4750fb967191bbaa529f3284ec553cdf"><td class="memTemplParams" colspan="2">template&lt;FabArrayType MF, typename F&gt; </td></tr>
 <tr class="memitem:a4750fb967191bbaa529f3284ec553cdf template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4750fb967191bbaa529f3284ec553cdf">ParallelForRedBlack</a> (MF const &amp;mf, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> redblack, F &amp;&amp;f)</td></tr>
 <tr class="memdesc:a4750fb967191bbaa529f3284ec553cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">ParallelFor over the red or black points of the valid region of a MultiFab/FabArray.  <br /></td></tr>
@@ -35072,7 +35081,7 @@ requires (IsDataPacking&lt;DataPacking, FAB&gt;::value)</div>
 </div>
 </div>
 <a id="a66c7166d0d13ddd9eae467278ebea3d1" name="a66c7166d0d13ddd9eae467278ebea3d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66c7166d0d13ddd9eae467278ebea3d1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[1/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c7166d0d13ddd9eae467278ebea3d1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[1/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35103,7 +35112,7 @@ template&lt;typename L, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">
 </div>
 </div>
 <a id="a8ea210c028593ec5f7be173171dce1ab" name="a8ea210c028593ec5f7be173171dce1ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ea210c028593ec5f7be173171dce1ab">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[2/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ea210c028593ec5f7be173171dce1ab">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[2/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35139,7 +35148,7 @@ template&lt;std::integral T, typename L, <a class="el" href="#ad2e8127753e9be0eb
 </div>
 </div>
 <a id="ab9f2354c8582cd76f586127d34330e3c" name="ab9f2354c8582cd76f586127d34330e3c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9f2354c8582cd76f586127d34330e3c">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[3/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9f2354c8582cd76f586127d34330e3c">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[3/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35175,7 +35184,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ab1293861fa35f7217666cb145467f09f" name="ab1293861fa35f7217666cb145467f09f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab1293861fa35f7217666cb145467f09f">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[4/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1293861fa35f7217666cb145467f09f">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[4/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35211,7 +35220,7 @@ template&lt;typename L, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">
 </div>
 </div>
 <a id="ace191cd2e5d99b138f7bf17c0162351a" name="ace191cd2e5d99b138f7bf17c0162351a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace191cd2e5d99b138f7bf17c0162351a">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[5/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ace191cd2e5d99b138f7bf17c0162351a">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[5/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35252,7 +35261,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a92dc45becb5f007440d27db0dcd5031b" name="a92dc45becb5f007440d27db0dcd5031b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a92dc45becb5f007440d27db0dcd5031b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[6/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a92dc45becb5f007440d27db0dcd5031b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[6/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35293,7 +35302,7 @@ template&lt;std::integral T, typename L, <a class="el" href="#ad2e8127753e9be0eb
 </div>
 </div>
 <a id="a48ddb79d8398fdbbd3e1c41cbc7ef207" name="a48ddb79d8398fdbbd3e1c41cbc7ef207"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48ddb79d8398fdbbd3e1c41cbc7ef207">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[7/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a48ddb79d8398fdbbd3e1c41cbc7ef207">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[7/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35349,7 +35358,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a2085f4123d08ffc2a370f76a5f15a8ad" name="a2085f4123d08ffc2a370f76a5f15a8ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2085f4123d08ffc2a370f76a5f15a8ad">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[8/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2085f4123d08ffc2a370f76a5f15a8ad">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[8/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35405,7 +35414,7 @@ template&lt;typename L1, typename L2, typename L3, <a class="el" href="#ad2e8127
 </div>
 </div>
 <a id="a973070d38bb44c6d77839d06bdd95b61" name="a973070d38bb44c6d77839d06bdd95b61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a973070d38bb44c6d77839d06bdd95b61">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[9/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a973070d38bb44c6d77839d06bdd95b61">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[9/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35451,7 +35460,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ad4d0a1a75e2f23d9ac1ab9fc6d1b1941" name="ad4d0a1a75e2f23d9ac1ab9fc6d1b1941"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4d0a1a75e2f23d9ac1ab9fc6d1b1941">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[10/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4d0a1a75e2f23d9ac1ab9fc6d1b1941">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[10/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35497,7 +35506,7 @@ template&lt;typename L1, typename L2, <a class="el" href="#ad2e8127753e9be0ebf53
 </div>
 </div>
 <a id="a8fe79033945a2bcdf6e4a9ae5f0adac1" name="a8fe79033945a2bcdf6e4a9ae5f0adac1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fe79033945a2bcdf6e4a9ae5f0adac1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[11/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fe79033945a2bcdf6e4a9ae5f0adac1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[11/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35553,7 +35562,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="af6628cce0052abefc0254360346fed8d" name="af6628cce0052abefc0254360346fed8d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6628cce0052abefc0254360346fed8d">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[12/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af6628cce0052abefc0254360346fed8d">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[12/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35609,7 +35618,7 @@ template&lt;std::integral T1, std::integral T2, typename L1, typename L2, <a cla
 </div>
 </div>
 <a id="aa1646cc9d51abf08dc28fa77f3dac717" name="aa1646cc9d51abf08dc28fa77f3dac717"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1646cc9d51abf08dc28fa77f3dac717">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[13/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1646cc9d51abf08dc28fa77f3dac717">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[13/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35680,7 +35689,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ae954152a29ef28290c96f51a93c74969" name="ae954152a29ef28290c96f51a93c74969"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae954152a29ef28290c96f51a93c74969">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[14/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae954152a29ef28290c96f51a93c74969">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[14/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35751,7 +35760,7 @@ template&lt;std::integral T1, std::integral T2, std::integral T3, typename L1, t
 </div>
 </div>
 <a id="a3402f6ed86316371198e6c2ff17ac5ac" name="a3402f6ed86316371198e6c2ff17ac5ac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3402f6ed86316371198e6c2ff17ac5ac">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[15/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3402f6ed86316371198e6c2ff17ac5ac">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[15/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35787,7 +35796,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a265245a71bb2ac8b1d96c13534f0e82b" name="a265245a71bb2ac8b1d96c13534f0e82b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a265245a71bb2ac8b1d96c13534f0e82b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[16/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a265245a71bb2ac8b1d96c13534f0e82b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[16/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35823,7 +35832,7 @@ template&lt;std::integral T, typename L&gt; </div>
 </div>
 </div>
 <a id="aa655b081ce104672e789b282d0f46607" name="aa655b081ce104672e789b282d0f46607"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa655b081ce104672e789b282d0f46607">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[17/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa655b081ce104672e789b282d0f46607">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[17/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35864,7 +35873,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="aafd2553cb6b8d2cd618a231929841647" name="aafd2553cb6b8d2cd618a231929841647"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafd2553cb6b8d2cd618a231929841647">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[18/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd2553cb6b8d2cd618a231929841647">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[18/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35903,8 +35912,150 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 
 </div>
 </div>
+<a id="a33291aeaff85ef3775b4caeab0c88298" name="a33291aeaff85ef3775b4caeab0c88298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33291aeaff85ef3775b4caeab0c88298">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[19/48]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;FabArrayType MF, typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::ParallelFor </td>
+          <td>(</td>
+          <td class="paramtype">MF const &amp;</td>          <td class="paramname"><span class="paramname"><em>mf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a></td>          <td class="paramname"><span class="paramname"><em>typ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ParallelFor for MultiFab/FabArray with a given index type. </p>
+<p>This version launches a kernel to work on the valid region converted to the index type <code class="param">typ</code>, as if <code class="param">mf</code> had that index type. For example, with the nodal type and a cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a>, the nodes of every box are visited, and a node shared by several boxes is visited once for each of them. If built for CPU, tiling will be enabled. For GPU builds, all boxes are covered by a single kernel launch, and this function is NON-BLOCKING on the host.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MF</td><td>the MultiFab/FabArray type </td></tr>
+    <tr><td class="paramname">F</td><td>a callable type like lambda</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mf</td><td>the MultiFab/FabArray object used to specify the iteration space </td></tr>
+    <tr><td class="paramname">typ</td><td>the index type of the iteration space </td></tr>
+    <tr><td class="paramname">f</td><td>a callable object void(int,int,int,int), where the first argument is the local box index, and the following three are spatial indices for x, y, and z-directions. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6afdcd5ece2913eb3c3bc0bccd20dfd1" name="a6afdcd5ece2913eb3c3bc0bccd20dfd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6afdcd5ece2913eb3c3bc0bccd20dfd1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[20/48]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;FabArrayType MF, typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::ParallelFor </td>
+          <td>(</td>
+          <td class="paramtype">MF const &amp;</td>          <td class="paramname"><span class="paramname"><em>mf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a></td>          <td class="paramname"><span class="paramname"><em>typ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>ng</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ParallelFor for MultiFab/FabArray with a given index type. </p>
+<p><a class="el" href="structamrex_1_1Same.html">Same</a> as above, but the converted valid region is grown by <code class="param">ng</code>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mf</td><td>the MultiFab/FabArray object used to specify the iteration space </td></tr>
+    <tr><td class="paramname">typ</td><td>the index type of the iteration space </td></tr>
+    <tr><td class="paramname">ng</td><td>the number of ghost cells around the converted valid region </td></tr>
+    <tr><td class="paramname">f</td><td>a callable object void(int,int,int,int), where the first argument is the local box index, and the following three are spatial indices for x, y, and z-directions. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a42f28dc9b38dd0f4750a484fc893f6b5" name="a42f28dc9b38dd0f4750a484fc893f6b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42f28dc9b38dd0f4750a484fc893f6b5">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[21/48]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;FabArrayType MF, typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::ParallelFor </td>
+          <td>(</td>
+          <td class="paramtype">MF const &amp;</td>          <td class="paramname"><span class="paramname"><em>mf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a></td>          <td class="paramname"><span class="paramname"><em>typ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>ng</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>ncomp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ParallelFor for MultiFab/FabArray with a given index type. </p>
+<p><a class="el" href="structamrex_1_1Same.html">Same</a> as above, but f is called for each of the <code class="param">ncomp</code> components.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mf</td><td>the MultiFab/FabArray object used to specify the iteration space </td></tr>
+    <tr><td class="paramname">typ</td><td>the index type of the iteration space </td></tr>
+    <tr><td class="paramname">ng</td><td>the number of ghost cells around the converted valid region </td></tr>
+    <tr><td class="paramname">ncomp</td><td>the number of components </td></tr>
+    <tr><td class="paramname">f</td><td>a callable object void(int,int,int,int,int), where the first argument is the local box index, the following three are spatial indices for x, y, and z-directions, and the last is for component. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a304c738fb20b6a93b0e2043c34fd3d88" name="a304c738fb20b6a93b0e2043c34fd3d88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a304c738fb20b6a93b0e2043c34fd3d88">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[19/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a304c738fb20b6a93b0e2043c34fd3d88">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[22/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35951,7 +36102,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="adf683c851419a527bd95b72776a4e54c" name="adf683c851419a527bd95b72776a4e54c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf683c851419a527bd95b72776a4e54c">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[20/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adf683c851419a527bd95b72776a4e54c">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[23/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -35997,7 +36148,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="a5d6a932baec7fc197626c907f6959bf1" name="a5d6a932baec7fc197626c907f6959bf1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d6a932baec7fc197626c907f6959bf1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[21/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6a932baec7fc197626c907f6959bf1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[24/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36050,7 +36201,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a2e3fa9486754be8a4a49e5ad120452fb" name="a2e3fa9486754be8a4a49e5ad120452fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e3fa9486754be8a4a49e5ad120452fb">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[22/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e3fa9486754be8a4a49e5ad120452fb">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[25/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36102,7 +36253,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="a12cd5d59cbd9d81054a9882d8dd519bf" name="a12cd5d59cbd9d81054a9882d8dd519bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12cd5d59cbd9d81054a9882d8dd519bf">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[23/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a12cd5d59cbd9d81054a9882d8dd519bf">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[26/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36167,7 +36318,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ad1b360556e082ccd24152eeb157a67f6" name="ad1b360556e082ccd24152eeb157a67f6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1b360556e082ccd24152eeb157a67f6">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[24/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1b360556e082ccd24152eeb157a67f6">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[27/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36231,7 +36382,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="a7a0a1cc1ebe0a026ae34a8914b8603c8" name="a7a0a1cc1ebe0a026ae34a8914b8603c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a0a1cc1ebe0a026ae34a8914b8603c8">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[25/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a0a1cc1ebe0a026ae34a8914b8603c8">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[28/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36290,7 +36441,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ab2b67ba3d823b322901d6531da303b29" name="ab2b67ba3d823b322901d6531da303b29"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2b67ba3d823b322901d6531da303b29">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[26/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2b67ba3d823b322901d6531da303b29">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[29/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36348,7 +36499,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="acd15f2e6882fd9e23a97d9ea4599ea0b" name="acd15f2e6882fd9e23a97d9ea4599ea0b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd15f2e6882fd9e23a97d9ea4599ea0b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[27/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acd15f2e6882fd9e23a97d9ea4599ea0b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[30/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36407,7 +36558,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a38a920cd8b4682228fe7ec6020be6598" name="a38a920cd8b4682228fe7ec6020be6598"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38a920cd8b4682228fe7ec6020be6598">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[28/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a38a920cd8b4682228fe7ec6020be6598">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[31/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36465,7 +36616,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="a0a2723d72dd65be9fb0c08c0e2890cca" name="a0a2723d72dd65be9fb0c08c0e2890cca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a2723d72dd65be9fb0c08c0e2890cca">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[29/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a2723d72dd65be9fb0c08c0e2890cca">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[32/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36518,7 +36669,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a167e94dbb87a1f482771ec58f8004c91" name="a167e94dbb87a1f482771ec58f8004c91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a167e94dbb87a1f482771ec58f8004c91">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[30/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a167e94dbb87a1f482771ec58f8004c91">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[33/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36570,7 +36721,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="aeda1b093209dc57e9ad72a1e65e8d243" name="aeda1b093209dc57e9ad72a1e65e8d243"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeda1b093209dc57e9ad72a1e65e8d243">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[31/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aeda1b093209dc57e9ad72a1e65e8d243">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[34/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36617,7 +36768,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ad513df222c49db3a01dd053e2c54e1cd" name="ad513df222c49db3a01dd053e2c54e1cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad513df222c49db3a01dd053e2c54e1cd">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[32/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad513df222c49db3a01dd053e2c54e1cd">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[35/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36663,7 +36814,7 @@ template&lt;FabArrayType MF, typename F&gt; </div>
 </div>
 </div>
 <a id="a85ea58c862fa09efebf871b913ab7be0" name="a85ea58c862fa09efebf871b913ab7be0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a85ea58c862fa09efebf871b913ab7be0">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[33/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a85ea58c862fa09efebf871b913ab7be0">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[36/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36694,7 +36845,7 @@ template&lt;std::integral T, typename L&gt; </div>
 </div>
 </div>
 <a id="a8cc1b92e912611996a221d83fe913c5b" name="a8cc1b92e912611996a221d83fe913c5b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cc1b92e912611996a221d83fe913c5b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[34/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cc1b92e912611996a221d83fe913c5b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[37/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36718,7 +36869,7 @@ requires (std::is_integral_v&lt;std::decay_t&lt;decltype(std::declval&lt;TagType
 </div>
 </div>
 <a id="a32bdefee4c798b8abc052e3b472f8595" name="a32bdefee4c798b8abc052e3b472f8595"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32bdefee4c798b8abc052e3b472f8595">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[35/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a32bdefee4c798b8abc052e3b472f8595">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[38/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36742,7 +36893,7 @@ requires (std::same_as&lt;std::decay_t&lt;decltype(std::declval&lt;TagType&gt;()
 </div>
 </div>
 <a id="ad0c2f8d86c700ef6129cded42f0bfb9b" name="ad0c2f8d86c700ef6129cded42f0bfb9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0c2f8d86c700ef6129cded42f0bfb9b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[36/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0c2f8d86c700ef6129cded42f0bfb9b">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[39/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36771,7 +36922,7 @@ requires (std::same_as&lt;std::decay_t&lt;decltype(std::declval&lt;TagType&gt;()
 </div>
 </div>
 <a id="aba7383cd8901b18ae39e85e5817cb9e3" name="aba7383cd8901b18ae39e85e5817cb9e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba7383cd8901b18ae39e85e5817cb9e3">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[37/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aba7383cd8901b18ae39e85e5817cb9e3">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[40/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36841,7 +36992,7 @@ template&lt;class F, <a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int
 </div>
 </div>
 <a id="a23106c10405cc06a871ad95c629bd390" name="a23106c10405cc06a871ad95c629bd390"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23106c10405cc06a871ad95c629bd390">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[38/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a23106c10405cc06a871ad95c629bd390">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[41/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36917,7 +37068,7 @@ template&lt;std::integral T, class F, <a class="el" href="#ad2e8127753e9be0ebf53
 </div>
 </div>
 <a id="aa7930e14d061e609f3be7f78b50ac5f1" name="aa7930e14d061e609f3be7f78b50ac5f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7930e14d061e609f3be7f78b50ac5f1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[39/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7930e14d061e609f3be7f78b50ac5f1">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[42/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36986,7 +37137,7 @@ template&lt;std::integral T, class F, typename... CTOs&gt; </div>
 </div>
 </div>
 <a id="a97a94af0fa091bf7fe84c64000abbfb9" name="a97a94af0fa091bf7fe84c64000abbfb9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97a94af0fa091bf7fe84c64000abbfb9">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[40/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a97a94af0fa091bf7fe84c64000abbfb9">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[43/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37019,7 +37170,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a6baac25b3bfccaf93be101e2265a39a5" name="a6baac25b3bfccaf93be101e2265a39a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6baac25b3bfccaf93be101e2265a39a5">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[41/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6baac25b3bfccaf93be101e2265a39a5">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[44/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37057,7 +37208,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="a574742f7a965fc7a10888ee0e6d379c3" name="a574742f7a965fc7a10888ee0e6d379c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a574742f7a965fc7a10888ee0e6d379c3">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[42/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a574742f7a965fc7a10888ee0e6d379c3">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[45/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37090,7 +37241,7 @@ template&lt;<a class="el" href="#ad2e8127753e9be0ebf531435c6511937">int</a> MT, 
 </div>
 </div>
 <a id="ad233155a914756b26e8286a72b029f7d" name="ad233155a914756b26e8286a72b029f7d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad233155a914756b26e8286a72b029f7d">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[43/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad233155a914756b26e8286a72b029f7d">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[46/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37114,7 +37265,7 @@ requires (std::is_integral_v&lt;std::decay_t&lt;decltype(std::declval&lt;TagType
 </div>
 </div>
 <a id="acda25e8aa7b83ca5f8cecb872ba865d6" name="acda25e8aa7b83ca5f8cecb872ba865d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acda25e8aa7b83ca5f8cecb872ba865d6">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[44/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acda25e8aa7b83ca5f8cecb872ba865d6">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[47/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37138,7 +37289,7 @@ requires (std::same_as&lt;std::decay_t&lt;decltype(std::declval&lt;TagType&gt;()
 </div>
 </div>
 <a id="a264f7874ee6dc9ffd68eca8cc8a694c9" name="a264f7874ee6dc9ffd68eca8cc8a694c9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a264f7874ee6dc9ffd68eca8cc8a694c9">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[45/45]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a264f7874ee6dc9ffd68eca8cc8a694c9">&#9670;&#160;</a></span>ParallelFor() <span class="overload">[48/48]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

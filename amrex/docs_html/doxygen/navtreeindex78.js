@@ -1,5 +1,16 @@
 var NAVTREEINDEX78 =
 {
+"structamrex_1_1ToTypeList_3_01TypeList_3_01Ts_8_8_8_01_4_01_4.html#a269fbf8fac51d3d9acd3dfc4d69a6886":[4,0,0,255,0],
+"structamrex_1_1TransformerGhost.html":[2,0,0,472],
+"structamrex_1_1TransformerGhost.html":[4,0,0,444],
+"structamrex_1_1TransformerGhost.html#ab0f11107ada47e78f09a744020b26df1":[2,0,0,472,0],
+"structamrex_1_1TransformerGhost.html#ab0f11107ada47e78f09a744020b26df1":[4,0,0,444,0],
+"structamrex_1_1TransformerVirt.html":[2,0,0,470],
+"structamrex_1_1TransformerVirt.html":[4,0,0,442],
+"structamrex_1_1TransformerVirt.html#aeee8000024b307f077ee50c396a8b28c":[2,0,0,470,0],
+"structamrex_1_1TransformerVirt.html#aeee8000024b307f077ee50c396a8b28c":[4,0,0,442,0],
+"structamrex_1_1TypeArray.html":[2,0,0,281],
+"structamrex_1_1TypeArray.html":[4,0,0,253],
 "structamrex_1_1TypeArray.html#a3337c7f46ca87121429c3dfabc1154a6":[2,0,0,281,1],
 "structamrex_1_1TypeArray.html#a3337c7f46ca87121429c3dfabc1154a6":[4,0,0,253,1],
 "structamrex_1_1TypeArray.html#aae3c235139e8b8ee6eeba39a876e2e29":[2,0,0,281,0],

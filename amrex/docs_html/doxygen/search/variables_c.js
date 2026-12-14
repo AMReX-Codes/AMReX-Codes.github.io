@@ -430,7 +430,7 @@ var searchData=
   ['m_5ftiles_427',['m_tiles',['../structamrex_1_1ParticleCopyOp.html#abc956ff37549ed19b106245d06604615',1,'amrex::ParticleCopyOp']]],
   ['m_5ftmp_428',['m_tmp',['../structamrex_1_1MLAlgMG_1_1Impl.html#a21fd2a2238ac1e00ea7d35a97693a396',1,'amrex::MLAlgMG::Impl']]],
   ['m_5ftriangles_429',['m_triangles',['../classamrex_1_1MC_1_1MCFab.html#afb963bb52a305359fe13e0c86df0f0cc',1,'amrex::MC::MCFab']]],
-  ['m_5ftyp_430',['m_typ',['../structamrex_1_1FabArrayBase_1_1FB.html#a70a0f9e05a982b0fba0204104b794e72',1,'amrex::FabArrayBase::FB']]],
+  ['m_5ftyp_430',['m_typ',['../structamrex_1_1FabArrayBase_1_1FB.html#a70a0f9e05a982b0fba0204104b794e72',1,'amrex::FabArrayBase::FB::m_typ'],['../structamrex_1_1FabArrayBase_1_1ParForInfo.html#affbe2c289594f992d44abf46129e2a0e',1,'amrex::FabArrayBase::ParForInfo::m_typ']]],
   ['m_5ftype_431',['m_type',['../classamrex_1_1FArrayBox.html#a84a692c3807a4e2ab439841c70b1f004',1,'amrex::FArrayBox']]],
   ['m_5ftypehint_432',['m_typehint',['../structamrex_1_1ParmParse_1_1PP__entry.html#a0081bdb6d4c3fac74cb4357b4a39c407',1,'amrex::ParmParse::PP_entry']]],
   ['m_5fundrrelxr_433',['m_undrrelxr',['../classamrex_1_1MLCellLinOpT.html#ab50c53ea7ff9c53bf37ac816e0663406',1,'amrex::MLCellLinOpT']]],

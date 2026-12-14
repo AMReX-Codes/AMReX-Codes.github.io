@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"classamrex_1_1MLNodeLaplacianT.html#ae1c8cb16fe66f10f145b8018bd79fb0c":[1,12,3,46],
+"classamrex_1_1MLNodeLaplacianT.html#ae292a0eea8257d08922e5aea27ec18cd":[1,12,3,60],
 "classamrex_1_1MLNodeLaplacianT.html#ae33979e2e1e45cc7adebf9e8527137f0":[1,12,3,67],
 "classamrex_1_1MLNodeLaplacianT.html#ae363781ece23581541b3d4dcbbc36a27":[1,12,3,48],
 "classamrex_1_1MLNodeLaplacianT.html#ae46091cd560288b460377bbff3add7eb":[1,12,3,54],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "classamrex_1_1MLTensorOpT.html#a0501aabddbe34e8a5bb08597f6b5b763":[2,0,0,414,9],
 "classamrex_1_1MLTensorOpT.html#a0501aabddbe34e8a5bb08597f6b5b763":[4,0,0,386,9],
 "classamrex_1_1MLTensorOpT.html#a0608236bc885616f2287375737b12240":[2,0,0,414,37],
-"classamrex_1_1MLTensorOpT.html#a0608236bc885616f2287375737b12240":[4,0,0,386,37],
-"classamrex_1_1MLTensorOpT.html#a089c011ba5ad08d69728749ea4193986":[2,0,0,414,44],
-"classamrex_1_1MLTensorOpT.html#a089c011ba5ad08d69728749ea4193986":[4,0,0,386,44]
+"classamrex_1_1MLTensorOpT.html#a0608236bc885616f2287375737b12240":[4,0,0,386,37]
 };

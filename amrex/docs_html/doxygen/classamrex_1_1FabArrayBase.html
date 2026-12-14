@@ -281,6 +281,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab547309ea5e9a515dfd17c4ebd78229e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtain metadata for launching device ParallelFor over the valid points whose index equals <code class="param">offset</code> modulo <code class="param">stride</code>.  <br /></td></tr>
 <tr class="memitem:a1fcf00523e19d5bbd71ffb05d058a7dd" id="r_a1fcf00523e19d5bbd71ffb05d058a7dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1FabArrayBase_1_1ParForInfo.html">ParForInfo</a> const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fcf00523e19d5bbd71ffb05d058a7dd">getParForInfoRedBlack</a> () const</td></tr>
 <tr class="memdesc:a1fcf00523e19d5bbd71ffb05d058a7dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtain metadata for a red-black ParallelFor over the valid region.  <br /></td></tr>
+<tr class="memitem:a26136099f6c0f1a396e9aaf68e3339c9" id="r_a26136099f6c0f1a396e9aaf68e3339c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1FabArrayBase_1_1ParForInfo.html">ParForInfo</a> const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26136099f6c0f1a396e9aaf68e3339c9">getParForInfo</a> (<a class="el" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> typ, const <a class="el" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> &amp;nghost) const</td></tr>
+<tr class="memdesc:a26136099f6c0f1a396e9aaf68e3339c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtain metadata for launching device ParallelFor over the boxes converted to index type <code class="param">typ</code> and grown by <code class="param">nghost</code>.  <br /></td></tr>
 <tr class="memitem:a38c437b445b30f872df4f5ed6232e9a1" id="r_a38c437b445b30f872df4f5ed6232e9a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38c437b445b30f872df4f5ed6232e9a1">flushParForInfo</a> (bool no_assertion=false) const</td></tr>
 <tr class="memitem:a1033b7779ec8b48b594b158fbabe13b4" id="r_a1033b7779ec8b48b594b158fbabe13b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1033b7779ec8b48b594b158fbabe13b4">clearThisBD</a> (bool no_assertion=false) const</td></tr>
 <tr class="memdesc:a1033b7779ec8b48b594b158fbabe13b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">clear BD count and caches associated with this BD, if no other is using this BD.  <br /></td></tr>
@@ -1691,7 +1693,7 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a id="a872d7172ab37377ea10097fa1a8c963a" name="a872d7172ab37377ea10097fa1a8c963a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a872d7172ab37377ea10097fa1a8c963a">&#9670;&#160;</a></span>getParForInfo() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a872d7172ab37377ea10097fa1a8c963a">&#9670;&#160;</a></span>getParForInfo() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1716,7 +1718,7 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a id="ab547309ea5e9a515dfd17c4ebd78229e" name="ab547309ea5e9a515dfd17c4ebd78229e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab547309ea5e9a515dfd17c4ebd78229e">&#9670;&#160;</a></span>getParForInfo() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab547309ea5e9a515dfd17c4ebd78229e">&#9670;&#160;</a></span>getParForInfo() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1736,6 +1738,29 @@ Friends</h2></td></tr>
 
 <p>Obtain metadata for launching device ParallelFor over the valid points whose index equals <code class="param">offset</code> modulo <code class="param">stride</code>. </p>
 <p>Each box gets one <a class="el" href="namespaceamrex.html#ad16a9af7fcd25546c908ec2fdd59b2c3">BoxIndexer</a>. Its lower corner is the first such point and its lengths are the numbers of such points. </p>
+
+</div>
+</div>
+<a id="a26136099f6c0f1a396e9aaf68e3339c9" name="a26136099f6c0f1a396e9aaf68e3339c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26136099f6c0f1a396e9aaf68e3339c9">&#9670;&#160;</a></span>getParForInfo() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structamrex_1_1FabArrayBase_1_1ParForInfo.html">FabArrayBase::ParForInfo</a> const  &amp; amrex::FabArrayBase::getParForInfo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a></td>          <td class="paramname"><span class="paramname"><em>typ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nghost</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtain metadata for launching device ParallelFor over the boxes converted to index type <code class="param">typ</code> and grown by <code class="param">nghost</code>. </p>
 
 </div>
 </div>
