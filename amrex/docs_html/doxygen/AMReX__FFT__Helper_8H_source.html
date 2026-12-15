@@ -2031,169 +2031,191 @@ $(function(){initNavTree('AMReX__FFT__Helper_8H_source.html','',''); });
 <div class="line"><a id="l02141" name="l02141"></a><span class="lineno"> 2141</span>    {</div>
 <div class="line"><a id="l02142" name="l02142"></a><span class="lineno"> 2142</span>        <span class="keywordflow">return</span> it;</div>
 <div class="line"><a id="l02143" name="l02143"></a><span class="lineno"> 2143</span>    }</div>
-<div class="line"><a id="l02144" name="l02144"></a><span class="lineno"> 2144</span>};</div>
-<div class="line"><a id="l02145" name="l02145"></a><span class="lineno"> 2145</span> </div>
-<div class="line"><a id="l02146" name="l02146"></a><span class="lineno"> 2146</span><span class="keyword">struct </span>Swap02</div>
-<div class="line"><a id="l02147" name="l02147"></a><span class="lineno"> 2147</span>{</div>
-<div class="line"><a id="l02148" name="l02148"></a><span class="lineno"> 2148</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02149" name="l02149"></a><span class="lineno"> 2149</span>    {</div>
-<div class="line"><a id="l02150" name="l02150"></a><span class="lineno"> 2150</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.y, .z = i.x};</div>
-<div class="line"><a id="l02151" name="l02151"></a><span class="lineno"> 2151</span>    }</div>
+<div class="line"><a id="l02144" name="l02144"></a><span class="lineno"> 2144</span> </div>
+<div class="line"><a id="l02145" name="l02145"></a><span class="lineno"> 2145</span>    <span class="comment">// Tile size for cache blocking of the CPU copy loops, tuned for</span></div>
+<div class="line"><a id="l02146" name="l02146"></a><span class="lineno"> 2146</span>    <span class="comment">// this mapping.</span></div>
+<div class="line"><a id="l02147" name="l02147"></a><span class="lineno"> 2147</span>    [[nodiscard]] <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 CopyTileSize () noexcept</div>
+<div class="line"><a id="l02148" name="l02148"></a><span class="lineno"> 2148</span>    {</div>
+<div class="line"><a id="l02149" name="l02149"></a><span class="lineno"> 2149</span>        <span class="keywordflow">return</span> Dim3{.x = 32, .y = 32, .z = 8};</div>
+<div class="line"><a id="l02150" name="l02150"></a><span class="lineno"> 2150</span>    }</div>
+<div class="line"><a id="l02151" name="l02151"></a><span class="lineno"> 2151</span>};</div>
 <div class="line"><a id="l02152" name="l02152"></a><span class="lineno"> 2152</span> </div>
-<div class="line"><a id="l02153" name="l02153"></a><span class="lineno"> 2153</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
-<div class="line"><a id="l02154" name="l02154"></a><span class="lineno"> 2154</span>    {</div>
-<div class="line"><a id="l02155" name="l02155"></a><span class="lineno"> 2155</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.y, .z = i.x};</div>
-<div class="line"><a id="l02156" name="l02156"></a><span class="lineno"> 2156</span>    }</div>
-<div class="line"><a id="l02157" name="l02157"></a><span class="lineno"> 2157</span> </div>
-<div class="line"><a id="l02158" name="l02158"></a><span class="lineno"> 2158</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02159" name="l02159"></a><span class="lineno"> 2159</span>    {</div>
-<div class="line"><a id="l02160" name="l02160"></a><span class="lineno"> 2160</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02161" name="l02161"></a><span class="lineno"> 2161</span>    }</div>
-<div class="line"><a id="l02162" name="l02162"></a><span class="lineno"> 2162</span> </div>
-<div class="line"><a id="l02163" name="l02163"></a><span class="lineno"> 2163</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
-<div class="line"><a id="l02164" name="l02164"></a><span class="lineno"> 2164</span>    {</div>
-<div class="line"><a id="l02165" name="l02165"></a><span class="lineno"> 2165</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02166" name="l02166"></a><span class="lineno"> 2166</span>    }</div>
-<div class="line"><a id="l02167" name="l02167"></a><span class="lineno"> 2167</span>};</div>
-<div class="line"><a id="l02168" name="l02168"></a><span class="lineno"> 2168</span> </div>
-<div class="line"><a id="l02169" name="l02169"></a><span class="lineno"> 2169</span><span class="keyword">struct </span>RotateFwd</div>
-<div class="line"><a id="l02170" name="l02170"></a><span class="lineno"> 2170</span>{</div>
-<div class="line"><a id="l02171" name="l02171"></a><span class="lineno"> 2171</span>    <span class="comment">// dest -&gt; src: (x,y,z) -&gt; (y,z,x)</span></div>
-<div class="line"><a id="l02172" name="l02172"></a><span class="lineno"> 2172</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02173" name="l02173"></a><span class="lineno"> 2173</span>    {</div>
-<div class="line"><a id="l02174" name="l02174"></a><span class="lineno"> 2174</span>        <span class="keywordflow">return</span> Dim3{.x = i.y, .y = i.z, .z = i.x};</div>
-<div class="line"><a id="l02175" name="l02175"></a><span class="lineno"> 2175</span>    }</div>
-<div class="line"><a id="l02176" name="l02176"></a><span class="lineno"> 2176</span> </div>
-<div class="line"><a id="l02177" name="l02177"></a><span class="lineno"> 2177</span>    <span class="comment">// src -&gt; dest: (x,y,z) -&gt; (z,x,y)</span></div>
-<div class="line"><a id="l02178" name="l02178"></a><span class="lineno"> 2178</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
-<div class="line"><a id="l02179" name="l02179"></a><span class="lineno"> 2179</span>    {</div>
-<div class="line"><a id="l02180" name="l02180"></a><span class="lineno"> 2180</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.x, .z = i.y};</div>
-<div class="line"><a id="l02181" name="l02181"></a><span class="lineno"> 2181</span>    }</div>
-<div class="line"><a id="l02182" name="l02182"></a><span class="lineno"> 2182</span> </div>
-<div class="line"><a id="l02183" name="l02183"></a><span class="lineno"> 2183</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02184" name="l02184"></a><span class="lineno"> 2184</span>    {</div>
-<div class="line"><a id="l02185" name="l02185"></a><span class="lineno"> 2185</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02186" name="l02186"></a><span class="lineno"> 2186</span>    }</div>
-<div class="line"><a id="l02187" name="l02187"></a><span class="lineno"> 2187</span> </div>
-<div class="line"><a id="l02188" name="l02188"></a><span class="lineno"> 2188</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
-<div class="line"><a id="l02189" name="l02189"></a><span class="lineno"> 2189</span>    {</div>
-<div class="line"><a id="l02190" name="l02190"></a><span class="lineno"> 2190</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02191" name="l02191"></a><span class="lineno"> 2191</span>    }</div>
-<div class="line"><a id="l02192" name="l02192"></a><span class="lineno"> 2192</span>};</div>
-<div class="line"><a id="l02193" name="l02193"></a><span class="lineno"> 2193</span> </div>
-<div class="line"><a id="l02194" name="l02194"></a><span class="lineno"> 2194</span><span class="keyword">struct </span>RotateBwd</div>
-<div class="line"><a id="l02195" name="l02195"></a><span class="lineno"> 2195</span>{</div>
-<div class="line"><a id="l02196" name="l02196"></a><span class="lineno"> 2196</span>    <span class="comment">// dest -&gt; src: (x,y,z) -&gt; (z,x,y)</span></div>
-<div class="line"><a id="l02197" name="l02197"></a><span class="lineno"> 2197</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02198" name="l02198"></a><span class="lineno"> 2198</span>    {</div>
-<div class="line"><a id="l02199" name="l02199"></a><span class="lineno"> 2199</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.x, .z = i.y};</div>
-<div class="line"><a id="l02200" name="l02200"></a><span class="lineno"> 2200</span>    }</div>
-<div class="line"><a id="l02201" name="l02201"></a><span class="lineno"> 2201</span> </div>
-<div class="line"><a id="l02202" name="l02202"></a><span class="lineno"> 2202</span>    <span class="comment">// src -&gt; dest: (x,y,z) -&gt; (y,z,x)</span></div>
-<div class="line"><a id="l02203" name="l02203"></a><span class="lineno"> 2203</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
-<div class="line"><a id="l02204" name="l02204"></a><span class="lineno"> 2204</span>    {</div>
-<div class="line"><a id="l02205" name="l02205"></a><span class="lineno"> 2205</span>        <span class="keywordflow">return</span> Dim3{.x = i.y, .y = i.z, .z = i.x};</div>
-<div class="line"><a id="l02206" name="l02206"></a><span class="lineno"> 2206</span>    }</div>
-<div class="line"><a id="l02207" name="l02207"></a><span class="lineno"> 2207</span> </div>
-<div class="line"><a id="l02208" name="l02208"></a><span class="lineno"> 2208</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l02209" name="l02209"></a><span class="lineno"> 2209</span>    {</div>
-<div class="line"><a id="l02210" name="l02210"></a><span class="lineno"> 2210</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02211" name="l02211"></a><span class="lineno"> 2211</span>    }</div>
-<div class="line"><a id="l02212" name="l02212"></a><span class="lineno"> 2212</span> </div>
-<div class="line"><a id="l02213" name="l02213"></a><span class="lineno"> 2213</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
-<div class="line"><a id="l02214" name="l02214"></a><span class="lineno"> 2214</span>    {</div>
-<div class="line"><a id="l02215" name="l02215"></a><span class="lineno"> 2215</span>        <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l02216" name="l02216"></a><span class="lineno"> 2216</span>    }</div>
-<div class="line"><a id="l02217" name="l02217"></a><span class="lineno"> 2217</span>};</div>
-<div class="line"><a id="l02218" name="l02218"></a><span class="lineno"> 2218</span></div>
-<div class="line"><a id="l02220" name="l02220"></a><span class="lineno"> 2220</span></div>
-<div class="line"><a id="l02222" name="l02222"></a><span class="lineno"> 2222</span><span class="keyword">namespace </span>detail</div>
-<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span>{</div>
-<div class="line"><a id="l02224" name="l02224"></a><span class="lineno"> 2224</span>    <span class="keyword">struct </span>SubHelper</div>
-<div class="line"><a id="l02225" name="l02225"></a><span class="lineno"> 2225</span>    {</div>
-<div class="line"><a id="l02226" name="l02226"></a><span class="lineno"> 2226</span>        <span class="keyword">explicit</span> SubHelper (Box <span class="keyword">const</span>&amp; domain);</div>
-<div class="line"><a id="l02227" name="l02227"></a><span class="lineno"> 2227</span> </div>
-<div class="line"><a id="l02228" name="l02228"></a><span class="lineno"> 2228</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a> make_box (Box <span class="keyword">const</span>&amp; box) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02153" name="l02153"></a><span class="lineno"> 2153</span><span class="keyword">struct </span>Swap02</div>
+<div class="line"><a id="l02154" name="l02154"></a><span class="lineno"> 2154</span>{</div>
+<div class="line"><a id="l02155" name="l02155"></a><span class="lineno"> 2155</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02156" name="l02156"></a><span class="lineno"> 2156</span>    {</div>
+<div class="line"><a id="l02157" name="l02157"></a><span class="lineno"> 2157</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.y, .z = i.x};</div>
+<div class="line"><a id="l02158" name="l02158"></a><span class="lineno"> 2158</span>    }</div>
+<div class="line"><a id="l02159" name="l02159"></a><span class="lineno"> 2159</span> </div>
+<div class="line"><a id="l02160" name="l02160"></a><span class="lineno"> 2160</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
+<div class="line"><a id="l02161" name="l02161"></a><span class="lineno"> 2161</span>    {</div>
+<div class="line"><a id="l02162" name="l02162"></a><span class="lineno"> 2162</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.y, .z = i.x};</div>
+<div class="line"><a id="l02163" name="l02163"></a><span class="lineno"> 2163</span>    }</div>
+<div class="line"><a id="l02164" name="l02164"></a><span class="lineno"> 2164</span> </div>
+<div class="line"><a id="l02165" name="l02165"></a><span class="lineno"> 2165</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02166" name="l02166"></a><span class="lineno"> 2166</span>    {</div>
+<div class="line"><a id="l02167" name="l02167"></a><span class="lineno"> 2167</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02168" name="l02168"></a><span class="lineno"> 2168</span>    }</div>
+<div class="line"><a id="l02169" name="l02169"></a><span class="lineno"> 2169</span> </div>
+<div class="line"><a id="l02170" name="l02170"></a><span class="lineno"> 2170</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
+<div class="line"><a id="l02171" name="l02171"></a><span class="lineno"> 2171</span>    {</div>
+<div class="line"><a id="l02172" name="l02172"></a><span class="lineno"> 2172</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02173" name="l02173"></a><span class="lineno"> 2173</span>    }</div>
+<div class="line"><a id="l02174" name="l02174"></a><span class="lineno"> 2174</span> </div>
+<div class="line"><a id="l02175" name="l02175"></a><span class="lineno"> 2175</span>    [[nodiscard]] <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 CopyTileSize () noexcept</div>
+<div class="line"><a id="l02176" name="l02176"></a><span class="lineno"> 2176</span>    {</div>
+<div class="line"><a id="l02177" name="l02177"></a><span class="lineno"> 2177</span>        <span class="keywordflow">return</span> Dim3{.x = 16, .y = 8, .z = 64};</div>
+<div class="line"><a id="l02178" name="l02178"></a><span class="lineno"> 2178</span>    }</div>
+<div class="line"><a id="l02179" name="l02179"></a><span class="lineno"> 2179</span>};</div>
+<div class="line"><a id="l02180" name="l02180"></a><span class="lineno"> 2180</span> </div>
+<div class="line"><a id="l02181" name="l02181"></a><span class="lineno"> 2181</span><span class="keyword">struct </span>RotateFwd</div>
+<div class="line"><a id="l02182" name="l02182"></a><span class="lineno"> 2182</span>{</div>
+<div class="line"><a id="l02183" name="l02183"></a><span class="lineno"> 2183</span>    <span class="comment">// dest -&gt; src: (x,y,z) -&gt; (y,z,x)</span></div>
+<div class="line"><a id="l02184" name="l02184"></a><span class="lineno"> 2184</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02185" name="l02185"></a><span class="lineno"> 2185</span>    {</div>
+<div class="line"><a id="l02186" name="l02186"></a><span class="lineno"> 2186</span>        <span class="keywordflow">return</span> Dim3{.x = i.y, .y = i.z, .z = i.x};</div>
+<div class="line"><a id="l02187" name="l02187"></a><span class="lineno"> 2187</span>    }</div>
+<div class="line"><a id="l02188" name="l02188"></a><span class="lineno"> 2188</span> </div>
+<div class="line"><a id="l02189" name="l02189"></a><span class="lineno"> 2189</span>    <span class="comment">// src -&gt; dest: (x,y,z) -&gt; (z,x,y)</span></div>
+<div class="line"><a id="l02190" name="l02190"></a><span class="lineno"> 2190</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
+<div class="line"><a id="l02191" name="l02191"></a><span class="lineno"> 2191</span>    {</div>
+<div class="line"><a id="l02192" name="l02192"></a><span class="lineno"> 2192</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.x, .z = i.y};</div>
+<div class="line"><a id="l02193" name="l02193"></a><span class="lineno"> 2193</span>    }</div>
+<div class="line"><a id="l02194" name="l02194"></a><span class="lineno"> 2194</span> </div>
+<div class="line"><a id="l02195" name="l02195"></a><span class="lineno"> 2195</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02196" name="l02196"></a><span class="lineno"> 2196</span>    {</div>
+<div class="line"><a id="l02197" name="l02197"></a><span class="lineno"> 2197</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02198" name="l02198"></a><span class="lineno"> 2198</span>    }</div>
+<div class="line"><a id="l02199" name="l02199"></a><span class="lineno"> 2199</span> </div>
+<div class="line"><a id="l02200" name="l02200"></a><span class="lineno"> 2200</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
+<div class="line"><a id="l02201" name="l02201"></a><span class="lineno"> 2201</span>    {</div>
+<div class="line"><a id="l02202" name="l02202"></a><span class="lineno"> 2202</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02203" name="l02203"></a><span class="lineno"> 2203</span>    }</div>
+<div class="line"><a id="l02204" name="l02204"></a><span class="lineno"> 2204</span> </div>
+<div class="line"><a id="l02205" name="l02205"></a><span class="lineno"> 2205</span>    [[nodiscard]] <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 CopyTileSize () noexcept</div>
+<div class="line"><a id="l02206" name="l02206"></a><span class="lineno"> 2206</span>    {</div>
+<div class="line"><a id="l02207" name="l02207"></a><span class="lineno"> 2207</span>        <span class="keywordflow">return</span> Dim3{.x = 32, .y = 32, .z = 8};</div>
+<div class="line"><a id="l02208" name="l02208"></a><span class="lineno"> 2208</span>    }</div>
+<div class="line"><a id="l02209" name="l02209"></a><span class="lineno"> 2209</span>};</div>
+<div class="line"><a id="l02210" name="l02210"></a><span class="lineno"> 2210</span> </div>
+<div class="line"><a id="l02211" name="l02211"></a><span class="lineno"> 2211</span><span class="keyword">struct </span>RotateBwd</div>
+<div class="line"><a id="l02212" name="l02212"></a><span class="lineno"> 2212</span>{</div>
+<div class="line"><a id="l02213" name="l02213"></a><span class="lineno"> 2213</span>    <span class="comment">// dest -&gt; src: (x,y,z) -&gt; (z,x,y)</span></div>
+<div class="line"><a id="l02214" name="l02214"></a><span class="lineno"> 2214</span>    [[nodiscard]] <span class="keyword">constexpr</span> Dim3 operator() (Dim3 i) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02215" name="l02215"></a><span class="lineno"> 2215</span>    {</div>
+<div class="line"><a id="l02216" name="l02216"></a><span class="lineno"> 2216</span>        <span class="keywordflow">return</span> Dim3{.x = i.z, .y = i.x, .z = i.y};</div>
+<div class="line"><a id="l02217" name="l02217"></a><span class="lineno"> 2217</span>    }</div>
+<div class="line"><a id="l02218" name="l02218"></a><span class="lineno"> 2218</span> </div>
+<div class="line"><a id="l02219" name="l02219"></a><span class="lineno"> 2219</span>    <span class="comment">// src -&gt; dest: (x,y,z) -&gt; (y,z,x)</span></div>
+<div class="line"><a id="l02220" name="l02220"></a><span class="lineno"> 2220</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 Inverse (Dim3 i)</div>
+<div class="line"><a id="l02221" name="l02221"></a><span class="lineno"> 2221</span>    {</div>
+<div class="line"><a id="l02222" name="l02222"></a><span class="lineno"> 2222</span>        <span class="keywordflow">return</span> Dim3{.x = i.y, .y = i.z, .z = i.x};</div>
+<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span>    }</div>
+<div class="line"><a id="l02224" name="l02224"></a><span class="lineno"> 2224</span> </div>
+<div class="line"><a id="l02225" name="l02225"></a><span class="lineno"> 2225</span>    [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> operator() (IndexType it) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l02226" name="l02226"></a><span class="lineno"> 2226</span>    {</div>
+<div class="line"><a id="l02227" name="l02227"></a><span class="lineno"> 2227</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02228" name="l02228"></a><span class="lineno"> 2228</span>    }</div>
 <div class="line"><a id="l02229" name="l02229"></a><span class="lineno"> 2229</span> </div>
-<div class="line"><a id="l02230" name="l02230"></a><span class="lineno"> 2230</span>        [[nodiscard]] Periodicity make_periodicity (Periodicity <span class="keyword">const</span>&amp; period) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02231" name="l02231"></a><span class="lineno"> 2231</span> </div>
-<div class="line"><a id="l02232" name="l02232"></a><span class="lineno"> 2232</span>        [[nodiscard]] <span class="keywordtype">bool</span> ghost_safe (IntVect <span class="keyword">const</span>&amp; ng) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02233" name="l02233"></a><span class="lineno"> 2233</span> </div>
-<div class="line"><a id="l02234" name="l02234"></a><span class="lineno"> 2234</span>        <span class="comment">// This rearranges the order.</span></div>
-<div class="line"><a id="l02235" name="l02235"></a><span class="lineno"> 2235</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> make_iv (IntVect <span class="keyword">const</span>&amp; iv) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02236" name="l02236"></a><span class="lineno"> 2236</span> </div>
-<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span>        <span class="comment">// This keeps the order, but zero out the values in the hidden dimension.</span></div>
-<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> make_safe_ghost (IntVect <span class="keyword">const</span>&amp; ng) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02239" name="l02239"></a><span class="lineno"> 2239</span> </div>
-<div class="line"><a id="l02240" name="l02240"></a><span class="lineno"> 2240</span>        [[nodiscard]] BoxArray inverse_boxarray (BoxArray <span class="keyword">const</span>&amp; ba) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02241" name="l02241"></a><span class="lineno"> 2241</span> </div>
-<div class="line"><a id="l02242" name="l02242"></a><span class="lineno"> 2242</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> inverse_order (IntVect <span class="keyword">const</span>&amp; order) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02243" name="l02243"></a><span class="lineno"> 2243</span> </div>
-<div class="line"><a id="l02244" name="l02244"></a><span class="lineno"> 2244</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l02245" name="l02245"></a><span class="lineno"> 2245</span>        [[nodiscard]] T make_array (T <span class="keyword">const</span>&amp; a)<span class="keyword"> const</span></div>
-<div class="line"><a id="l02246" name="l02246"></a><span class="lineno"> 2246</span><span class="keyword">        </span>{</div>
-<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span><span class="preprocessor">#if (AMREX_SPACEDIM == 1)</span></div>
-<div class="line"><a id="l02248" name="l02248"></a><span class="lineno"> 2248</span>            <a class="code hl_function" href="namespaceamrex.html#a0a525af3444a2814c6dbda9e71a965a5">amrex::ignore_unused</a>(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l02249" name="l02249"></a><span class="lineno"> 2249</span>            <span class="keywordflow">return</span> a;</div>
-<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span><span class="preprocessor">#elif (AMREX_SPACEDIM == 2)</span></div>
-<div class="line"><a id="l02251" name="l02251"></a><span class="lineno"> 2251</span>            <span class="keywordflow">if</span> (m_case == case_1n) {</div>
-<div class="line"><a id="l02252" name="l02252"></a><span class="lineno"> 2252</span>                <span class="keywordflow">return</span> T{a[1],a[0]};</div>
-<div class="line"><a id="l02253" name="l02253"></a><span class="lineno"> 2253</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l02254" name="l02254"></a><span class="lineno"> 2254</span>                <span class="keywordflow">return</span> a;</div>
-<div class="line"><a id="l02255" name="l02255"></a><span class="lineno"> 2255</span>            }</div>
-<div class="line"><a id="l02256" name="l02256"></a><span class="lineno"> 2256</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l02257" name="l02257"></a><span class="lineno"> 2257</span>            <span class="keywordflow">if</span> (m_case == case_11n) {</div>
-<div class="line"><a id="l02258" name="l02258"></a><span class="lineno"> 2258</span>                <span class="keywordflow">return</span> T{a[2],a[0],a[1]};</div>
-<div class="line"><a id="l02259" name="l02259"></a><span class="lineno"> 2259</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_1n1) {</div>
-<div class="line"><a id="l02260" name="l02260"></a><span class="lineno"> 2260</span>                <span class="keywordflow">return</span> T{a[1],a[0],a[2]};</div>
-<div class="line"><a id="l02261" name="l02261"></a><span class="lineno"> 2261</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_1nn) {</div>
-<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span>                <span class="keywordflow">return</span> T{a[1],a[2],a[0]};</div>
-<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_n1n) {</div>
-<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span>                <span class="keywordflow">return</span> T{a[0],a[2],a[1]};</div>
-<div class="line"><a id="l02265" name="l02265"></a><span class="lineno"> 2265</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l02266" name="l02266"></a><span class="lineno"> 2266</span>                <span class="keywordflow">return</span> a;</div>
-<div class="line"><a id="l02267" name="l02267"></a><span class="lineno"> 2267</span>            }</div>
-<div class="line"><a id="l02268" name="l02268"></a><span class="lineno"> 2268</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02269" name="l02269"></a><span class="lineno"> 2269</span>        }</div>
-<div class="line"><a id="l02270" name="l02270"></a><span class="lineno"> 2270</span> </div>
-<div class="line"><a id="l02271" name="l02271"></a><span class="lineno"> 2271</span>        [[nodiscard]] GpuArray&lt;int,3&gt; xyz_order () <span class="keyword">const</span>;</div>
-<div class="line"><a id="l02272" name="l02272"></a><span class="lineno"> 2272</span> </div>
-<div class="line"><a id="l02273" name="l02273"></a><span class="lineno"> 2273</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> FA&gt;</div>
-<div class="line"><a id="l02274" name="l02274"></a><span class="lineno"> 2274</span>        FA make_alias_mf (FA <span class="keyword">const</span>&amp; mf)</div>
-<div class="line"><a id="l02275" name="l02275"></a><span class="lineno"> 2275</span>        {</div>
-<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span>            BoxList bl = mf.boxArray().boxList();</div>
-<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; b : bl) {</div>
-<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span>                b = make_box(b);</div>
-<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span>            }</div>
-<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span>            <span class="keyword">auto</span> <span class="keyword">const</span>&amp; ng = make_iv(mf.nGrowVect());</div>
-<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span>            FA submf(BoxArray(std::move(bl)), mf.DistributionMap(), mf.nComp(), ng, MFInfo{}.SetAlloc(<span class="keyword">false</span>));</div>
-<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span>            <span class="keyword">using </span>FAB = <span class="keyword">typename</span> FA::fab_type;</div>
-<div class="line"><a id="l02283" name="l02283"></a><span class="lineno"> 2283</span>            <span class="keywordflow">for</span> (MFIter mfi(submf, MFItInfo().DisableDeviceSync()); mfi.isValid(); ++mfi) {</div>
-<div class="line"><a id="l02284" name="l02284"></a><span class="lineno"> 2284</span>                submf.setFab(mfi, FAB(mfi.fabbox(), mf.nComp(), mf[mfi].dataPtr()));</div>
-<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span>            }</div>
-<div class="line"><a id="l02286" name="l02286"></a><span class="lineno"> 2286</span>            <span class="keywordflow">return</span> submf;</div>
-<div class="line"><a id="l02287" name="l02287"></a><span class="lineno"> 2287</span>        }</div>
-<div class="line"><a id="l02288" name="l02288"></a><span class="lineno"> 2288</span> </div>
-<div class="line"><a id="l02289" name="l02289"></a><span class="lineno"> 2289</span><span class="preprocessor">#if (AMREX_SPACEDIM == 2)</span></div>
-<div class="line"><a id="l02290" name="l02290"></a><span class="lineno"> 2290</span>        <span class="keyword">enum</span> Case { case_1n, case_other };</div>
-<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span>        <span class="keywordtype">int</span> m_case = case_other;</div>
-<div class="line"><a id="l02292" name="l02292"></a><span class="lineno"> 2292</span><span class="preprocessor">#elif (AMREX_SPACEDIM == 3)</span></div>
-<div class="line"><a id="l02293" name="l02293"></a><span class="lineno"> 2293</span>        <span class="keyword">enum</span> Case { case_11n, case_1n1, case_1nn, case_n1n, case_other };</div>
-<div class="line"><a id="l02294" name="l02294"></a><span class="lineno"> 2294</span>        <span class="keywordtype">int</span> m_case = case_other;</div>
-<div class="line"><a id="l02295" name="l02295"></a><span class="lineno"> 2295</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02296" name="l02296"></a><span class="lineno"> 2296</span>    };</div>
-<div class="line"><a id="l02297" name="l02297"></a><span class="lineno"> 2297</span>}</div>
-<div class="line"><a id="l02299" name="l02299"></a><span class="lineno"> 2299</span> </div>
-<div class="line"><a id="l02300" name="l02300"></a><span class="lineno"> 2300</span>}</div>
-<div class="line"><a id="l02301" name="l02301"></a><span class="lineno"> 2301</span></div>
-<div class="line"><a id="l02303" name="l02303"></a><span class="lineno"> 2303</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceamrex_1_1NonLocalBC.html">amrex::NonLocalBC</a> {</div>
-<div class="line"><a id="l02304" name="l02304"></a><span class="lineno"> 2304</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::Swap01&gt; : std::true_type {};</div>
-<div class="line"><a id="l02305" name="l02305"></a><span class="lineno"> 2305</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::Swap02&gt; : std::true_type {};</div>
-<div class="line"><a id="l02306" name="l02306"></a><span class="lineno"> 2306</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::RotateFwd&gt; : std::true_type {};</div>
-<div class="line"><a id="l02307" name="l02307"></a><span class="lineno"> 2307</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::RotateBwd&gt; : std::true_type {};</div>
-<div class="line"><a id="l02308" name="l02308"></a><span class="lineno"> 2308</span>}</div>
+<div class="line"><a id="l02230" name="l02230"></a><span class="lineno"> 2230</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespaceamrex.html#a934f024bcab2d4b7e781d2363e6f60de">IndexType</a> Inverse (IndexType it)</div>
+<div class="line"><a id="l02231" name="l02231"></a><span class="lineno"> 2231</span>    {</div>
+<div class="line"><a id="l02232" name="l02232"></a><span class="lineno"> 2232</span>        <span class="keywordflow">return</span> it;</div>
+<div class="line"><a id="l02233" name="l02233"></a><span class="lineno"> 2233</span>    }</div>
+<div class="line"><a id="l02234" name="l02234"></a><span class="lineno"> 2234</span> </div>
+<div class="line"><a id="l02235" name="l02235"></a><span class="lineno"> 2235</span>    [[nodiscard]] <span class="keyword">static</span> <span class="keyword">constexpr</span> Dim3 CopyTileSize () noexcept</div>
+<div class="line"><a id="l02236" name="l02236"></a><span class="lineno"> 2236</span>    {</div>
+<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span>        <span class="keywordflow">return</span> Dim3{.x = 16, .y = 8, .z = 64};</div>
+<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span>    }</div>
+<div class="line"><a id="l02239" name="l02239"></a><span class="lineno"> 2239</span>};</div>
+<div class="line"><a id="l02240" name="l02240"></a><span class="lineno"> 2240</span></div>
+<div class="line"><a id="l02242" name="l02242"></a><span class="lineno"> 2242</span></div>
+<div class="line"><a id="l02244" name="l02244"></a><span class="lineno"> 2244</span><span class="keyword">namespace </span>detail</div>
+<div class="line"><a id="l02245" name="l02245"></a><span class="lineno"> 2245</span>{</div>
+<div class="line"><a id="l02246" name="l02246"></a><span class="lineno"> 2246</span>    <span class="keyword">struct </span>SubHelper</div>
+<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span>    {</div>
+<div class="line"><a id="l02248" name="l02248"></a><span class="lineno"> 2248</span>        <span class="keyword">explicit</span> SubHelper (Box <span class="keyword">const</span>&amp; domain);</div>
+<div class="line"><a id="l02249" name="l02249"></a><span class="lineno"> 2249</span> </div>
+<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a> make_box (Box <span class="keyword">const</span>&amp; box) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02251" name="l02251"></a><span class="lineno"> 2251</span> </div>
+<div class="line"><a id="l02252" name="l02252"></a><span class="lineno"> 2252</span>        [[nodiscard]] Periodicity make_periodicity (Periodicity <span class="keyword">const</span>&amp; period) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02253" name="l02253"></a><span class="lineno"> 2253</span> </div>
+<div class="line"><a id="l02254" name="l02254"></a><span class="lineno"> 2254</span>        [[nodiscard]] <span class="keywordtype">bool</span> ghost_safe (IntVect <span class="keyword">const</span>&amp; ng) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02255" name="l02255"></a><span class="lineno"> 2255</span> </div>
+<div class="line"><a id="l02256" name="l02256"></a><span class="lineno"> 2256</span>        <span class="comment">// This rearranges the order.</span></div>
+<div class="line"><a id="l02257" name="l02257"></a><span class="lineno"> 2257</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> make_iv (IntVect <span class="keyword">const</span>&amp; iv) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02258" name="l02258"></a><span class="lineno"> 2258</span> </div>
+<div class="line"><a id="l02259" name="l02259"></a><span class="lineno"> 2259</span>        <span class="comment">// This keeps the order, but zero out the values in the hidden dimension.</span></div>
+<div class="line"><a id="l02260" name="l02260"></a><span class="lineno"> 2260</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> make_safe_ghost (IntVect <span class="keyword">const</span>&amp; ng) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02261" name="l02261"></a><span class="lineno"> 2261</span> </div>
+<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span>        [[nodiscard]] BoxArray inverse_boxarray (BoxArray <span class="keyword">const</span>&amp; ba) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span> </div>
+<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span>        [[nodiscard]] <a class="code hl_typedef" href="namespaceamrex.html#ac0b5a9180f2f28b35ac013759ee93198">IntVect</a> inverse_order (IntVect <span class="keyword">const</span>&amp; order) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02265" name="l02265"></a><span class="lineno"> 2265</span> </div>
+<div class="line"><a id="l02266" name="l02266"></a><span class="lineno"> 2266</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l02267" name="l02267"></a><span class="lineno"> 2267</span>        [[nodiscard]] T make_array (T <span class="keyword">const</span>&amp; a)<span class="keyword"> const</span></div>
+<div class="line"><a id="l02268" name="l02268"></a><span class="lineno"> 2268</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l02269" name="l02269"></a><span class="lineno"> 2269</span><span class="preprocessor">#if (AMREX_SPACEDIM == 1)</span></div>
+<div class="line"><a id="l02270" name="l02270"></a><span class="lineno"> 2270</span>            <a class="code hl_function" href="namespaceamrex.html#a0a525af3444a2814c6dbda9e71a965a5">amrex::ignore_unused</a>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l02271" name="l02271"></a><span class="lineno"> 2271</span>            <span class="keywordflow">return</span> a;</div>
+<div class="line"><a id="l02272" name="l02272"></a><span class="lineno"> 2272</span><span class="preprocessor">#elif (AMREX_SPACEDIM == 2)</span></div>
+<div class="line"><a id="l02273" name="l02273"></a><span class="lineno"> 2273</span>            <span class="keywordflow">if</span> (m_case == case_1n) {</div>
+<div class="line"><a id="l02274" name="l02274"></a><span class="lineno"> 2274</span>                <span class="keywordflow">return</span> T{a[1],a[0]};</div>
+<div class="line"><a id="l02275" name="l02275"></a><span class="lineno"> 2275</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span>                <span class="keywordflow">return</span> a;</div>
+<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span>            }</div>
+<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span>            <span class="keywordflow">if</span> (m_case == case_11n) {</div>
+<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span>                <span class="keywordflow">return</span> T{a[2],a[0],a[1]};</div>
+<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_1n1) {</div>
+<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span>                <span class="keywordflow">return</span> T{a[1],a[0],a[2]};</div>
+<div class="line"><a id="l02283" name="l02283"></a><span class="lineno"> 2283</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_1nn) {</div>
+<div class="line"><a id="l02284" name="l02284"></a><span class="lineno"> 2284</span>                <span class="keywordflow">return</span> T{a[1],a[2],a[0]};</div>
+<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_case == case_n1n) {</div>
+<div class="line"><a id="l02286" name="l02286"></a><span class="lineno"> 2286</span>                <span class="keywordflow">return</span> T{a[0],a[2],a[1]};</div>
+<div class="line"><a id="l02287" name="l02287"></a><span class="lineno"> 2287</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l02288" name="l02288"></a><span class="lineno"> 2288</span>                <span class="keywordflow">return</span> a;</div>
+<div class="line"><a id="l02289" name="l02289"></a><span class="lineno"> 2289</span>            }</div>
+<div class="line"><a id="l02290" name="l02290"></a><span class="lineno"> 2290</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span>        }</div>
+<div class="line"><a id="l02292" name="l02292"></a><span class="lineno"> 2292</span> </div>
+<div class="line"><a id="l02293" name="l02293"></a><span class="lineno"> 2293</span>        [[nodiscard]] GpuArray&lt;int,3&gt; xyz_order () <span class="keyword">const</span>;</div>
+<div class="line"><a id="l02294" name="l02294"></a><span class="lineno"> 2294</span> </div>
+<div class="line"><a id="l02295" name="l02295"></a><span class="lineno"> 2295</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> FA&gt;</div>
+<div class="line"><a id="l02296" name="l02296"></a><span class="lineno"> 2296</span>        FA make_alias_mf (FA <span class="keyword">const</span>&amp; mf)</div>
+<div class="line"><a id="l02297" name="l02297"></a><span class="lineno"> 2297</span>        {</div>
+<div class="line"><a id="l02298" name="l02298"></a><span class="lineno"> 2298</span>            BoxList bl = mf.boxArray().boxList();</div>
+<div class="line"><a id="l02299" name="l02299"></a><span class="lineno"> 2299</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; b : bl) {</div>
+<div class="line"><a id="l02300" name="l02300"></a><span class="lineno"> 2300</span>                b = make_box(b);</div>
+<div class="line"><a id="l02301" name="l02301"></a><span class="lineno"> 2301</span>            }</div>
+<div class="line"><a id="l02302" name="l02302"></a><span class="lineno"> 2302</span>            <span class="keyword">auto</span> <span class="keyword">const</span>&amp; ng = make_iv(mf.nGrowVect());</div>
+<div class="line"><a id="l02303" name="l02303"></a><span class="lineno"> 2303</span>            FA submf(BoxArray(std::move(bl)), mf.DistributionMap(), mf.nComp(), ng, MFInfo{}.SetAlloc(<span class="keyword">false</span>));</div>
+<div class="line"><a id="l02304" name="l02304"></a><span class="lineno"> 2304</span>            <span class="keyword">using </span>FAB = <span class="keyword">typename</span> FA::fab_type;</div>
+<div class="line"><a id="l02305" name="l02305"></a><span class="lineno"> 2305</span>            <span class="keywordflow">for</span> (MFIter mfi(submf, MFItInfo().DisableDeviceSync()); mfi.isValid(); ++mfi) {</div>
+<div class="line"><a id="l02306" name="l02306"></a><span class="lineno"> 2306</span>                submf.setFab(mfi, FAB(mfi.fabbox(), mf.nComp(), mf[mfi].dataPtr()));</div>
+<div class="line"><a id="l02307" name="l02307"></a><span class="lineno"> 2307</span>            }</div>
+<div class="line"><a id="l02308" name="l02308"></a><span class="lineno"> 2308</span>            <span class="keywordflow">return</span> submf;</div>
+<div class="line"><a id="l02309" name="l02309"></a><span class="lineno"> 2309</span>        }</div>
 <div class="line"><a id="l02310" name="l02310"></a><span class="lineno"> 2310</span> </div>
-<div class="line"><a id="l02311" name="l02311"></a><span class="lineno"> 2311</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02311" name="l02311"></a><span class="lineno"> 2311</span><span class="preprocessor">#if (AMREX_SPACEDIM == 2)</span></div>
+<div class="line"><a id="l02312" name="l02312"></a><span class="lineno"> 2312</span>        <span class="keyword">enum</span> Case { case_1n, case_other };</div>
+<div class="line"><a id="l02313" name="l02313"></a><span class="lineno"> 2313</span>        <span class="keywordtype">int</span> m_case = case_other;</div>
+<div class="line"><a id="l02314" name="l02314"></a><span class="lineno"> 2314</span><span class="preprocessor">#elif (AMREX_SPACEDIM == 3)</span></div>
+<div class="line"><a id="l02315" name="l02315"></a><span class="lineno"> 2315</span>        <span class="keyword">enum</span> Case { case_11n, case_1n1, case_1nn, case_n1n, case_other };</div>
+<div class="line"><a id="l02316" name="l02316"></a><span class="lineno"> 2316</span>        <span class="keywordtype">int</span> m_case = case_other;</div>
+<div class="line"><a id="l02317" name="l02317"></a><span class="lineno"> 2317</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02318" name="l02318"></a><span class="lineno"> 2318</span>    };</div>
+<div class="line"><a id="l02319" name="l02319"></a><span class="lineno"> 2319</span>}</div>
+<div class="line"><a id="l02321" name="l02321"></a><span class="lineno"> 2321</span> </div>
+<div class="line"><a id="l02322" name="l02322"></a><span class="lineno"> 2322</span>}</div>
+<div class="line"><a id="l02323" name="l02323"></a><span class="lineno"> 2323</span></div>
+<div class="line"><a id="l02325" name="l02325"></a><span class="lineno"> 2325</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceamrex_1_1NonLocalBC.html">amrex::NonLocalBC</a> {</div>
+<div class="line"><a id="l02326" name="l02326"></a><span class="lineno"> 2326</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::Swap01&gt; : std::true_type {};</div>
+<div class="line"><a id="l02327" name="l02327"></a><span class="lineno"> 2327</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::Swap02&gt; : std::true_type {};</div>
+<div class="line"><a id="l02328" name="l02328"></a><span class="lineno"> 2328</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::RotateFwd&gt; : std::true_type {};</div>
+<div class="line"><a id="l02329" name="l02329"></a><span class="lineno"> 2329</span>    <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structamrex_1_1NonLocalBC_1_1IsMonotoneIndexMapping.html">IsMonotoneIndexMapping</a>&lt;FFT::RotateBwd&gt; : std::true_type {};</div>
+<div class="line"><a id="l02330" name="l02330"></a><span class="lineno"> 2330</span>}</div>
+<div class="line"><a id="l02332" name="l02332"></a><span class="lineno"> 2332</span> </div>
+<div class="line"><a id="l02333" name="l02333"></a><span class="lineno"> 2333</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aAMReX_8H_html"><div class="ttname"><a href="AMReX_8H.html">AMReX.H</a></div><div class="ttdoc">Runtime initialization/finalization helpers and global diagnostics.</div></div>
 <div class="ttc" id="aAMReX__BLProfiler_8H_html"><div class="ttname"><a href="AMReX__BLProfiler_8H.html">AMReX_BLProfiler.H</a></div></div>
 <div class="ttc" id="aAMReX__BLProfiler_8H_html_a548fbd9b2cd72a927f463003f4adb0b1"><div class="ttname"><a href="AMReX__BLProfiler_8H.html#a548fbd9b2cd72a927f463003f4adb0b1">BL_PROFILE</a></div><div class="ttdeci">#define BL_PROFILE(a)</div><div class="ttdef"><b>Definition</b> AMReX_BLProfiler.H:593</div></div>
