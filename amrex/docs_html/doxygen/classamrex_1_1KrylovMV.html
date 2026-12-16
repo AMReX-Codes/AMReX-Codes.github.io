@@ -146,6 +146,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad7379900ae2493043f5e37f92eb3dae1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale <code class="param">vec</code> in place by <code class="param">scale_factor</code>.  <br /></td></tr>
 <tr class="memitem:a2ae8364a1426acafa8f18260a9910653" id="r_a2ae8364a1426acafa8f18260a9910653"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ae8364a1426acafa8f18260a9910653">dotProduct</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;vec1, <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;vec2)</td></tr>
 <tr class="memdesc:a2ae8364a1426acafa8f18260a9910653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot product between <code class="param">vec1</code> and <code class="param">vec2</code>.  <br /></td></tr>
+<tr class="memitem:a87abb29e3a70ee3654ae188a0c67c38e" id="r_a87abb29e3a70ee3654ae188a0c67c38e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87abb29e3a70ee3654ae188a0c67c38e">dotProducts</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;vec, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const * &gt; const &amp;basis, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; &amp;result)</td></tr>
+<tr class="memdesc:a87abb29e3a70ee3654ae188a0c67c38e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot products with one collective reduction for the whole basis.  <br /></td></tr>
 <tr class="memitem:a2eb58e7154e8026ac385d6d10a90f689" id="r_a2eb58e7154e8026ac385d6d10a90f689"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2eb58e7154e8026ac385d6d10a90f689">setToZero</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;lhs)</td></tr>
 <tr class="memdesc:a2eb58e7154e8026ac385d6d10a90f689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset <code class="param">lhs</code> to zero.  <br /></td></tr>
 <tr class="memitem:a08a6992fd0810fac82d5dc4fc2b0e716" id="r_a08a6992fd0810fac82d5dc4fc2b0e716"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08a6992fd0810fac82d5dc4fc2b0e716">assign</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;lhs, <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;rhs)</td></tr>
@@ -462,6 +464,44 @@ template&lt;template&lt; typename, typename &gt; class S, typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Dot product between <code class="param">vec1</code> and <code class="param">vec2</code>. </p>
+
+</div>
+</div>
+<a id="a87abb29e3a70ee3654ae188a0c67c38e" name="a87abb29e3a70ee3654ae188a0c67c38e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87abb29e3a70ee3654ae188a0c67c38e">&#9670;&#160;</a></span>dotProducts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;template&lt; typename, typename &gt; class S, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1KrylovMV.html">amrex::KrylovMV</a>&lt; S, T &gt;::dotProducts </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>vec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const * &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>basis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dot products with one collective reduction for the whole basis. </p>
 
 </div>
 </div>

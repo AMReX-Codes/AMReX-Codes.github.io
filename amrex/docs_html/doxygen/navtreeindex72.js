@@ -1,5 +1,7 @@
 var NAVTREEINDEX72 =
 {
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,3,2],
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html":[2,0,0,10,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html":[4,0,0,3,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html#a4025a275e81686205f71df80a1833bcc":[2,0,0,10,3,4],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html#a4025a275e81686205f71df80a1833bcc":[4,0,0,3,3,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX72 =
 "structamrex_1_1ParticleCopyPlan.html#a27b5bc6c55bb3af6e0a9fe4227182a2e":[4,0,0,434,32],
 "structamrex_1_1ParticleCopyPlan.html#a2a035d03f44b079be04dc4b0e9098b47":[2,0,0,462,6],
 "structamrex_1_1ParticleCopyPlan.html#a2a035d03f44b079be04dc4b0e9098b47":[4,0,0,434,6],
-"structamrex_1_1ParticleCopyPlan.html#a30ec4ed1918cc93dc2345d25aeb4a650":[2,0,0,462,30],
-"structamrex_1_1ParticleCopyPlan.html#a30ec4ed1918cc93dc2345d25aeb4a650":[4,0,0,434,30],
-"structamrex_1_1ParticleCopyPlan.html#a36f3d83885b79143865c67ff5599414e":[2,0,0,462,14]
+"structamrex_1_1ParticleCopyPlan.html#a30ec4ed1918cc93dc2345d25aeb4a650":[2,0,0,462,30]
 };

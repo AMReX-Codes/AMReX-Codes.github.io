@@ -13,6 +13,7 @@ var classamrex_1_1KrylovMV =
     [ "apply", "classamrex_1_1KrylovMV.html#a7832a4ce50618f97a7c9b46a2bd5f20e", null ],
     [ "assign", "classamrex_1_1KrylovMV.html#a08a6992fd0810fac82d5dc4fc2b0e716", null ],
     [ "dotProduct", "classamrex_1_1KrylovMV.html#a2ae8364a1426acafa8f18260a9910653", null ],
+    [ "dotProducts", "classamrex_1_1KrylovMV.html#a87abb29e3a70ee3654ae188a0c67c38e", null ],
     [ "getGMRES", "classamrex_1_1KrylovMV.html#aa87408f663f14a1c78d22c038cf6eaa4", null ],
     [ "getSolver", "classamrex_1_1KrylovMV.html#aa994575f5240e8b2442e8ccea6239fac", null ],
     [ "increment", "classamrex_1_1KrylovMV.html#a0b1d35cc9c02f2223c46bcfa50f11429", null ],

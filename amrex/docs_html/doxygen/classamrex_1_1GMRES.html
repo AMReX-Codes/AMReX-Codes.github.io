@@ -147,6 +147,8 @@ class amrex::GMRES&lt; V, M &gt;</div><p><a class="el" href="classamrex_1_1GMRES
  lhs = rhs. For example, <span class="tt">MultiFab::Copy(lhs,rhs,0,0,1,0)</span>.</li>
 <li><span class="tt"><a class="el" href="#afe8b44f171784e28dd29632a08ce0bd4">RT</a> dotProduct(V const&amp; v1, V const&amp; v2)</span><br  />
  returns v1 * v2. For example, <span class="tt">MultiFab::Dot(v1,0,v2,0,1,0)</span>.</li>
+<li><span class="tt">void dotProducts(V const&amp; v, <a class="el" href="classamrex_1_1Vector.html" title="This class is a thin wrapper around std::vector. Unlike vector, Vector::operator[] provides bound che...">Vector</a>&lt;V const*&gt; const&amp; basis, <a class="el" href="classamrex_1_1Vector.html" title="This class is a thin wrapper around std::vector. Unlike vector, Vector::operator[] provides bound che...">Vector</a>&lt;<a class="el" href="#afe8b44f171784e28dd29632a08ce0bd4">RT</a>&gt;&amp; result)</span><br  />
+ (optional) result[j] = v * (*basis[j]), computed with one collective reduction. <a class="el" href="classamrex_1_1GMRES.html" title="GMRES.">GMRES</a> uses it for orthogonalization when available. If M has a member named dotProducts, it must have this signature.</li>
 <li><span class="tt">void increment(V&amp; lhs, V const&amp; rhs, <a class="el" href="#afe8b44f171784e28dd29632a08ce0bd4">RT</a> a)</span><br  />
  lhs += a * rhs. For example, <span class="tt">MultiFab::Saxpy(lhs,a,rhs,0,0,1,0)</span>.</li>
 <li><span class="tt">void linComb(V&amp; lhs, <a class="el" href="#afe8b44f171784e28dd29632a08ce0bd4">RT</a> a, V const&amp; rhs_a, <a class="el" href="#afe8b44f171784e28dd29632a08ce0bd4">RT</a> b, V const&amp; rhs_b)</span><br  />
