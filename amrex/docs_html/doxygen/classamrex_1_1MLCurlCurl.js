@@ -9,7 +9,7 @@ var classamrex_1_1MLCurlCurl =
     [ "MLCurlCurl", "classamrex_1_1MLCurlCurl.html#a890a339d109993f9e6b102a61af0a2da", null ],
     [ "MLCurlCurl", "classamrex_1_1MLCurlCurl.html#a9e13827dae958cf634f906927fb23d1f", null ],
     [ "apply", "classamrex_1_1MLCurlCurl.html#aad3bf0c581e04684d7ecbe73942226e0", null ],
-    [ "applyPhysBC", "classamrex_1_1MLCurlCurl.html#ad44c8c31ad16ad5e8ece7bf38421361c", null ],
+    [ "applyPhysBC", "classamrex_1_1MLCurlCurl.html#a113cb8cf77e2abaa4fe681f1da998abc", null ],
     [ "averageDownAndSync", "classamrex_1_1MLCurlCurl.html#a6314d1e7aac1a0cfd494729ca93aab43", null ],
     [ "compresid", "classamrex_1_1MLCurlCurl.html#aa9711f51c0d096909b5a26fbc7a9657b", null ],
     [ "correctionResidual", "classamrex_1_1MLCurlCurl.html#aa1edcbe0e894ecd697d47e504640a162", null ],
