@@ -1,5 +1,9 @@
 var NAVTREEINDEX71 =
 {
+"structamrex_1_1Neighbors_1_1const__iterator.html":[4,0,0,396,1],
+"structamrex_1_1Neighbors_1_1const__iterator.html#a20dcb82126718dfc641038e24e2296b6":[2,0,0,424,1,1],
+"structamrex_1_1Neighbors_1_1const__iterator.html#a20dcb82126718dfc641038e24e2296b6":[4,0,0,396,1,1],
+"structamrex_1_1Neighbors_1_1const__iterator.html#ab4255fc524a774ae4f1a2c1e0a6b111f":[2,0,0,424,1,4],
 "structamrex_1_1Neighbors_1_1const__iterator.html#ab4255fc524a774ae4f1a2c1e0a6b111f":[4,0,0,396,1,4],
 "structamrex_1_1Neighbors_1_1const__iterator.html#ad6f8804f9cd5a70fa2a3a9fde58a8cac":[2,0,0,424,1,3],
 "structamrex_1_1Neighbors_1_1const__iterator.html#ad6f8804f9cd5a70fa2a3a9fde58a8cac":[4,0,0,396,1,3],
@@ -231,8 +235,8 @@ var NAVTREEINDEX71 =
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[2,0,0,10,3,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[2,0,0,10,4,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[4,0,0,3,0,4],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[4,0,0,3,4,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[4,0,0,3,3,3],
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a222be3c3299e1dbe44ef192f7681a822":[4,0,0,3,4,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a8200f24cfc6d6d4d77814c4095612c2f":[2,0,0,10,0,2],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a8200f24cfc6d6d4d77814c4095612c2f":[2,0,0,10,3,1],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#a8200f24cfc6d6d4d77814c4095612c2f":[2,0,0,10,4,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX71 =
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ad2d00f03d307a91de38a715015a251ba":[4,0,0,3,0,1],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ad2d00f03d307a91de38a715015a251ba":[4,0,0,3,3,0],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ad2d00f03d307a91de38a715015a251ba":[4,0,0,3,4,0],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,0,3],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,3,2],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,4,2],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,0,3],
-"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,4,2]
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,0,3]
 };

@@ -164,6 +164,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1ec63faea0cd864e3e1903208f6887d8" id="r_a1ec63faea0cd864e3e1903208f6887d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ec63faea0cd864e3e1903208f6887d8">sortCSR</a> ()</td></tr>
 <tr class="memitem:a102cea447dc3628021aaf22944ffd250" id="r_a102cea447dc3628021aaf22944ffd250"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a102cea447dc3628021aaf22944ffd250">setColumnPartition</a> (<a class="el" href="classamrex_1_1AlgPartition.html">AlgPartition</a> const &amp;col_partition)</td></tr>
 <tr class="memdesc:a102cea447dc3628021aaf22944ffd250"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the column partition and split the matrix into local and remote blocks with 32-bit column indices.  <br /></td></tr>
+<tr class="memitem:af8e2c7ba49a8b0bada407d5f6ba919f7" id="r_af8e2c7ba49a8b0bada407d5f6ba919f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8e2c7ba49a8b0bada407d5f6ba919f7">updateValues</a> (T const *mat)</td></tr>
+<tr class="memdesc:af8e2c7ba49a8b0bada407d5f6ba919f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the values of a split matrix.  <br /></td></tr>
+<tr class="memitem:a6f54f7828d2b6d10958cb67728b98d89" id="r_a6f54f7828d2b6d10958cb67728b98d89"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f54f7828d2b6d10958cb67728b98d89">valueVersion</a> () const</td></tr>
+<tr class="memdesc:a6f54f7828d2b6d10958cb67728b98d89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes each time updateValues replaces the values.  <br /></td></tr>
 <tr class="memitem:abe85a4b17b88afe29d870fa2910191c9" id="r_abe85a4b17b88afe29d870fa2910191c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, <a class="el" href="#ad81d80620e420da2e2939d3c2006b2e7">AllocT</a> &gt; const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe85a4b17b88afe29d870fa2910191c9">diagonalVector</a> () const</td></tr>
 <tr class="memdesc:abe85a4b17b88afe29d870fa2910191c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return diagonal elements in a square matrix.  <br /></td></tr>
 <tr class="memitem:a7e52eb4d6ba150d1b57b88f3906228bb" id="r_a7e52eb4d6ba150d1b57b88f3906228bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, <a class="el" href="#ad81d80620e420da2e2939d3c2006b2e7">AllocT</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e52eb4d6ba150d1b57b88f3906228bb">rowSum</a> () const</td></tr>
@@ -1523,7 +1527,7 @@ template&lt;typename T, template&lt; typename &gt; class Allocator&gt; </div>
 </div><div class="memdoc">
 
 <p>Set the column partition and split the matrix into local and remote blocks with 32-bit column indices. </p>
-<p>Done on first use by SpMV, SpGEMM and transpose. A matrix keeps its column partition afterwards, and its values can no longer be changed. </p>
+<p>Done on first use by SpMV, SpGEMM and transpose. A matrix keeps its column partition afterwards; its values then change only through updateValues. </p>
 
 </div>
 </div>
@@ -1740,6 +1744,59 @@ template&lt;typename VL, typename VI&gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Builds the remote column list from global column indices and writes the corresponding 32-bit local indices. </p>
+
+</div>
+</div>
+<a id="af8e2c7ba49a8b0bada407d5f6ba919f7" name="af8e2c7ba49a8b0bada407d5f6ba919f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8e2c7ba49a8b0bada407d5f6ba919f7">&#9670;&#160;</a></span>updateValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, template&lt; typename &gt; class Allocator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1SpMatrix.html">amrex::SpMatrix</a>&lt; T, Allocator &gt;::updateValues </td>
+          <td>(</td>
+          <td class="paramtype">T const *</td>          <td class="paramname"><span class="paramname"><em>mat</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the values of a split matrix. </p>
+<p><code class="param">mat</code> holds one value per entry of the matrix's local <a class="el" href="structamrex_1_1CSR.html" title="Owning CSR container backed by AMReX resizable vectors.">CSR</a>, row by row, and within each row sorted by column. This is the order of the <a class="el" href="structamrex_1_1CSR.html" title="Owning CSR container backed by AMReX resizable vectors.">CSR</a> the matrix was defined from if that was sorted (<span class="tt"><a class="el" href="structamrex_1_1CsrSorted.html" title="Sorted CSR means for each row the column indices are sorted.">CsrSorted</a>{true}</span>). For GPU builds, <code class="param">mat</code> is expected to be in GPU memory. It can be freed after this function call. The split and the communication plan of SpMV are kept, so a matrix whose values change but whose pattern does not (e.g. a Jacobian reassembled every Newton iteration) is split and planned only once.</p>
+<p>Not for a matrix defined with <span class="tt"><a class="el" href="structamrex_1_1CsrValid.html" title="Valid CSR means all entries are valid. It may be sorted ro unsorted.">CsrValid</a>{false}</span>: that define may drop entries, so the entry order is not known to the caller.</p>
+<p>Call it on all processes. References and pointers obtained from <a class="el" href="#abe85a4b17b88afe29d870fa2910191c9" title="Return diagonal elements in a square matrix.">diagonalVector()</a> before the call are no longer valid. </p>
+
+</div>
+</div>
+<a id="a6f54f7828d2b6d10958cb67728b98d89" name="a6f54f7828d2b6d10958cb67728b98d89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f54f7828d2b6d10958cb67728b98d89">&#9670;&#160;</a></span>valueVersion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, template&lt; typename &gt; class Allocator = DefaultAllocator&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> <a class="el" href="classamrex_1_1SpMatrix.html">amrex::SpMatrix</a>&lt; T, Allocator &gt;::valueVersion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Changes each time updateValues replaces the values. </p>
 
 </div>
 </div>

@@ -60,6 +60,8 @@ var classamrex_1_1SpMatrix =
     [ "unpack_buffer_mv", "classamrex_1_1SpMatrix.html#a280ad0828d0f576b7456730a74be5c17", null ],
     [ "unpack_buffer_tr", "classamrex_1_1SpMatrix.html#aef2f699cfdf92c270337b2d2484fb7ce", null ],
     [ "update_remote_col_index", "classamrex_1_1SpMatrix.html#a8c80a2df3269ccc9ec1812ad09c1ea40", null ],
+    [ "updateValues", "classamrex_1_1SpMatrix.html#af8e2c7ba49a8b0bada407d5f6ba919f7", null ],
+    [ "valueVersion", "classamrex_1_1SpMatrix.html#a6f54f7828d2b6d10958cb67728b98d89", null ],
     [ "RAP", "classamrex_1_1SpMatrix.html#abcb6c0105ef4ea7edca36524ce6e32f5", null ],
     [ "SpGEMM", "classamrex_1_1SpMatrix.html#adc3f63f7f498abf7b1b42ba3dffaccf4", null ],
     [ "SpGEMM", "classamrex_1_1SpMatrix.html#a664a032714c186b7fc9239461c9af69c", null ],

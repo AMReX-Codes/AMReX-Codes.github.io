@@ -1,6 +1,10 @@
 var NAVTREEINDEX72 =
 {
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,3,2],
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[2,0,0,10,4,2],
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,0,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,3,2],
+"structamrex_1_1ParallelDescriptor_1_1Mpi__typemap.html#ae516333153a3f26f388eec71a73c1c2e":[4,0,0,3,4,2],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html":[2,0,0,10,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html":[4,0,0,3,3],
 "structamrex_1_1ParallelDescriptor_1_1Mpi__typemap_3_01GpuComplex_3_01T_01_4_01_4.html#a4025a275e81686205f71df80a1833bcc":[2,0,0,10,3,4],
@@ -141,8 +145,8 @@ var NAVTREEINDEX72 =
 "structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[2,0,0,444,0],
 "structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[2,0,0,445,0],
 "structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[4,0,0,414,0],
-"structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[4,0,0,416,0],
 "structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[4,0,0,417,0],
+"structamrex_1_1ParticleBase.html#a5f5d3842528f32c5c7551b84d0b14374":[4,0,0,416,0],
 "structamrex_1_1ParticleBase.html#a830dfecebfa4e8d239a0daf64a51ef78":[2,0,0,442,2],
 "structamrex_1_1ParticleBase.html#a830dfecebfa4e8d239a0daf64a51ef78":[4,0,0,414,2],
 "structamrex_1_1ParticleBase_3_01T_00_010_00_010_01_4.html":[2,0,0,445],
@@ -245,9 +249,5 @@ var NAVTREEINDEX72 =
 "structamrex_1_1ParticleCopyPlan.html#a234bad9d87162a94aaa8d75b0c0490de":[4,0,0,434,9],
 "structamrex_1_1ParticleCopyPlan.html#a247d2c9fe0dc08245a2a73534beff321":[2,0,0,462,5],
 "structamrex_1_1ParticleCopyPlan.html#a247d2c9fe0dc08245a2a73534beff321":[4,0,0,434,5],
-"structamrex_1_1ParticleCopyPlan.html#a27b5bc6c55bb3af6e0a9fe4227182a2e":[2,0,0,462,32],
-"structamrex_1_1ParticleCopyPlan.html#a27b5bc6c55bb3af6e0a9fe4227182a2e":[4,0,0,434,32],
-"structamrex_1_1ParticleCopyPlan.html#a2a035d03f44b079be04dc4b0e9098b47":[2,0,0,462,6],
-"structamrex_1_1ParticleCopyPlan.html#a2a035d03f44b079be04dc4b0e9098b47":[4,0,0,434,6],
-"structamrex_1_1ParticleCopyPlan.html#a30ec4ed1918cc93dc2345d25aeb4a650":[2,0,0,462,30]
+"structamrex_1_1ParticleCopyPlan.html#a27b5bc6c55bb3af6e0a9fe4227182a2e":[2,0,0,462,32]
 };

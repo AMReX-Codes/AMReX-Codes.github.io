@@ -110,7 +110,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a77268bf29ea73a9cdfa8a03633d35547" id="r_a77268bf29ea73a9cdfa8a03633d35547"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77268bf29ea73a9cdfa8a03633d35547">setNumIters</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> a_niters)</td></tr>
 <tr class="memdesc:a77268bf29ea73a9cdfa8a03633d35547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of polynomial applications per call (1 by default).  <br /></td></tr>
 <tr class="memitem:a27daa913d636843cb2869d79312cacb3" id="r_a27daa913d636843cb2869d79312cacb3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27daa913d636843cb2869d79312cacb3">setLambdaMax</a> (T l)</td></tr>
-<tr class="memdesc:a27daa913d636843cb2869d79312cacb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the largest eigenvalue of the scaled operator instead of the bound.  <br /></td></tr>
 <tr class="memitem:a7351d6b0dbaa6c789c7e863a7791cf10" id="r_a7351d6b0dbaa6c789c7e863a7791cf10"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7351d6b0dbaa6c789c7e863a7791cf10">lambdaMax</a> ()</td></tr>
 <tr class="memitem:a27e9f5e5e046405057995d18d6877868" id="r_a27e9f5e5e046405057995d18d6877868"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27e9f5e5e046405057995d18d6877868">operator()</a> (<a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T &gt; &amp;xvec, <a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T &gt; const &amp;bvec, bool with_initial_guess=false)</td></tr>
 <tr class="memdesc:a27e9f5e5e046405057995d18d6877868"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the smoother to solve approximately for <code class="param">xvec</code>.  <br /></td></tr>
@@ -214,7 +213,7 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Upper bound of the eigenvalues of the scaled operator, computed on first use. The first call is collective. </p>
+<p>Upper bound of the eigenvalues of the scaled operator, computed on first use and after <a class="el" href="classamrex_1_1SpMatrix.html#af8e2c7ba49a8b0bada407d5f6ba919f7" title="Replace the values of a split matrix.">SpMatrix::updateValues</a>. Those calls are collective. </p>
 
 </div>
 </div>
@@ -345,8 +344,7 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Set the largest eigenvalue of the scaled operator instead of the bound. </p>
+<p>Set the largest eigenvalue of the scaled operator instead of the bound. It is kept when the matrix values change. </p>
 
 </div>
 </div>
