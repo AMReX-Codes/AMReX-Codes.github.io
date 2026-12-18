@@ -1,5 +1,13 @@
 var NAVTREEINDEX70 =
 {
+"structamrex_1_1MC_1_1Vertex.html#a990e9cef44268dda4d43b0af740e7004":[2,0,0,34,0,0],
+"structamrex_1_1MC_1_1Vertex.html#a990e9cef44268dda4d43b0af740e7004":[4,0,0,12,0,0],
+"structamrex_1_1MC_1_1Vertex.html#ab3e23d3f9cc73e6e423fefa57a2a191e":[2,0,0,34,0,6],
+"structamrex_1_1MC_1_1Vertex.html#ab3e23d3f9cc73e6e423fefa57a2a191e":[4,0,0,12,0,6],
+"structamrex_1_1MC_1_1Vertex.html#ad1b75f703db519d4059b71dd78a92cd7":[2,0,0,34,0,7],
+"structamrex_1_1MC_1_1Vertex.html#ad1b75f703db519d4059b71dd78a92cd7":[4,0,0,12,0,7],
+"structamrex_1_1MC_1_1Vertex.html#ae3f5a23efe0570f375b19273826b2368":[2,0,0,34,0,4],
+"structamrex_1_1MC_1_1Vertex.html#ae3f5a23efe0570f375b19273826b2368":[4,0,0,12,0,4],
 "structamrex_1_1MFInfo.html":[2,0,0,142],
 "structamrex_1_1MFInfo.html":[4,0,0,114],
 "structamrex_1_1MFInfo.html#a120468defaf4afaaf710c9ad81acb5f2":[2,0,0,142,6],
@@ -241,13 +249,5 @@ var NAVTREEINDEX70 =
 "structamrex_1_1MultiBlockIndexMapping.html#a57d71866cb674a85f1cc645bfdc0bd06":[4,0,0,474,4],
 "structamrex_1_1MultiBlockIndexMapping.html#a874f4d4d95984b6d53a10e76a5a7d27a":[2,0,0,502,5],
 "structamrex_1_1MultiBlockIndexMapping.html#a874f4d4d95984b6d53a10e76a5a7d27a":[4,0,0,474,5],
-"structamrex_1_1MultiBlockIndexMapping.html#a952e8acf8b0d5176442546ca16c789ee":[2,0,0,502,1],
-"structamrex_1_1MultiBlockIndexMapping.html#a952e8acf8b0d5176442546ca16c789ee":[4,0,0,474,1],
-"structamrex_1_1Multiplies.html":[1,15,12],
-"structamrex_1_1Multiplies.html#ae695d68776b96c331022e784b0de28a2":[1,15,12,0],
-"structamrex_1_1NeighborCode.html":[2,0,0,427],
-"structamrex_1_1NeighborCode.html":[4,0,0,399],
-"structamrex_1_1NeighborCode.html#a8be249606e116f5ea2ff1f795e71156e":[2,0,0,427,0],
-"structamrex_1_1NeighborCode.html#a8be249606e116f5ea2ff1f795e71156e":[4,0,0,399,0],
-"structamrex_1_1NeighborCode.html#ae5f702cff0dcc8b8dc04038691330e0a":[2,0,0,427,2]
+"structamrex_1_1MultiBlockIndexMapping.html#a952e8acf8b0d5176442546ca16c789ee":[2,0,0,502,1]
 };

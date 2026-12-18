@@ -174,6 +174,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a606f4a3354618e6ceaaec2d96ae5bd3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-level apply invoked by the base class.  <br /></td></tr>
 <tr class="memitem:aa0be06b07e35ceb564b99471e4d473b6" id="r_aa0be06b07e35ceb564b99471e4d473b6"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0be06b07e35ceb564b99471e4d473b6">Fsmooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs) const =0</td></tr>
 <tr class="memdesc:aa0be06b07e35ceb564b99471e4d473b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-level smoother invoked by the base class.  <br /></td></tr>
+<tr class="memitem:acb10a3026b064e91914ce9c8662dbb22" id="r_acb10a3026b064e91914ce9c8662dbb22"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb10a3026b064e91914ce9c8662dbb22">smoothNeedsNodalSync</a> () const</td></tr>
+<tr class="memdesc:acb10a3026b064e91914ce9c8662dbb22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#a1209844312d76ea3638155ecd90214fd" title="Invoke the nodal smoother on (amrlev,mglev).">smooth()</a> must synchronize the nodal data after Fsmooth.  <br /></td></tr>
 <tr class="memitem:a9f66f85c2c6d212882de3d697182ff99" id="r_a9f66f85c2c6d212882de3d697182ff99"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f66f85c2c6d212882de3d697182ff99">nodalSync</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;mf) const</td></tr>
 <tr class="memdesc:a9f66f85c2c6d212882de3d697182ff99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronize nodal values across box/partition boundaries on (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
 <tr class="memitem:a6d17585a02ec1e39788298a180a0930c" id="r_a6d17585a02ec1e39788298a180a0930c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d17585a02ec1e39788298a180a0930c">buildMasks</a> ()</td></tr>
@@ -1422,6 +1424,7 @@ template&lt;typename MF&gt; </div>
 </div><div class="memdoc">
 
 <p>Low-level smoother invoked by the base class. </p>
+<p>When <a class="el" href="#acb10a3026b064e91914ce9c8662dbb22" title="Whether smooth() must synchronize the nodal data after Fsmooth.">smoothNeedsNodalSync()</a> is true, <code class="param">sol</code> can be left with different values in the boxes that share a node, and <a class="el" href="#a1209844312d76ea3638155ecd90214fd" title="Invoke the nodal smoother on (amrlev,mglev).">smooth()</a> calls nodalSync after the last Fsmooth.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">amrlev</td><td>AMR level index. </td></tr>
@@ -2196,6 +2199,38 @@ template&lt;typename MF&gt; </div>
 <p>Implements <a class="el" href="classamrex_1_1MLLinOpT.html#af8e35d603b03bb06046cccda570bfc78">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classamrex_1_1MLNodeTensorLaplacian.html#a5fa2c92269d6d8d952817b70896a9812">amrex::MLNodeTensorLaplacian</a>.</p>
+
+</div>
+</div>
+<a id="acb10a3026b064e91914ce9c8662dbb22" name="acb10a3026b064e91914ce9c8662dbb22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb10a3026b064e91914ce9c8662dbb22">&#9670;&#160;</a></span>smoothNeedsNodalSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool <a class="el" href="classamrex_1_1MLNodeLinOpT.html">amrex::MLNodeLinOpT</a>&lt; MF &gt;::smoothNeedsNodalSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="#a1209844312d76ea3638155ecd90214fd" title="Invoke the nodal smoother on (amrlev,mglev).">smooth()</a> must synchronize the nodal data after Fsmooth. </p>
+<p>Return true from an Fsmooth that can leave a node shared by boxes with different values, and do not call nodalSync in that Fsmooth: <a class="el" href="#a1209844312d76ea3638155ecd90214fd" title="Invoke the nodal smoother on (amrlev,mglev).">smooth()</a> calls it once, after the last Fsmooth. Before each other Fsmooth, the FillBoundaryAndSync in applyBC synchronizes the nodes in the same way. Return the same value on every MPI rank, because nodalSync communicates. </p>
+
+<p>Reimplemented in <a class="el" href="classamrex_1_1MLEBNodeFDLaplacian.html#afc1d5685b52c01d495d899c6318daaa8">amrex::MLEBNodeFDLaplacian</a>, <a class="el" href="classamrex_1_1MLNodeABecLaplacian.html#a6b507800eb09f2ac38ef23a5248bd640">amrex::MLNodeABecLaplacian</a>, <a class="el" href="classamrex_1_1MLNodeLaplacianT.html#afcbe870115d951bc1611ff616d24c4ee">amrex::MLNodeLaplacianT&lt; MF &gt;</a>, <a class="el" href="classamrex_1_1MLNodeLaplacianT.html#afcbe870115d951bc1611ff616d24c4ee">amrex::MLNodeLaplacianT&lt; MultiFab &gt;</a>, and <a class="el" href="classamrex_1_1MLNodeTensorLaplacian.html#a78dba03452f64921da9d3a639676fb79">amrex::MLNodeTensorLaplacian</a>.</p>
 
 </div>
 </div>

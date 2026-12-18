@@ -64,6 +64,7 @@ var classamrex_1_1MLNodeLaplacianT =
     [ "setNormalizationThreshold", "classamrex_1_1MLNodeLaplacianT.html#a77c233486d4da9aaa3670738f86bd379", null ],
     [ "setRZCorrection", "classamrex_1_1MLNodeLaplacianT.html#a759b1a4d37e03d0c46982bb72ada84f0", null ],
     [ "setSigma", "classamrex_1_1MLNodeLaplacianT.html#aca35b5f710668c2ba3034c2c35a491f2", null ],
+    [ "smoothNeedsNodalSync", "classamrex_1_1MLNodeLaplacianT.html#afcbe870115d951bc1611ff616d24c4ee", null ],
     [ "spCopySettings", "classamrex_1_1MLNodeLaplacianT.html#ac066276a8353e56c09e68a9e566e734e", null ],
     [ "spForwardSigma", "classamrex_1_1MLNodeLaplacianT.html#a697fe45edd5e809ea1525d9320f1031a", null ],
     [ "spUpdateScale", "classamrex_1_1MLNodeLaplacianT.html#a5fc66a1a412ab4df6d605b10caa54987", null ],

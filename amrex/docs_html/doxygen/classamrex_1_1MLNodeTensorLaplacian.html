@@ -134,6 +134,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad9f63a3fcc35e8b4ffcf34b8f959c593"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flux-register reflux between coarse/fine tensor solves; updates <code class="param">res</code> and <code class="param">fine_res</code> using solutions and RHS on AMR index <code class="param">crse_amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a5fa2c92269d6d8d952817b70896a9812" id="r_a5fa2c92269d6d8d952817b70896a9812"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fa2c92269d6d8d952817b70896a9812">smooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;sol, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs, bool skip_fillboundary, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> niter) const final</td></tr>
 <tr class="memdesc:a5fa2c92269d6d8d952817b70896a9812"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tensor-aware smoother override for nodal data (updates <code class="param">sol</code> against <code class="param">rhs</code> for <code class="param">niter</code> passes; set <code class="param">skip_fillboundary</code> when ghosts are valid).  <br /></td></tr>
+<tr class="memitem:a78dba03452f64921da9d3a639676fb79" id="r_a78dba03452f64921da9d3a639676fb79"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78dba03452f64921da9d3a639676fb79">smoothNeedsNodalSync</a> () const final</td></tr>
+<tr class="memdesc:a78dba03452f64921da9d3a639676fb79"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Gauss-Seidel smoother leaves the shared nodes out of sync.  <br /></td></tr>
 <tr class="memitem:ab2886d51be38082d20a26e35ddbf3b28" id="r_ab2886d51be38082d20a26e35ddbf3b28"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2886d51be38082d20a26e35ddbf3b28">prepareForSolve</a> () final</td></tr>
 <tr class="memdesc:ab2886d51be38082d20a26e35ddbf3b28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalize tensor coefficients and BC caches before solving.  <br /></td></tr>
 <tr class="memitem:a732fecdd892bfe194c84bab01af655b6" id="r_a732fecdd892bfe194c84bab01af655b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a732fecdd892bfe194c84bab01af655b6">Fapply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;out, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;in) const final</td></tr>
@@ -1419,6 +1421,35 @@ template&lt;typename AlgInt, typename AlgGid&gt; </div>
 <p>Tensor-aware smoother override for nodal data (updates <code class="param">sol</code> against <code class="param">rhs</code> for <code class="param">niter</code> passes; set <code class="param">skip_fillboundary</code> when ghosts are valid). </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a78dba03452f64921da9d3a639676fb79" name="a78dba03452f64921da9d3a639676fb79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78dba03452f64921da9d3a639676fb79">&#9670;&#160;</a></span>smoothNeedsNodalSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLNodeTensorLaplacian::smoothNeedsNodalSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Gauss-Seidel smoother leaves the shared nodes out of sync. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#acb10a3026b064e91914ce9c8662dbb22">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

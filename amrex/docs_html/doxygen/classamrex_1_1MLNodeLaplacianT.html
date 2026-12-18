@@ -199,6 +199,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab2c283f2b117d371403005026ea5a52a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the nodal Laplacian to <code class="param">in</code> at (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
 <tr class="memitem:ae5b73127983eb7a66f7cb25a34d5c360" id="r_ae5b73127983eb7a66f7cb25a34d5c360"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5b73127983eb7a66f7cb25a34d5c360">Fsmooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;sol, const MF &amp;rhs) const final</td></tr>
 <tr class="memdesc:ae5b73127983eb7a66f7cb25a34d5c360"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute the smoother on (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
+<tr class="memitem:afcbe870115d951bc1611ff616d24c4ee" id="r_afcbe870115d951bc1611ff616d24c4ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcbe870115d951bc1611ff616d24c4ee">smoothNeedsNodalSync</a> () const final</td></tr>
+<tr class="memdesc:afcbe870115d951bc1611ff616d24c4ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Gauss-Seidel smoother leaves the shared nodes out of sync; Jacobi does not.  <br /></td></tr>
 <tr class="memitem:a0c359ceeab3ed3d637c88ab42ddc0e6a" id="r_a0c359ceeab3ed3d637c88ab42ddc0e6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c359ceeab3ed3d637c88ab42ddc0e6a">normalize</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;mf) const final</td></tr>
 <tr class="memdesc:a0c359ceeab3ed3d637c88ab42ddc0e6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divide <code class="param">mf</code> by the diagonal of the operator (used by CG-family bottom solvers).  <br /></td></tr>
 <tr class="memitem:af7f9620c1afd521b40ae47119461354f" id="r_af7f9620c1afd521b40ae47119461354f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7f9620c1afd521b40ae47119461354f">fixUpResidualMask</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> &amp;resmsk) final</td></tr>
@@ -2784,6 +2786,37 @@ template&lt;typename MF&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="afcbe870115d951bc1611ff616d24c4ee" name="afcbe870115d951bc1611ff616d24c4ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcbe870115d951bc1611ff616d24c4ee">&#9670;&#160;</a></span>smoothNeedsNodalSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classamrex_1_1MLNodeLaplacianT.html">amrex::MLNodeLaplacianT</a>&lt; MF &gt;::smoothNeedsNodalSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Gauss-Seidel smoother leaves the shared nodes out of sync; Jacobi does not. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#acb10a3026b064e91914ce9c8662dbb22">amrex::MLNodeLinOpT&lt; MF &gt;</a>.</p>
 
 </div>
 </div>

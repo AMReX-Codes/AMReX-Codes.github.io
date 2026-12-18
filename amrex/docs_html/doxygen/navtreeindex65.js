@@ -1,5 +1,13 @@
 var NAVTREEINDEX65 =
 {
+"structamrex_1_1FFT_1_1Plan.html#a30af3871ac8a1d0c955e492de9c3b891":[2,0,0,39,2,26],
+"structamrex_1_1FFT_1_1Plan.html#a30af3871ac8a1d0c955e492de9c3b891":[4,0,0,15,2,26],
+"structamrex_1_1FFT_1_1Plan.html#a3e5ee373951867d1c01eec205e445b02":[2,0,0,39,2,12],
+"structamrex_1_1FFT_1_1Plan.html#a3e5ee373951867d1c01eec205e445b02":[4,0,0,15,2,12],
+"structamrex_1_1FFT_1_1Plan.html#a4016592890038208cf90cfdbdece1cbf":[2,0,0,39,2,22],
+"structamrex_1_1FFT_1_1Plan.html#a4016592890038208cf90cfdbdece1cbf":[4,0,0,15,2,22],
+"structamrex_1_1FFT_1_1Plan.html#a40a75d3378402a322324040d4e87d1cd":[2,0,0,39,2,6],
+"structamrex_1_1FFT_1_1Plan.html#a40a75d3378402a322324040d4e87d1cd":[4,0,0,15,2,6],
 "structamrex_1_1FFT_1_1Plan.html#a4e3372e678da3b77e976bcfe65829e42":[2,0,0,39,2,28],
 "structamrex_1_1FFT_1_1Plan.html#a4e3372e678da3b77e976bcfe65829e42":[4,0,0,15,2,28],
 "structamrex_1_1FFT_1_1Plan.html#a4fccdeff1f411720917139f2bb045197":[2,0,0,39,2,19],
@@ -241,13 +249,5 @@ var NAVTREEINDEX65 =
 "structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a159bccfe74905a8132cf6ce5754ca2f0":[2,0,0,148,15,6],
 "structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a159bccfe74905a8132cf6ce5754ca2f0":[4,0,0,120,15,6],
 "structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a6fc4a42952792e21c6af56f1b7d38799":[2,0,0,148,15,3],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a6fc4a42952792e21c6af56f1b7d38799":[4,0,0,120,15,3],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a79668291012755d981986b35942faa12":[2,0,0,148,15,4],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a79668291012755d981986b35942faa12":[4,0,0,120,15,4],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a84cad9d66ad27523679ae8c2b6b5d37e":[2,0,0,148,15,0],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a84cad9d66ad27523679ae8c2b6b5d37e":[4,0,0,120,15,0],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a9a1d9e2356ae17aa8cd2d85b437207b0":[2,0,0,148,15,7],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a9a1d9e2356ae17aa8cd2d85b437207b0":[4,0,0,120,15,7],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#aa60994fa1062be2345b9e12a9eaa63c3":[2,0,0,148,15,5],
-"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#aa60994fa1062be2345b9e12a9eaa63c3":[4,0,0,120,15,5]
+"structamrex_1_1FabArrayBase_1_1FabArrayStats.html#a6fc4a42952792e21c6af56f1b7d38799":[4,0,0,120,15,3]
 };

@@ -40,6 +40,7 @@ var classamrex_1_1MLEBNodeFDLaplacian =
     [ "setRZ", "classamrex_1_1MLEBNodeFDLaplacian.html#a7aa065c26dda1e04e7433b12f6c09648", null ],
     [ "setSigma", "classamrex_1_1MLEBNodeFDLaplacian.html#abb9ba9cd4602bb3e85b82c70284915f5", null ],
     [ "setSigma", "classamrex_1_1MLEBNodeFDLaplacian.html#ae912d5edf5cef0c5118f70ba1bf9aa4f", null ],
+    [ "smoothNeedsNodalSync", "classamrex_1_1MLEBNodeFDLaplacian.html#afc1d5685b52c01d495d899c6318daaa8", null ],
     [ "supportCustomBottomSolver", "classamrex_1_1MLEBNodeFDLaplacian.html#a5665675e1d685de4a54386f647bba84b", null ],
     [ "supportsAlgMG", "classamrex_1_1MLEBNodeFDLaplacian.html#a7b71a25d4e537365f335881e99207bd7", null ],
     [ "supportsAnisotropicCoarsening", "classamrex_1_1MLEBNodeFDLaplacian.html#a7f8049e55c97560d5323ae1bec3034c8", null ],

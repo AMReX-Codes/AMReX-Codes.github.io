@@ -134,6 +134,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3872730e2ac7d69c58f2708d5454bb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the nodal ABec operator on (<code class="param">amrlev</code>,<code class="param">mglev</code>) to <code class="param">in</code> and store the result in <code class="param">out</code>.  <br /></td></tr>
 <tr class="memitem:a7f342b270636e50520e1f99d1ded49f1" id="r_a7f342b270636e50520e1f99d1ded49f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f342b270636e50520e1f99d1ded49f1">Fsmooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;sol, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs) const final</td></tr>
 <tr class="memdesc:a7f342b270636e50520e1f99d1ded49f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a smoothing sweep on (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
+<tr class="memitem:a6b507800eb09f2ac38ef23a5248bd640" id="r_a6b507800eb09f2ac38ef23a5248bd640"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b507800eb09f2ac38ef23a5248bd640">smoothNeedsNodalSync</a> () const final</td></tr>
+<tr class="memdesc:a6b507800eb09f2ac38ef23a5248bd640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> must synchronize the nodal data after Fsmooth.  <br /></td></tr>
 <tr class="memitem:a47a17a53556ce90250db12c55ae5e115" id="r_a47a17a53556ce90250db12c55ae5e115"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47a17a53556ce90250db12c55ae5e115">fixUpResidualMask</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> &amp;resmsk) final</td></tr>
 <tr class="memdesc:a47a17a53556ce90250db12c55ae5e115"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enforce EB Dirichlet nodes by modifying the residual mask <code class="param">resmsk</code>.  <br /></td></tr>
 <tr class="memitem:a76eb50b8a4a8f096f99ae5a15041a2e5" id="r_a76eb50b8a4a8f096f99ae5a15041a2e5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76eb50b8a4a8f096f99ae5a15041a2e5">isSingular</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>) const final</td></tr>
@@ -1385,6 +1387,36 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set constant scalars <span class="tt">a</span> and <span class="tt">b</span> for the ABec operator. </p>
+
+</div>
+</div>
+<a id="a6b507800eb09f2ac38ef23a5248bd640" name="a6b507800eb09f2ac38ef23a5248bd640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b507800eb09f2ac38ef23a5248bd640">&#9670;&#160;</a></span>smoothNeedsNodalSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLNodeABecLaplacian::smoothNeedsNodalSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> must synchronize the nodal data after Fsmooth. </p>
+<p>Return true from an Fsmooth that can leave a node shared by boxes with different values, and do not call nodalSync in that Fsmooth: <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> calls it once, after the last Fsmooth. Before each other Fsmooth, the FillBoundaryAndSync in applyBC synchronizes the nodes in the same way. Return the same value on every MPI rank, because nodalSync communicates. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#acb10a3026b064e91914ce9c8662dbb22">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

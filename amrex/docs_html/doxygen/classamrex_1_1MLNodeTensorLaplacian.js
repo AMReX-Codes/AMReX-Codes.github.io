@@ -25,6 +25,7 @@ var classamrex_1_1MLNodeTensorLaplacian =
     [ "setBeta", "classamrex_1_1MLNodeTensorLaplacian.html#a9d5df0ad6b7025d01bc743d437b76ead", null ],
     [ "setSigma", "classamrex_1_1MLNodeTensorLaplacian.html#aacdcbb450e721a927c9697c8b10e3c0c", null ],
     [ "smooth", "classamrex_1_1MLNodeTensorLaplacian.html#a5fa2c92269d6d8d952817b70896a9812", null ],
+    [ "smoothNeedsNodalSync", "classamrex_1_1MLNodeTensorLaplacian.html#a78dba03452f64921da9d3a639676fb79", null ],
     [ "supportsAlgMG", "classamrex_1_1MLNodeTensorLaplacian.html#a07bb4dcae7ebff3d3de8f9baf6092f3f", null ],
     [ "update", "classamrex_1_1MLNodeTensorLaplacian.html#ae76d4207fd17375a0a21ceb9d5438856", null ],
     [ "nelems", "classamrex_1_1MLNodeTensorLaplacian.html#a0607bbf4e032f81bfd48d64cfca15cda", null ]

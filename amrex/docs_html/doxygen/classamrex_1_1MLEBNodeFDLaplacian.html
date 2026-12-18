@@ -157,6 +157,8 @@ requires (<a class="el" href="structamrex_1_1IsCallableR.html">IsCallableR</a>&l
 <tr class="memdesc:a978a4e15703a7ddf71c557eba128dcbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the nodal operator to <code class="param">in</code> and write to <code class="param">out</code>.  <br /></td></tr>
 <tr class="memitem:a375d3d3edaa7f6d3a16bf7a8456027f7" id="r_a375d3d3edaa7f6d3a16bf7a8456027f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a375d3d3edaa7f6d3a16bf7a8456027f7">Fsmooth</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;sol, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;rhs) const final</td></tr>
 <tr class="memdesc:a375d3d3edaa7f6d3a16bf7a8456027f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform the nodal smoother on (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
+<tr class="memitem:afc1d5685b52c01d495d899c6318daaa8" id="r_afc1d5685b52c01d495d899c6318daaa8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc1d5685b52c01d495d899c6318daaa8">smoothNeedsNodalSync</a> () const final</td></tr>
+<tr class="memdesc:afc1d5685b52c01d495d899c6318daaa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> must synchronize the nodal data after Fsmooth.  <br /></td></tr>
 <tr class="memitem:ab93f943cc0e03e4f1d5966700f3edf85" id="r_ab93f943cc0e03e4f1d5966700f3edf85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab93f943cc0e03e4f1d5966700f3edf85">normalize</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;mf) const final</td></tr>
 <tr class="memdesc:ab93f943cc0e03e4f1d5966700f3edf85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divide <code class="param">mf</code> by the diagonal of the operator (used by CG-family bottom solvers).  <br /></td></tr>
 <tr class="memitem:af851a769ccbcd52c5950734a24067440" id="r_af851a769ccbcd52c5950734a24067440"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af851a769ccbcd52c5950734a24067440">fixUpResidualMask</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> &amp;resmsk) final</td></tr>
@@ -1827,6 +1829,36 @@ requires (<a class="el" href="structamrex_1_1IsCallableR.html">IsCallableR</a>&l
 </div><div class="memdoc">
 
 <p>Provide conductivity as a cell-centered <a class="el" href="classamrex_1_1MultiFab.html" title="A collection (stored as an array) of FArrayBox objects.">MultiFab</a> on AMR level <code class="param">amrlev</code>. </p>
+
+</div>
+</div>
+<a id="afc1d5685b52c01d495d899c6318daaa8" name="afc1d5685b52c01d495d899c6318daaa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc1d5685b52c01d495d899c6318daaa8">&#9670;&#160;</a></span>smoothNeedsNodalSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLEBNodeFDLaplacian::smoothNeedsNodalSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> must synchronize the nodal data after Fsmooth. </p>
+<p>Return true from an Fsmooth that can leave a node shared by boxes with different values, and do not call nodalSync in that Fsmooth: <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd">smooth()</a> calls it once, after the last Fsmooth. Before each other Fsmooth, the FillBoundaryAndSync in applyBC synchronizes the nodes in the same way. Return the same value on every MPI rank, because nodalSync communicates. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#acb10a3026b064e91914ce9c8662dbb22">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

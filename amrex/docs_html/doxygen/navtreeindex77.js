@@ -1,5 +1,13 @@
 var NAVTREEINDEX77 =
 {
+"structamrex_1_1SpMatrix_1_1CommTR.html#a295e471e5f8372e20c97f98e9fd603c8":[4,0,0,364,1,8],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a4b0bb1b4aa697b34363e749140c2195a":[2,0,0,392,1,11],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a4b0bb1b4aa697b34363e749140c2195a":[4,0,0,364,1,11],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a53e6ab0a625eb8d89ba47ef7b4d8c251":[2,0,0,392,1,12],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a53e6ab0a625eb8d89ba47ef7b4d8c251":[4,0,0,364,1,12],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a5c7313c9145954ce52eea6584bd4fb45":[2,0,0,392,1,5],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a5c7313c9145954ce52eea6584bd4fb45":[4,0,0,364,1,5],
+"structamrex_1_1SpMatrix_1_1CommTR.html#a989558009b0be672e903231c76ebc9f5":[2,0,0,392,1,6],
 "structamrex_1_1SpMatrix_1_1CommTR.html#a989558009b0be672e903231c76ebc9f5":[4,0,0,364,1,6],
 "structamrex_1_1SpMatrix_1_1CommTR.html#ab63d052b0ac02fed56ed64ea35252cf9":[2,0,0,392,1,0],
 "structamrex_1_1SpMatrix_1_1CommTR.html#ab63d052b0ac02fed56ed64ea35252cf9":[4,0,0,364,1,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX77 =
 "structamrex_1_1Table3D.html#af9a805703cac36fb571a5ed1ea043fe8":[4,0,0,229,4],
 "structamrex_1_1Table4D.html":[2,0,0,258],
 "structamrex_1_1Table4D.html":[4,0,0,230],
-"structamrex_1_1Table4D.html#a0084b4eab04a94241c76c5fc15c6e30a":[2,0,0,258,10],
-"structamrex_1_1Table4D.html#a0084b4eab04a94241c76c5fc15c6e30a":[4,0,0,230,10],
-"structamrex_1_1Table4D.html#a264e4a4265aee9986c1da7486a96a747":[2,0,0,258,0],
-"structamrex_1_1Table4D.html#a264e4a4265aee9986c1da7486a96a747":[4,0,0,230,0],
-"structamrex_1_1Table4D.html#a314629ca6c0d7411650c2dcc9e30a6ca":[2,0,0,258,1],
-"structamrex_1_1Table4D.html#a314629ca6c0d7411650c2dcc9e30a6ca":[4,0,0,230,1],
-"structamrex_1_1Table4D.html#a49b0ec63dddbe46ab8e78ddf6c9f84bd":[2,0,0,258,4],
-"structamrex_1_1Table4D.html#a49b0ec63dddbe46ab8e78ddf6c9f84bd":[4,0,0,230,4],
-"structamrex_1_1Table4D.html#a57bde5d86b817e2779189949f8b589c5":[2,0,0,258,9]
+"structamrex_1_1Table4D.html#a0084b4eab04a94241c76c5fc15c6e30a":[2,0,0,258,10]
 };

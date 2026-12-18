@@ -1,5 +1,13 @@
 var NAVTREEINDEX68 =
 {
+"structamrex_1_1Gpu_1_1HostToDevice.html":[2,0,0,6,8],
+"structamrex_1_1Gpu_1_1HostToDevice.html":[4,0,0,1,7],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html":[2,0,0,6,11],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html":[4,0,0,1,10],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html#a1f41c945c1a3385ae229c7b64af2948c":[2,0,0,6,11,0],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html#a1f41c945c1a3385ae229c7b64af2948c":[4,0,0,1,10,0],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html#ac98ea424ff44cda617d46e9146702d95":[2,0,0,6,11,1],
+"structamrex_1_1Gpu_1_1LaunchSafeGuard.html#ac98ea424ff44cda617d46e9146702d95":[4,0,0,1,10,1],
 "structamrex_1_1Gpu_1_1Managed.html":[2,0,0,6,25],
 "structamrex_1_1Gpu_1_1Managed.html":[4,0,0,1,24],
 "structamrex_1_1Gpu_1_1Managed.html#ab8108f21fca908aa114dc2022b77b399":[2,0,0,6,25,1],
@@ -241,13 +249,5 @@ var NAVTREEINDEX68 =
 "structamrex_1_1IsArenaAllocator_3_01T_01_4.html":[2,0,0,195],
 "structamrex_1_1IsArenaAllocator_3_01T_01_4.html":[4,0,0,167],
 "structamrex_1_1IsBaseFab.html":[2,0,0,286],
-"structamrex_1_1IsBaseFab.html":[4,0,0,258],
-"structamrex_1_1IsBaseFab_3_01D_01_4.html":[2,0,0,287],
-"structamrex_1_1IsBaseFab_3_01D_01_4.html":[4,0,0,259],
-"structamrex_1_1IsCallable.html":[2,0,0,309],
-"structamrex_1_1IsCallable.html":[4,0,0,281],
-"structamrex_1_1IsCallableR.html":[2,0,0,310],
-"structamrex_1_1IsCallableR.html":[4,0,0,282],
-"structamrex_1_1IsFabArray.html":[2,0,0,288],
-"structamrex_1_1IsFabArray.html":[4,0,0,260]
+"structamrex_1_1IsBaseFab.html":[4,0,0,258]
 };

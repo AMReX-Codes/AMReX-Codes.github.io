@@ -47,6 +47,7 @@ var classamrex_1_1MLNodeLinOpT =
     [ "setOversetMask", "classamrex_1_1MLNodeLinOpT.html#a455fa45325a0f054c98a4f4659e59b35", null ],
     [ "setSmoothNumSweeps", "classamrex_1_1MLNodeLinOpT.html#a7be34edd1248506dd9816600c322bfa5", null ],
     [ "smooth", "classamrex_1_1MLNodeLinOpT.html#a1209844312d76ea3638155ecd90214fd", null ],
+    [ "smoothNeedsNodalSync", "classamrex_1_1MLNodeLinOpT.html#acb10a3026b064e91914ce9c8662dbb22", null ],
     [ "solutionResidual", "classamrex_1_1MLNodeLinOpT.html#a1e44fd52b7faa60ae5e3de2efd7fdee5", null ],
     [ "spCopySettings", "classamrex_1_1MLNodeLinOpT.html#a5f14edcf8bd6ee2a5675105c3cb65bf5", null ],
     [ "toRT", "classamrex_1_1MLNodeLinOpT.html#aa7ea162690aa3c122843225da133a5ff", null ],

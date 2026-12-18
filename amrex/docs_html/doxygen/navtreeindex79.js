@@ -1,5 +1,13 @@
 var NAVTREEINDEX79 =
 {
+"structamrex_1_1composite_1_1SetupReuse.html#aaa0735650b34270da06cd1448609a073":[2,0,0,35,2,3],
+"structamrex_1_1composite_1_1SetupReuse.html#aaa0735650b34270da06cd1448609a073":[4,0,0,13,2,3],
+"structamrex_1_1composite_1_1SetupReuse.html#ac724b7fd10b94092da95bcb2e265623e":[2,0,0,35,2,9],
+"structamrex_1_1composite_1_1SetupReuse.html#ac724b7fd10b94092da95bcb2e265623e":[4,0,0,13,2,9],
+"structamrex_1_1composite_1_1SetupReuse.html#ae95695530f9eb2653cac95f9014b25bc":[2,0,0,35,2,7],
+"structamrex_1_1composite_1_1SetupReuse.html#ae95695530f9eb2653cac95f9014b25bc":[4,0,0,13,2,7],
+"structamrex_1_1composite_1_1SetupReuse.html#af958a6446b5acbb457e471851f5de18e":[2,0,0,35,2,5],
+"structamrex_1_1composite_1_1SetupReuse.html#af958a6446b5acbb457e471851f5de18e":[4,0,0,13,2,5],
 "structamrex_1_1composite_1_1Triplet.html":[2,0,0,35,0],
 "structamrex_1_1composite_1_1Triplet.html":[4,0,0,13,0],
 "structamrex_1_1composite_1_1Triplet.html#a3e4dddcbbd2ab62b4999f705906d06cb":[2,0,0,35,0,2],

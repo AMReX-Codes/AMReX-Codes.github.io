@@ -1,5 +1,13 @@
 var NAVTREEINDEX76 =
 {
+"structamrex_1_1ReduceOpLogicalOr.html#a2f0448094744005f5d5db5ba5b132657":[1,7,4,2],
+"structamrex_1_1ReduceOpLogicalOr.html#a622fb41a1e8fab11a0aef572c156f478":[1,7,4,1],
+"structamrex_1_1ReduceOpLogicalOr.html#ac767fab4569a27c5c6a936f38baf3ffc":[1,7,4,0],
+"structamrex_1_1ReduceOpMax.html":[1,7,2],
+"structamrex_1_1ReduceOpMax.html#a0d0d291c0e1008cdf10b9cb018a56514":[1,7,2,1],
+"structamrex_1_1ReduceOpMax.html#a8b36d4c9a6dcaafdd585d50b8ad75b7b":[1,7,2,0],
+"structamrex_1_1ReduceOpMax.html#ae96ef57ab250c1f69a370ba92387a664":[1,7,2,2],
+"structamrex_1_1ReduceOpMax.html#af6079a448c69a9b1cea93b36d85650c3":[1,7,2,3],
 "structamrex_1_1ReduceOpMin.html":[1,7,1],
 "structamrex_1_1ReduceOpMin.html#a2fa360365c68f907f848a04e7f7f1e1f":[1,7,1,1],
 "structamrex_1_1ReduceOpMin.html#a77f7bac6ffad5835419a9586a1b9ae5d":[1,7,1,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX76 =
 "structamrex_1_1SpMatrix_1_1CommTR.html#a19edf999473a4f3260aafa08090409bd":[4,0,0,364,1,1],
 "structamrex_1_1SpMatrix_1_1CommTR.html#a1cb2aa67730793f432c170a57bc2ae65":[2,0,0,392,1,10],
 "structamrex_1_1SpMatrix_1_1CommTR.html#a1cb2aa67730793f432c170a57bc2ae65":[4,0,0,364,1,10],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a295e471e5f8372e20c97f98e9fd603c8":[2,0,0,392,1,8],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a295e471e5f8372e20c97f98e9fd603c8":[4,0,0,364,1,8],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a4b0bb1b4aa697b34363e749140c2195a":[2,0,0,392,1,11],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a4b0bb1b4aa697b34363e749140c2195a":[4,0,0,364,1,11],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a53e6ab0a625eb8d89ba47ef7b4d8c251":[2,0,0,392,1,12],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a53e6ab0a625eb8d89ba47ef7b4d8c251":[4,0,0,364,1,12],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a5c7313c9145954ce52eea6584bd4fb45":[2,0,0,392,1,5],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a5c7313c9145954ce52eea6584bd4fb45":[4,0,0,364,1,5],
-"structamrex_1_1SpMatrix_1_1CommTR.html#a989558009b0be672e903231c76ebc9f5":[2,0,0,392,1,6]
+"structamrex_1_1SpMatrix_1_1CommTR.html#a295e471e5f8372e20c97f98e9fd603c8":[2,0,0,392,1,8]
 };
