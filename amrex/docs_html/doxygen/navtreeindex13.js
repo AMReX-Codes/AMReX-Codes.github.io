@@ -1,5 +1,8 @@
 var NAVTREEINDEX13 =
 {
+"classamrex_1_1CellConservativeQuartic.html#a2b4f260bbcc5484ce23d59bd94d2dfe8":[4,0,0,55,0],
+"classamrex_1_1CellConservativeQuartic.html#a8c64516c8697291cf190a795a24b3a6e":[2,0,0,83,1],
+"classamrex_1_1CellConservativeQuartic.html#a8c64516c8697291cf190a795a24b3a6e":[4,0,0,55,1],
 "classamrex_1_1CellConservativeQuartic.html#ac45b4cc9c8b00425d71cf683ce9f4673":[2,0,0,83,2],
 "classamrex_1_1CellConservativeQuartic.html#ac45b4cc9c8b00425d71cf683ce9f4673":[4,0,0,55,2],
 "classamrex_1_1CellQuadratic.html":[2,0,0,81],
@@ -246,8 +249,5 @@ var NAVTREEINDEX13 =
 "classamrex_1_1DenseBins.html#ac3eb561a788bafe7e3e2be49d7e6327f":[4,0,0,392,9],
 "classamrex_1_1DenseBins.html#ac7b31f16c880c16927e8a3e2e75c6481":[2,0,0,420,13],
 "classamrex_1_1DenseBins.html#ac7b31f16c880c16927e8a3e2e75c6481":[4,0,0,392,13],
-"classamrex_1_1DenseBins.html#ad79436d29055a095ee8a8ffab36475d3":[2,0,0,420,16],
-"classamrex_1_1DenseBins.html#ad79436d29055a095ee8a8ffab36475d3":[4,0,0,392,16],
-"classamrex_1_1DenseBins.html#ae473c8e815b04d40ff93bff59c3513d5":[2,0,0,420,11],
-"classamrex_1_1DenseBins.html#ae473c8e815b04d40ff93bff59c3513d5":[4,0,0,392,11]
+"classamrex_1_1DenseBins.html#ad79436d29055a095ee8a8ffab36475d3":[2,0,0,420,16]
 };

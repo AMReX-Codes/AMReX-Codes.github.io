@@ -183,7 +183,7 @@ plotfile has the same name. The old plotfiles will be renamed to
 new directories named like plt00350.old.46576787980.</p>
 </section>
 <section id="async-output">
-<h1>Async Output<a class="headerlink" href="#async-output" title="Link to this heading"></a></h1>
+<span id="sec-io-async"></span><h1>Async Output<a class="headerlink" href="#async-output" title="Link to this heading"></a></h1>
 <p>AMReX provides the ability to print MultiFabs, plotfiles and
 particle data asynchronously.  Asynchronous output works by creating
 a copy of the data at the time of the call, which is written to disk
@@ -208,6 +208,11 @@ files, THREAD_MULTIPLE must be turned on by adding
 will throw an error.</p>
 <p>Note that async output always writes FAB data in the machine’s native
 format.  The <code class="docutils literal notranslate"><span class="pre">fab.format</span></code> input parameter is ignored.</p>
+<p>With GPUs, data written by GPU work must be complete before the output
+thread reads it.  Inside a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code> (including a
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>), where AMReX does not otherwise wait for
+the GPU, submitting an async output job therefore waits for all GPU
+streams to finish their queued work.</p>
 <p>Async Output works for a wide range of AMReX calls, including:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">amrex::WriteSingleLevelPlotfile()</span></code></p></li>

@@ -43,6 +43,8 @@ var namespaceamrex_1_1Gpu =
     [ "GraphSafeGuard", "structamrex_1_1Gpu_1_1GraphSafeGuard.html", "structamrex_1_1Gpu_1_1GraphSafeGuard" ],
     [ "SingleStreamRegion", "structamrex_1_1Gpu_1_1SingleStreamRegion.html", "structamrex_1_1Gpu_1_1SingleStreamRegion" ],
     [ "NoSyncRegion", "structamrex_1_1Gpu_1_1NoSyncRegion.html", "structamrex_1_1Gpu_1_1NoSyncRegion" ],
+    [ "StreamOrderedRegion", "structamrex_1_1Gpu_1_1StreamOrderedRegion.html", "structamrex_1_1Gpu_1_1StreamOrderedRegion" ],
+    [ "DeviceStreamSequencerBackend", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend" ],
     [ "StreamManager", "classamrex_1_1Gpu_1_1StreamManager.html", "classamrex_1_1Gpu_1_1StreamManager" ],
     [ "Device", "classamrex_1_1Gpu_1_1Device.html", "classamrex_1_1Gpu_1_1Device" ],
     [ "ExternalGpuStreamRegion", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion" ],
@@ -137,6 +139,7 @@ var namespaceamrex_1_1Gpu =
     [ "inLaunchRegion", "namespaceamrex_1_1Gpu.html#a7a05369cacb826ba5546b4dd507c49dd", null ],
     [ "inNoSyncRegion", "namespaceamrex_1_1Gpu.html#aa291965db390b525ec650fbb777bfd44", null ],
     [ "inSingleStreamRegion", "namespaceamrex_1_1Gpu.html#a7b9b6dc13dd85b3eeac69203a56e39c0", null ],
+    [ "inStreamOrderedRegion", "namespaceamrex_1_1Gpu.html#a90666f2fb47cd58881fc1385b9863cab", null ],
     [ "isDevicePtr", "namespaceamrex_1_1Gpu.html#af5ad0c7753b11912c68338e7f33fde0f", null ],
     [ "isfinite", "namespaceamrex_1_1Gpu.html#aecf55dbeafcb2fd353929950c8d2d61d", null ],
     [ "isGpuPtr", "namespaceamrex_1_1Gpu.html#a5ee8881eb9dcf74360bb8981d1478a17", null ],
@@ -158,6 +161,7 @@ var namespaceamrex_1_1Gpu =
     [ "notInLaunchRegion", "namespaceamrex_1_1Gpu.html#a8e6abda3339e4295716d7e2ff78e9603", null ],
     [ "numGpuStreams", "namespaceamrex_1_1Gpu.html#a920dd19f186b2276d9bbdb14d117565c", null ],
     [ "numThreadsPerBlockParallelFor", "namespaceamrex_1_1Gpu.html#a99d3039071c1009b16e08b63b63013db", null ],
+    [ "orderLoopStreamsAfterCurrent", "namespaceamrex_1_1Gpu.html#afb838df749f34c401f0e81d46dfac9ad", null ],
     [ "prefetchToDevice", "namespaceamrex_1_1Gpu.html#af50ec082ab16407059545feed99d648f", null ],
     [ "prefetchToHost", "namespaceamrex_1_1Gpu.html#a3abad1fb37ce40b710326ae2d9ab208c", null ],
     [ "Range", "namespaceamrex_1_1Gpu.html#a0238e6657139393e8a65f7a3d160e128", null ],
@@ -180,6 +184,7 @@ var namespaceamrex_1_1Gpu =
     [ "streamSynchronize", "namespaceamrex_1_1Gpu.html#af042330babc5393c720e8ddbef1bbd9b", null ],
     [ "streamSynchronizeActive", "namespaceamrex_1_1Gpu.html#a149141305f7f2a0277f3b6009b9189ff", null ],
     [ "streamSynchronizeAll", "namespaceamrex_1_1Gpu.html#a78acbb676e94c674fa5ec73508cef459", null ],
+    [ "streamSyncUnlessNoSync", "namespaceamrex_1_1Gpu.html#aff975d698476e0de13743197c5985408", null ],
     [ "synchronize", "namespaceamrex_1_1Gpu.html#a0040af3e7783b853140a6e13c755fc25", null ],
     [ "deviceToDevice", "namespaceamrex_1_1Gpu.html#a45b5d93b9e83ebcd8fb2f1e90aced0c7", null ],
     [ "deviceToHost", "namespaceamrex_1_1Gpu.html#a4cb810463e0c04bdea932a011e77b548", null ],
@@ -187,5 +192,6 @@ var namespaceamrex_1_1Gpu =
     [ "in_graph_region", "namespaceamrex_1_1Gpu.html#a3d36026586dd063c89350f39d815285a", null ],
     [ "in_launch_region", "namespaceamrex_1_1Gpu.html#a46c58e76f1942c7eefcf205b3ec3d24c", null ],
     [ "in_nosync_region", "namespaceamrex_1_1Gpu.html#a8946d247baac46fe1bc6e81897915366", null ],
-    [ "in_single_stream_region", "namespaceamrex_1_1Gpu.html#a77a9e29985ce3d940d17cad0584d2446", null ]
+    [ "in_single_stream_region", "namespaceamrex_1_1Gpu.html#a77a9e29985ce3d940d17cad0584d2446", null ],
+    [ "in_stream_ordered_region", "namespaceamrex_1_1Gpu.html#a572f017bbdc6dad7db6a7c5da153a4b5", null ]
 ];

@@ -278,7 +278,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    {</div>
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="keywordflow">if</span> (m_cf_fine_data == <span class="keyword">nullptr</span>) {</div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            m_cf_fine_data = std::make_unique&lt;MF&gt;</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>                (detail::make_mf_fine_patch&lt;MF&gt;(fpc, m_ncomp));</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>                (detail::make_mf_fine_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>()));</div>
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        }</div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        <span class="keywordtype">int</span> ncmfs = cmf.<a class="code hl_function" href="classamrex_1_1Vector.html#a58c24fe05cc91d42ebe7151c398f0c58">size</a>();</div>
@@ -290,7 +290,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>                                   });</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
 <div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>            <span class="keywordflow">if</span> (it == std::end(m_cf_crse_data)) {</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                MF mf_crse_patch = detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp);</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                MF mf_crse_patch = detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>());</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>                mf_crse_patch.ParallelCopy(*cmf[icmf], m_cgeom.periodicity());</div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span> </div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                std::pair&lt;Real,std::unique_ptr&lt;MF&gt;&gt; tmp;</div>
@@ -302,7 +302,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        <span class="keywordflow">if</span> (m_cf_crse_data_tmp == <span class="keyword">nullptr</span>) {</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            m_cf_crse_data_tmp = std::make_unique&lt;MF&gt;</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                (detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp));</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                (detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>()));</div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        }</div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
 <div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        <span class="comment">// Big enough to cover the coarse patch and the interp stencil</span></div>
@@ -394,7 +394,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
 <div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; tmf : m_cf_crse_data) {</div>
 <div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        tmf.first = std::numeric_limits&lt;Real&gt;::lowest(); <span class="comment">// because we don&#39;t need it</span></div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        tmf.second = std::make_unique&lt;MF&gt;(detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp));</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        tmf.second = std::make_unique&lt;MF&gt;(detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>()));</div>
 <div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    }</div>
 <div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    m_cf_crse_data[0].second-&gt;ParallelCopy(S_old, m_cgeom.periodicity());</div>
 <div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; order; ++i) {</div>
@@ -421,7 +421,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    <span class="keyword">auto</span> <span class="keyword">const</span>&amp; fpc = getFPinfo();</div>
 <div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    <span class="keywordflow">if</span> (m_cf_crse_data_tmp == <span class="keyword">nullptr</span>) {</div>
 <div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>        m_cf_crse_data_tmp = std::make_unique&lt;MF&gt;</div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>            (detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp));</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>            (detail::make_mf_crse_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>()));</div>
 <div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>    }</div>
 <div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span> </div>
 <div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <span class="keyword">auto</span> <span class="keyword">const</span>&amp; u = m_cf_crse_data_tmp-&gt;arrays();</div>
@@ -574,7 +574,7 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>    cbc(*m_cf_crse_data_tmp, 0, m_ncomp, m_cf_crse_data_tmp-&gt;nGrowVect(), time, 0);</div>
 <div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span> </div>
 <div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>    <span class="keywordflow">if</span> (m_cf_fine_data == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        m_cf_fine_data = std::make_unique&lt;MF&gt;(detail::make_mf_fine_patch&lt;MF&gt;(fpc, m_ncomp));</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        m_cf_fine_data = std::make_unique&lt;MF&gt;(detail::make_mf_fine_patch&lt;MF&gt;(fpc, m_ncomp, <a class="code hl_function" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena</a>()));</div>
 <div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>    }</div>
 <div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span> </div>
 <div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>    <a class="code hl_function" href="namespaceamrex.html#af9865fa3e30aa72a8951d8ede73054c6">FillPatchInterp</a>(*m_cf_fine_data, 0, *m_cf_crse_data_tmp, 0,</div>
@@ -622,8 +622,9 @@ $(function(){initNavTree('AMReX__FillPatcher_8H_source.html','',''); });
 <div class="ttc" id="agroup__amrex__index__space_html_gac0f0db5587c264e8397139733225a229"><div class="ttname"><a href="group__amrex__index__space.html#gac0f0db5587c264e8397139733225a229">amrex::grow</a></div><div class="ttdeci">__host__ __device__ BoxND&lt; dim &gt; grow(const BoxND&lt; dim &gt; &amp;b, int i) noexcept</div><div class="ttdoc">Return a copy of b grown uniformly by i cells in every direction.</div><div class="ttdef"><b>Definition</b> AMReX_Box.H:1328</div></div>
 <div class="ttc" id="agroup__amrex__index__space_html_gae102526cec1dc978897cc1d9a4ebae65"><div class="ttname"><a href="group__amrex__index__space.html#gae102526cec1dc978897cc1d9a4ebae65">amrex::refine</a></div><div class="ttdeci">__host__ __device__ BoxND&lt; dim &gt; refine(const BoxND&lt; dim &gt; &amp;b, int ref_ratio) noexcept</div><div class="ttdoc">Return a copy of b refined by the isotropic ratio ref_ratio.</div><div class="ttdef"><b>Definition</b> AMReX_Box.H:1512</div></div>
 <div class="ttc" id="agroup__amrex__linear__containers_html_ga28e5ca0f9f7724d3307e5b3cbb8687dd"><div class="ttname"><a href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">amrex::Array</a></div><div class="ttdeci">std::array&lt; T, N &gt; Array</div><div class="ttdef"><b>Definition</b> AMReX_Array.H:31</div></div>
+<div class="ttc" id="agroup__amrex__memory_html_gad371ec91e94c5131b6002127a1008157"><div class="ttname"><a href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">amrex::The_Async_Arena</a></div><div class="ttdeci">Arena * The_Async_Arena()</div><div class="ttdef"><b>Definition</b> AMReX_Arena.cpp:850</div></div>
 <div class="ttc" id="anamespaceamrex_1_1EB2_html_ab08bb163ec9d566ce748dd6c4a7f0385"><div class="ttname"><a href="namespaceamrex_1_1EB2.html#ab08bb163ec9d566ce748dd6c4a7f0385">amrex::EB2::TopIndexSpaceIfPresent</a></div><div class="ttdeci">const IndexSpace * TopIndexSpaceIfPresent() noexcept</div><div class="ttdoc">Return the top IndexSpace if one has been built (nullptr otherwise).</div><div class="ttdef"><b>Definition</b> AMReX_EB2.cpp:99</div></div>
-<div class="ttc" id="anamespaceamrex_1_1Gpu_html_a67a618504ee5fb94bd65a5d393e344b4"><div class="ttname"><a href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">amrex::Gpu::streamSynchronize</a></div><div class="ttdeci">void streamSynchronize() noexcept</div><div class="ttdef"><b>Definition</b> AMReX_GpuDevice.H:329</div></div>
+<div class="ttc" id="anamespaceamrex_1_1Gpu_html_a67a618504ee5fb94bd65a5d393e344b4"><div class="ttname"><a href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">amrex::Gpu::streamSynchronize</a></div><div class="ttdeci">void streamSynchronize() noexcept</div><div class="ttdef"><b>Definition</b> AMReX_GpuDevice.H:380</div></div>
 <div class="ttc" id="anamespaceamrex_html"><div class="ttname"><a href="namespaceamrex.html">amrex</a></div><div class="ttdef"><b>Definition</b> AMReX_Amr.cpp:50</div></div>
 <div class="ttc" id="anamespaceamrex_html_a574742f7a965fc7a10888ee0e6d379c3"><div class="ttname"><a href="namespaceamrex.html#a574742f7a965fc7a10888ee0e6d379c3">amrex::ParallelFor</a></div><div class="ttdeci">void ParallelFor(TypeList&lt; CTOs... &gt; ctos, std::array&lt; int, sizeof...(CTOs)&gt; const &amp;runtime_options, T N, F &amp;&amp;f)</div><div class="ttdef"><b>Definition</b> AMReX_CTOParallelForImpl.H:202</div></div>
 <div class="ttc" id="anamespaceamrex_html_a5e3fbb2849f9d03c2d57073bcf7d7577"><div class="ttname"><a href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">amrex::Box</a></div><div class="ttdeci">BoxND&lt; 3 &gt; Box</div><div class="ttdoc">Box is an alias for amrex::BoxND instantiated with AMREX_SPACEDIM.</div><div class="ttdef"><b>Definition</b> AMReX_BaseFwd.H:35</div></div>

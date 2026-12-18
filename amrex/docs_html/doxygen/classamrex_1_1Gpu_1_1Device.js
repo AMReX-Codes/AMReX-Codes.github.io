@@ -42,13 +42,16 @@ var classamrex_1_1Gpu_1_1Device =
     [ "sharedMemPerBlock", "classamrex_1_1Gpu_1_1Device.html#a919512587c63820d178daacc381ccde1", null ],
     [ "streamIndex", "classamrex_1_1Gpu_1_1Device.html#a049b80f650443158297dbc0fb19c304e", null ],
     [ "streamOrderedFreeAsync", "classamrex_1_1Gpu_1_1Device.html#a5688575bd010f03d9e2043ae072d6475", null ],
+    [ "streamPoolSize", "classamrex_1_1Gpu_1_1Device.html#ad1e717a01f56c28d4cf9f65e63a75896", null ],
     [ "streamSynchronize", "classamrex_1_1Gpu_1_1Device.html#a67c55a7d25eb5f5fdec62ffcc9c0dccf", null ],
     [ "streamSynchronize", "classamrex_1_1Gpu_1_1Device.html#ae52665c97853b42b874be9cbe53a9bfe", null ],
     [ "streamSynchronizeActive", "classamrex_1_1Gpu_1_1Device.html#a42c8a431cffd1cf47729a2407edf5e38", null ],
     [ "streamSynchronizeAll", "classamrex_1_1Gpu_1_1Device.html#a95bff02196b80d848b89b92166e704b9", null ],
+    [ "streamWaitStream", "classamrex_1_1Gpu_1_1Device.html#a13f913af72e1e6450fa92872a978f393", null ],
     [ "synchronize", "classamrex_1_1Gpu_1_1Device.html#aeaf5fcbd1b8fff16de83becfb2731770", null ],
     [ "totalGlobalMem", "classamrex_1_1Gpu_1_1Device.html#ae43b670a2fb74049a336cf2c2fc62c5a", null ],
     [ "usingExternalStream", "classamrex_1_1Gpu_1_1Device.html#abe8386ccb43f0587aa0df850d98055ba", null ],
+    [ "DeviceStreamSequencerBackend", "classamrex_1_1Gpu_1_1Device.html#a00a84dfb3fa4a24bed613ce406318471", null ],
     [ "ExternalGpuStreamRegion", "classamrex_1_1Gpu_1_1Device.html#a1e2b31f7cc85d77abc0dbe738adbf9db", null ],
     [ "warp_size", "classamrex_1_1Gpu_1_1Device.html#a845f8e6eb448999a6e71574eeee55926", null ]
 ];

@@ -192,6 +192,7 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:aa7ff83014d43ed1a3b42ff22508acadd" id="r_aa7ff83014d43ed1a3b42ff22508acadd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7ff83014d43ed1a3b42ff22508acadd">openLoopStreams</a> () const</td></tr>
 <tr class="memitem:addaa9305a4ee5dda972e835164b70e29" id="r_addaa9305a4ee5dda972e835164b70e29"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#addaa9305a4ee5dda972e835164b70e29">Initialize</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
@@ -211,6 +212,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a55734d57f0abbb384833f35c1a5422ef" id="r_a55734d57f0abbb384833f35c1a5422ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1MFIter_1_1DeviceSync.html">DeviceSync</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55734d57f0abbb384833f35c1a5422ef">device_sync</a></td></tr>
 <tr class="memitem:a1d54cdcbc14cd521be822a01d1417e9d" id="r_a1d54cdcbc14cd521be822a01d1417e9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1MFIter_1_1DeviceSync.html">DeviceSync</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d54cdcbc14cd521be822a01d1417e9d">device_sync_pre</a> {true}</td></tr>
 <tr class="memitem:aa21f4abce8419f5c51967c263f3bb158" id="r_aa21f4abce8419f5c51967c263f3bb158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1MFIter_1_1DeviceSync.html">DeviceSync</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa21f4abce8419f5c51967c263f3bb158">device_sync_post</a> {true}</td></tr>
+<tr class="memitem:a0701d2c45cb677bf97024c43054e6666" id="r_a0701d2c45cb677bf97024c43054e6666"><td class="memItemLeft" align="right" valign="top">Gpu::detail::LoopStreams&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0701d2c45cb677bf97024c43054e6666">m_loop_streams</a></td></tr>
+<tr class="memitem:a61b6e1ab833a96ef8a842bd0c97526ed" id="r_a61b6e1ab833a96ef8a842bd0c97526ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structamrex_1_1MFIter_1_1DeviceSync.html">DeviceSync</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61b6e1ab833a96ef8a842bd0c97526ed">m_loop_streams_tried</a> {false}</td></tr>
+<tr class="memdesc:a61b6e1ab833a96ef8a842bd0c97526ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#a61b9a1d5eda39765d1db9b9b936558c7" title="Is the iterator valid i.e. is it associated with a FAB?">isValid()</a> has opened m_loop_streams, or <a class="el" href="#a7f8343c78da4a5d341aae1e5aea752aa">Finalize()</a> has run.  <br /></td></tr>
 <tr class="memitem:ac482cbbf5ecee6f2593a3e4437623082" id="r_ac482cbbf5ecee6f2593a3e4437623082"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac482cbbf5ecee6f2593a3e4437623082">index_map</a></td></tr>
 <tr class="memitem:a8a8cdb1fbae0dace9fcc0dc622c3409d" id="r_a8a8cdb1fbae0dace9fcc0dc622c3409d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a8cdb1fbae0dace9fcc0dc622c3409d">local_index_map</a></td></tr>
 <tr class="memitem:a10b2f0f6900d23295fe25fd526153f43" id="r_a10b2f0f6900d23295fe25fd526153f43"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="namespaceamrex.html#a5e3fbb2849f9d03c2d57073bcf7d7577">Box</a> &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10b2f0f6900d23295fe25fd526153f43">tile_array</a></td></tr>
@@ -838,6 +842,7 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Is the iterator valid i.e. is it associated with a FAB? </p>
+<p>Is the iterator valid? In GPU builds, the first call that returns true starts the loop on its GPU streams: GPU work queued before it, also after the iterator was constructed, precedes the iterations. </p>
 
 </div>
 </div>
@@ -973,6 +978,31 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The the number of tiles in the current grid;. </p>
+
+</div>
+</div>
+<a id="aa7ff83014d43ed1a3b42ff22508acadd" name="aa7ff83014d43ed1a3b42ff22508acadd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7ff83014d43ed1a3b42ff22508acadd">&#9670;&#160;</a></span>openLoopStreams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MFIter::openLoopStreams </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1569,6 +1599,53 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>This must be the first member! </p>
+
+</div>
+</div>
+<a id="a0701d2c45cb677bf97024c43054e6666" name="a0701d2c45cb677bf97024c43054e6666"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0701d2c45cb677bf97024c43054e6666">&#9670;&#160;</a></span>m_loop_streams</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Gpu::detail::LoopStreams amrex::MFIter::m_loop_streams</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The loop on its GPU streams (Gpu::detail::StreamSequencer), opened by <a class="el" href="#a61b9a1d5eda39765d1db9b9b936558c7" title="Is the iterator valid i.e. is it associated with a FAB?">isValid()</a>. </p>
+
+</div>
+</div>
+<a id="a61b6e1ab833a96ef8a842bd0c97526ed" name="a61b6e1ab833a96ef8a842bd0c97526ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b6e1ab833a96ef8a842bd0c97526ed">&#9670;&#160;</a></span>m_loop_streams_tried</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structamrex_1_1MFIter_1_1DeviceSync.html">DeviceSync</a> amrex::MFIter::m_loop_streams_tried {false}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="#a61b9a1d5eda39765d1db9b9b936558c7" title="Is the iterator valid i.e. is it associated with a FAB?">isValid()</a> has opened m_loop_streams, or <a class="el" href="#a7f8343c78da4a5d341aae1e5aea752aa">Finalize()</a> has run. </p>
 
 </div>
 </div>

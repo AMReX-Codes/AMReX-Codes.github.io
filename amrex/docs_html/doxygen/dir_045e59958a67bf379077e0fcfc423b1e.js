@@ -123,6 +123,8 @@ var dir_045e59958a67bf379077e0fcfc423b1e =
     [ "AMReX_GpuQualifiers.H", "AMReX__GpuQualifiers_8H.html", "AMReX__GpuQualifiers_8H" ],
     [ "AMReX_GpuRange.H", "AMReX__GpuRange_8H.html", "AMReX__GpuRange_8H" ],
     [ "AMReX_GpuReduce.H", "AMReX__GpuReduce_8H.html", "AMReX__GpuReduce_8H" ],
+    [ "AMReX_GpuSequencer.cpp", "AMReX__GpuSequencer_8cpp.html", "AMReX__GpuSequencer_8cpp" ],
+    [ "AMReX_GpuSequencer.H", "AMReX__GpuSequencer_8H.html", "AMReX__GpuSequencer_8H" ],
     [ "AMReX_GpuTypes.H", "AMReX__GpuTypes_8H.html", "AMReX__GpuTypes_8H" ],
     [ "AMReX_GpuUtility.cpp", "AMReX__GpuUtility_8cpp.html", "AMReX__GpuUtility_8cpp" ],
     [ "AMReX_GpuUtility.H", "AMReX__GpuUtility_8H.html", "AMReX__GpuUtility_8H" ],

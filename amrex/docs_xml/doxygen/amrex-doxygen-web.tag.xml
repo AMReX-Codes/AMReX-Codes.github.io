@@ -856,6 +856,7 @@
     <filename>AMReX__AsyncOut_8cpp.html</filename>
     <includes id="AMReX__AsyncOut_8H" name="AMReX_AsyncOut.H" local="no" import="no" module="no" objc="no">AMReX_AsyncOut.H</includes>
     <includes id="AMReX__BackgroundThread_8H" name="AMReX_BackgroundThread.H" local="no" import="no" module="no" objc="no">AMReX_BackgroundThread.H</includes>
+    <includes id="AMReX__GpuDevice_8H" name="AMReX_GpuDevice.H" local="no" import="no" module="no" objc="no">AMReX_GpuDevice.H</includes>
     <includes id="AMReX__ParallelDescriptor_8H" name="AMReX_ParallelDescriptor.H" local="no" import="no" module="no" objc="no">AMReX_ParallelDescriptor.H</includes>
     <includes id="AMReX__Vector_8H" name="AMReX_Vector.H" local="no" import="no" module="no" objc="no">AMReX_Vector.H</includes>
     <includes id="AMReX__ParmParse_8H" name="AMReX_ParmParse.H" local="no" import="no" module="no" objc="no">AMReX_ParmParse.H</includes>
@@ -2407,6 +2408,7 @@
     <includes id="AMReX__GpuAtomic_8H" name="AMReX_GpuAtomic.H" local="no" import="no" module="no" objc="no">AMReX_GpuAtomic.H</includes>
     <includes id="AMReX__GpuUtility_8H" name="AMReX_GpuUtility.H" local="no" import="no" module="no" objc="no">AMReX_GpuUtility.H</includes>
     <includes id="AMReX__GpuDevice_8H" name="AMReX_GpuDevice.H" local="no" import="no" module="no" objc="no">AMReX_GpuDevice.H</includes>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
     <includes id="AMReX__GpuBuffer_8H" name="AMReX_GpuBuffer.H" local="no" import="no" module="no" objc="no">AMReX_GpuBuffer.H</includes>
     <includes id="AMReX__GpuAsyncArray_8H" name="AMReX_GpuAsyncArray.H" local="no" import="no" module="no" objc="no">AMReX_GpuAsyncArray.H</includes>
     <includes id="AMReX__GpuElixir_8H" name="AMReX_GpuElixir.H" local="no" import="no" module="no" objc="no">AMReX_GpuElixir.H</includes>
@@ -2547,6 +2549,7 @@
     <class kind="struct">amrex::Gpu::GraphSafeGuard</class>
     <class kind="struct">amrex::Gpu::SingleStreamRegion</class>
     <class kind="struct">amrex::Gpu::NoSyncRegion</class>
+    <class kind="struct">amrex::Gpu::StreamOrderedRegion</class>
     <namespace>amrex</namespace>
     <namespace>amrex::Gpu</namespace>
     <member kind="define">
@@ -2619,11 +2622,13 @@
     <filename>AMReX__GpuDevice_8cpp.html</filename>
     <includes id="AMReX__Arena_8H" name="AMReX_Arena.H" local="no" import="no" module="no" objc="no">AMReX_Arena.H</includes>
     <includes id="AMReX__GpuDevice_8H" name="AMReX_GpuDevice.H" local="no" import="no" module="no" objc="no">AMReX_GpuDevice.H</includes>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
     <includes id="AMReX__GpuLaunch_8H" name="AMReX_GpuLaunch.H" local="no" import="no" module="no" objc="no">AMReX_GpuLaunch.H</includes>
     <includes id="AMReX__Machine_8H" name="AMReX_Machine.H" local="no" import="no" module="no" objc="no">AMReX_Machine.H</includes>
     <includes id="AMReX__ParallelDescriptor_8H" name="AMReX_ParallelDescriptor.H" local="no" import="no" module="no" objc="no">AMReX_ParallelDescriptor.H</includes>
     <includes id="AMReX__ParmParse_8H" name="AMReX_ParmParse.H" local="no" import="no" module="no" objc="no">AMReX_ParmParse.H</includes>
     <includes id="AMReX__Print_8H" name="AMReX_Print.H" local="no" import="no" module="no" objc="no">AMReX_Print.H</includes>
+    <class kind="class">amrex::Gpu::DeviceStreamSequencerBackend</class>
     <namespace>amrex</namespace>
     <namespace>amrex::Gpu</namespace>
   </compound>
@@ -2637,6 +2642,7 @@
     <includes id="AMReX__GpuTypes_8H" name="AMReX_GpuTypes.H" local="no" import="no" module="no" objc="no">AMReX_GpuTypes.H</includes>
     <includes id="AMReX__GpuError_8H" name="AMReX_GpuError.H" local="no" import="no" module="no" objc="no">AMReX_GpuError.H</includes>
     <includes id="AMReX__GpuControl_8H" name="AMReX_GpuControl.H" local="no" import="no" module="no" objc="no">AMReX_GpuControl.H</includes>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
     <includes id="AMReX__OpenMP_8H" name="AMReX_OpenMP.H" local="no" import="no" module="no" objc="no">AMReX_OpenMP.H</includes>
     <includes id="AMReX__Vector_8H" name="AMReX_Vector.H" local="no" import="no" module="no" objc="no">AMReX_Vector.H</includes>
     <class kind="class">amrex::Gpu::StreamManager</class>
@@ -3490,6 +3496,25 @@
     <namespace>amrex::Gpu</namespace>
   </compound>
   <compound kind="file">
+    <name>AMReX_GpuSequencer.cpp</name>
+    <path>/home/runner/work/amrex/amrex/Src/Base/</path>
+    <filename>AMReX__GpuSequencer_8cpp.html</filename>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
+    <includes id="AMReX__GpuDevice_8H" name="AMReX_GpuDevice.H" local="no" import="no" module="no" objc="no">AMReX_GpuDevice.H</includes>
+    <includes id="AMReX__BLassert_8H" name="AMReX_BLassert.H" local="no" import="no" module="no" objc="no">AMReX_BLassert.H</includes>
+    <namespace>amrex</namespace>
+    <namespace>amrex::Gpu</namespace>
+  </compound>
+  <compound kind="file">
+    <name>AMReX_GpuSequencer.H</name>
+    <path>/home/runner/work/amrex/amrex/Src/Base/</path>
+    <filename>AMReX__GpuSequencer_8H.html</filename>
+    <includes id="AMReX__GpuControl_8H" name="AMReX_GpuControl.H" local="no" import="no" module="no" objc="no">AMReX_GpuControl.H</includes>
+    <includes id="AMReX__Vector_8H" name="AMReX_Vector.H" local="no" import="no" module="no" objc="no">AMReX_Vector.H</includes>
+    <namespace>amrex</namespace>
+    <namespace>amrex::Gpu</namespace>
+  </compound>
+  <compound kind="file">
     <name>AMReX_GpuTypes.H</name>
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__GpuTypes_8H.html</filename>
@@ -3515,6 +3540,7 @@
     <includes id="AMReX__GpuTypes_8H" name="AMReX_GpuTypes.H" local="no" import="no" module="no" objc="no">AMReX_GpuTypes.H</includes>
     <includes id="AMReX__GpuControl_8H" name="AMReX_GpuControl.H" local="no" import="no" module="no" objc="no">AMReX_GpuControl.H</includes>
     <includes id="AMReX__GpuDevice_8H" name="AMReX_GpuDevice.H" local="no" import="no" module="no" objc="no">AMReX_GpuDevice.H</includes>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
     <includes id="AMReX__Extension_8H" name="AMReX_Extension.H" local="no" import="no" module="no" objc="no">AMReX_Extension.H</includes>
     <includes id="AMReX__REAL_8H" name="AMReX_REAL.H" local="no" import="no" module="no" objc="no">AMReX_REAL.H</includes>
     <includes id="AMReX__INT_8H" name="AMReX_INT.H" local="no" import="no" module="no" objc="no">AMReX_INT.H</includes>
@@ -3969,6 +3995,7 @@
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__MFIter_8H.html</filename>
     <includes id="AMReX__FabArrayBase_8H" name="AMReX_FabArrayBase.H" local="no" import="no" module="no" objc="no">AMReX_FabArrayBase.H</includes>
+    <includes id="AMReX__GpuSequencer_8H" name="AMReX_GpuSequencer.H" local="no" import="no" module="no" objc="no">AMReX_GpuSequencer.H</includes>
     <class kind="struct">amrex::MFItInfo</class>
     <class kind="class">amrex::MFIter</class>
     <class kind="struct">amrex::MFIter::DeviceSync</class>
@@ -25651,6 +25678,13 @@
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function" static="yes">
+      <type>static int</type>
+      <name>streamPoolSize</name>
+      <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
+      <anchor>ad1e717a01f56c28d4cf9f65e63a75896</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" static="yes">
       <type>static void</type>
       <name>setStreamIndex</name>
       <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
@@ -25782,6 +25816,13 @@
       <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
       <anchor>ad0fb6a93a46d877f555cc72e95d61da4</anchor>
       <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>streamWaitStream</name>
+      <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
+      <anchor>a13f913af72e1e6450fa92872a978f393</anchor>
+      <arglist>(gpuStream_t waiter, gpuStream_t waited) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -25966,6 +26007,13 @@
       <arglist></arglist>
     </member>
     <member kind="friend" protection="private">
+      <type>friend class</type>
+      <name>DeviceStreamSequencerBackend</name>
+      <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
+      <anchor>a00a84dfb3fa4a24bed613ce406318471</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="friend" protection="private">
       <type>friend struct</type>
       <name>ExternalGpuStreamRegion</name>
       <anchorfile>classamrex_1_1Gpu_1_1Device.html</anchorfile>
@@ -26097,6 +26145,66 @@
       <anchorfile>structamrex_1_1Gpu_1_1DeviceScalar.html</anchorfile>
       <anchor>af33c36bd1d8f74337a01ea7f27518191</anchor>
       <arglist>() const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>amrex::Gpu::DeviceStreamSequencerBackend</name>
+    <filename>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</filename>
+    <member kind="function">
+      <type>int</type>
+      <name>numPoolStreams</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>a13732b6fc2e02e960afb061972c1c268</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>current</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>a5553b164afedf267e3863717c4aaac37</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setCurrent</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>a0415544b681c0768a54a4551e2c9dab6</anchor>
+      <arglist>(int stream) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>order</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>a14f3e8ce4398f9333c4ef025f9b5a9ad</anchor>
+      <arglist>(int const *waiters, int n, int waited) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wait</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>ae3fbef1f8f6c70201a7e26a724f85720</anchor>
+      <arglist>(int stream) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>waitAll</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>aa0436576a81f3e1010fc2269b9e8a5c3</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>FreeList</type>
+      <name>takeFrees</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>a4198d09d3f992352e807b98c0428482a</anchor>
+      <arglist>(int stream) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>giveFrees</name>
+      <anchorfile>classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html</anchorfile>
+      <anchor>aa05f631a682e359c715e1928e18002e7</anchor>
+      <arglist>(int stream, FreeList &amp;&amp;frees) override</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -33946,6 +34054,41 @@
       <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
       <anchor>abf62b3ab66cfdfcba665f1a1d55a2e1f</anchor>
       <arglist>(AmrLevel &amp;amrlevel, MultiFab &amp;leveldata, int boxGrow, Real time, int idx, int scomp, int ncomp)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~FillPatchIterator</name>
+      <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
+      <anchor>a11cdfec72e349c0312a44f1238e209d6</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>FillPatchIterator</name>
+      <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
+      <anchor>a67c761beb3b2f895cc46a2cf8b54926d</anchor>
+      <arglist>(FillPatchIterator &amp;&amp;rhs)=default</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>FillPatchIterator</name>
+      <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
+      <anchor>afb2b192d38d474fbbc26122c0cf9a92c</anchor>
+      <arglist>(FillPatchIterator const &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>FillPatchIterator &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
+      <anchor>a322bef0ac96cc378be482e6e36f56218</anchor>
+      <arglist>(FillPatchIterator const &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>FillPatchIterator &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classamrex_1_1FillPatchIterator.html</anchorfile>
+      <anchor>afb1d4f6c23d2dd859e3f98d6940ba25c</anchor>
+      <arglist>(FillPatchIterator &amp;&amp;)=delete</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -44838,6 +44981,13 @@
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
+      <name>openLoopStreams</name>
+      <anchorfile>classamrex_1_1MFIter.html</anchorfile>
+      <anchor>aa7ff83014d43ed1a3b42ff22508acadd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
       <name>Initialize</name>
       <anchorfile>classamrex_1_1MFIter.html</anchorfile>
       <anchor>addaa9305a4ee5dda972e835164b70e29</anchor>
@@ -44939,6 +45089,20 @@
       <name>device_sync_post</name>
       <anchorfile>classamrex_1_1MFIter.html</anchorfile>
       <anchor>aa21f4abce8419f5c51967c263f3bb158</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>Gpu::detail::LoopStreams</type>
+      <name>m_loop_streams</name>
+      <anchorfile>classamrex_1_1MFIter.html</anchorfile>
+      <anchor>a0701d2c45cb677bf97024c43054e6666</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>DeviceSync</type>
+      <name>m_loop_streams_tried</name>
+      <anchorfile>classamrex_1_1MFIter.html</anchorfile>
+      <anchor>a61b6e1ab833a96ef8a842bd0c97526ed</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="protected">
@@ -73020,6 +73184,66 @@
       <anchor>a57a0d79e1355972193c71b39ac2a3e04</anchor>
       <arglist>()</arglist>
     </member>
+    <member kind="function">
+      <type>Vector&lt; std::pair&lt; Arena *, void * &gt; &gt;</type>
+      <name>take_wait_list</name>
+      <anchorfile>classamrex_1_1Gpu_1_1StreamManager.html</anchorfile>
+      <anchor>adc5fac3e56e71dbf2637f1999e59d481</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>add_to_wait_list</name>
+      <anchorfile>classamrex_1_1Gpu_1_1StreamManager.html</anchorfile>
+      <anchor>ae0f553fa9de72c0804f607b6f13a036e</anchor>
+      <arglist>(Vector&lt; std::pair&lt; Arena *, void * &gt; &gt; &amp;&amp;frees)</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>amrex::Gpu::StreamOrderedRegion</name>
+    <filename>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>StreamOrderedRegion</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>a44476d829b5956eb49669ec15b74da95</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~StreamOrderedRegion</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>a0a240fcb3760a9c7211d8647e6f544c0</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>StreamOrderedRegion</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>a18c3e353d805582a7a912625513012d9</anchor>
+      <arglist>(StreamOrderedRegion const &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>StreamOrderedRegion &amp;</type>
+      <name>operator=</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>adf3679f92d916522c5d98451d1267463</anchor>
+      <arglist>(StreamOrderedRegion const &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>StreamOrderedRegion</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>ac7a24275b627e748630633fdd287a534</anchor>
+      <arglist>(StreamOrderedRegion &amp;&amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>StreamOrderedRegion &amp;</type>
+      <name>operator=</name>
+      <anchorfile>structamrex_1_1Gpu_1_1StreamOrderedRegion.html</anchorfile>
+      <anchor>a49f6e47810c40c7d6cb3bce834f3822e</anchor>
+      <arglist>(StreamOrderedRegion &amp;&amp;)=delete</arglist>
+    </member>
   </compound>
   <compound kind="class">
     <name>amrex::StreamRetry</name>
@@ -88293,6 +88517,8 @@
     <class kind="struct">amrex::Gpu::GraphSafeGuard</class>
     <class kind="struct">amrex::Gpu::SingleStreamRegion</class>
     <class kind="struct">amrex::Gpu::NoSyncRegion</class>
+    <class kind="struct">amrex::Gpu::StreamOrderedRegion</class>
+    <class kind="class">amrex::Gpu::DeviceStreamSequencerBackend</class>
     <class kind="class">amrex::Gpu::StreamManager</class>
     <class kind="class">amrex::Gpu::Device</class>
     <class kind="struct">amrex::Gpu::ExternalGpuStreamRegion</class>
@@ -88504,6 +88730,13 @@
     </member>
     <member kind="function">
       <type>bool</type>
+      <name>inStreamOrderedRegion</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>a90666f2fb47cd58881fc1385b9863cab</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
       <name>setSingleStreamRegion</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
       <anchor>ae31e2a43c93959ebf7aa6bd6f564d85c</anchor>
@@ -88556,6 +88789,13 @@
       <name>streamSynchronize</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
       <anchor>a67a618504ee5fb94bd65a5d393e344b4</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>streamSyncUnlessNoSync</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>aff975d698476e0de13743197c5985408</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
@@ -88909,6 +89149,13 @@
       <arglist>(int *dest, int source) noexcept</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>orderLoopStreamsAfterCurrent</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>afb838df749f34c401f0e81d46dfac9ad</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>__host__ __device__ T</type>
       <name>LDG</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
@@ -89095,6 +89342,13 @@
       <name>in_nosync_region</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
       <anchor>a8946d247baac46fe1bc6e81897915366</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>in_stream_ordered_region</name>
+      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
+      <anchor>a572f017bbdc6dad7db6a7c5da153a4b5</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -95909,6 +96163,8 @@
     <file>AMReX_GpuQualifiers.H</file>
     <file>AMReX_GpuRange.H</file>
     <file>AMReX_GpuReduce.H</file>
+    <file>AMReX_GpuSequencer.cpp</file>
+    <file>AMReX_GpuSequencer.H</file>
     <file>AMReX_GpuTypes.H</file>
     <file>AMReX_GpuUtility.cpp</file>
     <file>AMReX_GpuUtility.H</file>

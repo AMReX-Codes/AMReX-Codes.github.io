@@ -102,12 +102,14 @@ $(function(){initNavTree('AMReX__GpuDevice_8H.html','',''); });
 <code>#include &lt;<a class="el" href="AMReX__GpuTypes_8H_source.html">AMReX_GpuTypes.H</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="AMReX__GpuError_8H_source.html">AMReX_GpuError.H</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="AMReX__GpuControl_8H_source.html">AMReX_GpuControl.H</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="AMReX__GpuSequencer_8H_source.html">AMReX_GpuSequencer.H</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="AMReX__OpenMP_8H_source.html">AMReX_OpenMP.H</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="AMReX__Vector_8H_source.html">AMReX_Vector.H</a>&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;deque&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;mutex&gt;</code><br />
 </div>
@@ -147,6 +149,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a920dd19f186b2276d9bbdb14d117565c" id="r_a920dd19f186b2276d9bbdb14d117565c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#a920dd19f186b2276d9bbdb14d117565c">amrex::Gpu::numGpuStreams</a> () noexcept</td></tr>
 <tr class="memitem:a0040af3e7783b853140a6e13c755fc25" id="r_a0040af3e7783b853140a6e13c755fc25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#a0040af3e7783b853140a6e13c755fc25">amrex::Gpu::synchronize</a> () noexcept</td></tr>
 <tr class="memitem:a67a618504ee5fb94bd65a5d393e344b4" id="r_a67a618504ee5fb94bd65a5d393e344b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">amrex::Gpu::streamSynchronize</a> () noexcept</td></tr>
+<tr class="memitem:aff975d698476e0de13743197c5985408" id="r_aff975d698476e0de13743197c5985408"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#aff975d698476e0de13743197c5985408">amrex::Gpu::streamSyncUnlessNoSync</a> () noexcept</td></tr>
+<tr class="memdesc:aff975d698476e0de13743197c5985408"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> unless in a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>.  <br /></td></tr>
 <tr class="memitem:af042330babc5393c720e8ddbef1bbd9b" id="r_af042330babc5393c720e8ddbef1bbd9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#af042330babc5393c720e8ddbef1bbd9b">amrex::Gpu::streamSynchronize</a> (<a class="el" href="namespaceamrex.html#ace9e77c1af1ac9a5a30458cd13da6ca1">gpuStream_t</a> s) noexcept</td></tr>
 <tr class="memitem:a149141305f7f2a0277f3b6009b9189ff" id="r_a149141305f7f2a0277f3b6009b9189ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#a149141305f7f2a0277f3b6009b9189ff">amrex::Gpu::streamSynchronizeActive</a> () noexcept</td></tr>
 <tr class="memitem:a78acbb676e94c674fa5ec73508cef459" id="r_a78acbb676e94c674fa5ec73508cef459"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceamrex_1_1Gpu.html#a78acbb676e94c674fa5ec73508cef459">amrex::Gpu::streamSynchronizeAll</a> () noexcept</td></tr>

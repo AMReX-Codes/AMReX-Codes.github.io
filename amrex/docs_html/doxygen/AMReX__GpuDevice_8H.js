@@ -30,5 +30,6 @@ var AMReX__GpuDevice_8H =
     [ "amrex::Gpu::streamSynchronize", "namespaceamrex_1_1Gpu.html#af042330babc5393c720e8ddbef1bbd9b", null ],
     [ "amrex::Gpu::streamSynchronizeActive", "namespaceamrex_1_1Gpu.html#a149141305f7f2a0277f3b6009b9189ff", null ],
     [ "amrex::Gpu::streamSynchronizeAll", "namespaceamrex_1_1Gpu.html#a78acbb676e94c674fa5ec73508cef459", null ],
+    [ "amrex::Gpu::streamSyncUnlessNoSync", "namespaceamrex_1_1Gpu.html#aff975d698476e0de13743197c5985408", null ],
     [ "amrex::Gpu::synchronize", "namespaceamrex_1_1Gpu.html#a0040af3e7783b853140a6e13c755fc25", null ]
 ];

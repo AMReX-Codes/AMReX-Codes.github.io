@@ -903,7 +903,11 @@ var hierarchy =
     [ "amrex::Gpu::StreamIter", "classamrex_1_1Gpu_1_1StreamIter.html", null ],
     [ "amrex::Gpu::StreamItInfo", "structamrex_1_1Gpu_1_1StreamItInfo.html", null ],
     [ "amrex::Gpu::StreamManager", "classamrex_1_1Gpu_1_1StreamManager.html", null ],
+    [ "amrex::Gpu::StreamOrderedRegion", "structamrex_1_1Gpu_1_1StreamOrderedRegion.html", null ],
     [ "amrex::StreamRetry", "classamrex_1_1StreamRetry.html", null ],
+    [ "amrex::Gpu::detail::StreamSequencerBackend", null, [
+      [ "amrex::Gpu::DeviceStreamSequencerBackend", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html", null ]
+    ] ],
     [ "amrex::StructOfArrays&lt; NReal, NInt, Allocator, use64BitIdCpu &gt;", "structamrex_1_1StructOfArrays.html", null ],
     [ "amrex::SundialsUserData", "structamrex_1_1SundialsUserData.html", null ],
     [ "amrex::NonLocalBC::SwapComponents&lt; CompI, CompJ &gt;", "structamrex_1_1NonLocalBC_1_1SwapComponents.html", null ],
@@ -1266,6 +1270,9 @@ var hierarchy =
     ] ],
     [ "std::vector&lt; std::pair&lt; amrex::Arena *, void * &gt;, std::allocator&lt; std::pair&lt; amrex::Arena *, void * &gt; &gt; &gt;", null, [
       [ "amrex::Vector< std::pair< amrex::Arena *, void * > >", "classamrex_1_1Vector.html", null ]
+    ] ],
+    [ "std::vector&lt; std::pair&lt; Arena *, void * &gt;, std::allocator&lt; std::pair&lt; Arena *, void * &gt; &gt; &gt;", null, [
+      [ "amrex::Vector< std::pair< Arena *, void * > >", "classamrex_1_1Vector.html", null ]
     ] ],
     [ "std::vector&lt; std::pair&lt; int, int &gt;, std::allocator&lt; std::pair&lt; int, int &gt; &gt; &gt;", null, [
       [ "amrex::Vector< std::pair< int, int > >", "classamrex_1_1Vector.html", null ]

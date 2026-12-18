@@ -389,7 +389,7 @@ var searchData=
   ['cudastream_386',['cudaStream',['../classamrex_1_1Gpu_1_1Device.html#a659a046032f304e13547b3b633e7c10a',1,'amrex::Gpu::Device']]],
   ['cumtime_387',['cumTime',['../classamrex_1_1Amr.html#ae1a7de4bbf27289ccab4e3b8364a7c83',1,'amrex::Amr']]],
   ['cumtime_388',['cumtime',['../classamrex_1_1Amr.html#a9b46db71980158bc8f12c2f7eebede4a',1,'amrex::Amr']]],
-  ['current_389',['current',['../structamrex_1_1composite_1_1SetupReuse.html#af958a6446b5acbb457e471851f5de18e',1,'amrex::composite::SetupReuse']]],
+  ['current_389',['current',['../structamrex_1_1composite_1_1SetupReuse.html#af958a6446b5acbb457e471851f5de18e',1,'amrex::composite::SetupReuse::current'],['../classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#a5553b164afedf267e3863717c4aaac37',1,'amrex::Gpu::DeviceStreamSequencerBackend::current()']]],
   ['current_5fbuilds_390',['current_builds',['../structamrex_1_1MemProfiler_1_1NBuildsInfo.html#a1af174d3541b8cb0ffddf9902562db08',1,'amrex::MemProfiler::NBuildsInfo']]],
   ['current_5fbytes_391',['current_bytes',['../structamrex_1_1MemProfiler_1_1MemInfo.html#a821bd45f3af572df6c5dad7f24de66fc',1,'amrex::MemProfiler::MemInfo']]],
   ['currentdepth_392',['currentDepth',['../classamrex_1_1MFIter.html#acf586bc23e95b60798ffd924f1d31f0c',1,'amrex::MFIter']]],

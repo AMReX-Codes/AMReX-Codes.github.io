@@ -116,6 +116,8 @@ Classes</h2></td></tr>
 <tr class="memitem:GraphSafeGuard" id="r_GraphSafeGuard"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1Gpu_1_1GraphSafeGuard.html">GraphSafeGuard</a></td></tr>
 <tr class="memitem:SingleStreamRegion" id="r_SingleStreamRegion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1Gpu_1_1SingleStreamRegion.html">SingleStreamRegion</a></td></tr>
 <tr class="memitem:NoSyncRegion" id="r_NoSyncRegion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">NoSyncRegion</a></td></tr>
+<tr class="memitem:StreamOrderedRegion" id="r_StreamOrderedRegion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">StreamOrderedRegion</a></td></tr>
+<tr class="memitem:DeviceStreamSequencerBackend" id="r_DeviceStreamSequencerBackend"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html">DeviceStreamSequencerBackend</a></td></tr>
 <tr class="memitem:StreamManager" id="r_StreamManager"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1Gpu_1_1StreamManager.html">StreamManager</a></td></tr>
 <tr class="memitem:Device" id="r_Device"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1Gpu_1_1Device.html">Device</a></td></tr>
 <tr class="memitem:ExternalGpuStreamRegion" id="r_ExternalGpuStreamRegion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html">ExternalGpuStreamRegion</a></td></tr>
@@ -217,6 +219,7 @@ requires ((sizeof(T) &lt;= 36*8) &amp;&amp; // so there is enough shared memory 
 <tr class="memitem:a092d5e2b6a052f9620c9d3c3757ed1be" id="r_a092d5e2b6a052f9620c9d3c3757ed1be"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a092d5e2b6a052f9620c9d3c3757ed1be">setGraphRegion</a> (bool graph)</td></tr>
 <tr class="memitem:a7b9b6dc13dd85b3eeac69203a56e39c0" id="r_a7b9b6dc13dd85b3eeac69203a56e39c0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b9b6dc13dd85b3eeac69203a56e39c0">inSingleStreamRegion</a> () noexcept</td></tr>
 <tr class="memitem:aa291965db390b525ec650fbb777bfd44" id="r_aa291965db390b525ec650fbb777bfd44"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa291965db390b525ec650fbb777bfd44">inNoSyncRegion</a> () noexcept</td></tr>
+<tr class="memitem:a90666f2fb47cd58881fc1385b9863cab" id="r_a90666f2fb47cd58881fc1385b9863cab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90666f2fb47cd58881fc1385b9863cab">inStreamOrderedRegion</a> () noexcept</td></tr>
 <tr class="memitem:ae31e2a43c93959ebf7aa6bd6f564d85c" id="r_ae31e2a43c93959ebf7aa6bd6f564d85c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae31e2a43c93959ebf7aa6bd6f564d85c">setSingleStreamRegion</a> (bool b) noexcept</td></tr>
 <tr class="memitem:a361fc388a79423386fd65e7dfe189f57" id="r_a361fc388a79423386fd65e7dfe189f57"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a361fc388a79423386fd65e7dfe189f57">setNoSyncRegion</a> (bool b) noexcept</td></tr>
 <tr class="memitem:af6e6be180e22b8498cb7476a18baeda3" id="r_af6e6be180e22b8498cb7476a18baeda3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6e6be180e22b8498cb7476a18baeda3">SelectDeviceBeforeMPIInit</a> ()</td></tr>
@@ -227,6 +230,8 @@ requires ((sizeof(T) &lt;= 36*8) &amp;&amp; // so there is enough shared memory 
 <tr class="memitem:a920dd19f186b2276d9bbdb14d117565c" id="r_a920dd19f186b2276d9bbdb14d117565c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a920dd19f186b2276d9bbdb14d117565c">numGpuStreams</a> () noexcept</td></tr>
 <tr class="memitem:a0040af3e7783b853140a6e13c755fc25" id="r_a0040af3e7783b853140a6e13c755fc25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0040af3e7783b853140a6e13c755fc25">synchronize</a> () noexcept</td></tr>
 <tr class="memitem:a67a618504ee5fb94bd65a5d393e344b4" id="r_a67a618504ee5fb94bd65a5d393e344b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67a618504ee5fb94bd65a5d393e344b4">streamSynchronize</a> () noexcept</td></tr>
+<tr class="memitem:aff975d698476e0de13743197c5985408" id="r_aff975d698476e0de13743197c5985408"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff975d698476e0de13743197c5985408">streamSyncUnlessNoSync</a> () noexcept</td></tr>
+<tr class="memdesc:aff975d698476e0de13743197c5985408"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> unless in a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>.  <br /></td></tr>
 <tr class="memitem:af042330babc5393c720e8ddbef1bbd9b" id="r_af042330babc5393c720e8ddbef1bbd9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af042330babc5393c720e8ddbef1bbd9b">streamSynchronize</a> (<a class="el" href="namespaceamrex.html#ace9e77c1af1ac9a5a30458cd13da6ca1">gpuStream_t</a> s) noexcept</td></tr>
 <tr class="memitem:a149141305f7f2a0277f3b6009b9189ff" id="r_a149141305f7f2a0277f3b6009b9189ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a149141305f7f2a0277f3b6009b9189ff">streamSynchronizeActive</a> () noexcept</td></tr>
 <tr class="memitem:a78acbb676e94c674fa5ec73508cef459" id="r_a78acbb676e94c674fa5ec73508cef459"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78acbb676e94c674fa5ec73508cef459">streamSynchronizeAll</a> () noexcept</td></tr>
@@ -307,6 +312,8 @@ requires ((sizeof(T) &lt;= 36*8) &amp;&amp; // so there is enough shared memory 
 <tr class="memitem:a614733a47c1353af81e44eea2a926f38 template"><td class="memItemLeft" align="right" valign="top">__device__ <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a614733a47c1353af81e44eea2a926f38">blockReduceLogicalOr</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> source) noexcept</td></tr>
 <tr class="memitem:a23b714e5b0f2617206575f60b3d2f79e" id="r_a23b714e5b0f2617206575f60b3d2f79e"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> BLOCKDIMX&gt; </td></tr>
 <tr class="memitem:a23b714e5b0f2617206575f60b3d2f79e template"><td class="memItemLeft" align="right" valign="top">__device__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23b714e5b0f2617206575f60b3d2f79e">deviceReduceLogicalOr_full</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> *dest, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> source) noexcept</td></tr>
+<tr class="memitem:afb838df749f34c401f0e81d46dfac9ad" id="r_afb838df749f34c401f0e81d46dfac9ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb838df749f34c401f0e81d46dfac9ad">orderLoopStreamsAfterCurrent</a> () noexcept</td></tr>
+<tr class="memdesc:afb838df749f34c401f0e81d46dfac9ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the GPU work queued so far on the current stream visible to all iterations of the enclosing loops.  <br /></td></tr>
 <tr class="memitem:a2af1b1d0436a3dd8440988b7a79545c6" id="r_a2af1b1d0436a3dd8440988b7a79545c6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a2af1b1d0436a3dd8440988b7a79545c6 template"><td class="memItemLeft" align="right" valign="top">__host__ __device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af1b1d0436a3dd8440988b7a79545c6">LDG</a> (<a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; T &gt; const &amp;a, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> i, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> j, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> k) noexcept</td></tr>
 <tr class="memitem:a14e5029168c68fa1b6db837631729b68" id="r_a14e5029168c68fa1b6db837631729b68"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -365,6 +372,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a3d36026586dd063c89350f39d815285a" id="r_a3d36026586dd063c89350f39d815285a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d36026586dd063c89350f39d815285a">in_graph_region</a> = false</td></tr>
 <tr class="memitem:a77a9e29985ce3d940d17cad0584d2446" id="r_a77a9e29985ce3d940d17cad0584d2446"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77a9e29985ce3d940d17cad0584d2446">in_single_stream_region</a> = false</td></tr>
 <tr class="memitem:a8946d247baac46fe1bc6e81897915366" id="r_a8946d247baac46fe1bc6e81897915366"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8946d247baac46fe1bc6e81897915366">in_nosync_region</a> = false</td></tr>
+<tr class="memitem:a572f017bbdc6dad7db6a7c5da153a4b5" id="r_a572f017bbdc6dad7db6a7c5da153a4b5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a572f017bbdc6dad7db6a7c5da153a4b5">in_stream_ordered_region</a> = false</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a7783d87262f3b9b81499e45a858a8be7" name="a7783d87262f3b9b81499e45a858a8be7"></a>
@@ -2094,6 +2102,31 @@ requires ((sizeof(T) &lt;= 36*8) &amp;&amp; // so there is enough shared memory 
 
 </div>
 </div>
+<a id="a90666f2fb47cd58881fc1385b9863cab" name="a90666f2fb47cd58881fc1385b9863cab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90666f2fb47cd58881fc1385b9863cab">&#9670;&#160;</a></span>inStreamOrderedRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::Gpu::inStreamOrderedRegion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af5ad0c7753b11912c68338e7f33fde0f" name="af5ad0c7753b11912c68338e7f33fde0f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af5ad0c7753b11912c68338e7f33fde0f">&#9670;&#160;</a></span>isDevicePtr()</h2>
 
@@ -2694,6 +2727,34 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="afb838df749f34c401f0e81d46dfac9ad" name="afb838df749f34c401f0e81d46dfac9ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb838df749f34c401f0e81d46dfac9ad">&#9670;&#160;</a></span>orderLoopStreamsAfterCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::orderLoopStreamsAfterCurrent </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Makes the GPU work queued so far on the current stream visible to all iterations of the enclosing loops. </p>
+<p>Iterations of an <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> or <a class="el" href="classamrex_1_1Gpu_1_1StreamIter.html">Gpu::StreamIter</a> loop may run on different streams, without an order between them. Call this after queuing work in an iteration that the other iterations depend on (e.g., after filling a cache they share). Outside a no-sync region the host waits for the work. In a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> the other streams wait for it on the GPU. In a plain <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a> nothing is ordered. Does nothing outside such loops. </p>
 
 </div>
 </div>
@@ -3427,6 +3488,34 @@ template&lt;typename K, typename AK, typename V, typename AV, typename Comp = st
 
 </div>
 </div>
+<a id="aff975d698476e0de13743197c5985408" name="aff975d698476e0de13743197c5985408"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff975d698476e0de13743197c5985408">&#9670;&#160;</a></span>streamSyncUnlessNoSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::streamSyncUnlessNoSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> unless in a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>. </p>
+<p>For functions that return with their GPU work completed by default but leave it queued in a no-sync region. </p>
+
+</div>
+</div>
 <a id="a0040af3e7783b853140a6e13c755fc25" name="a0040af3e7783b853140a6e13c755fc25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0040af3e7783b853140a6e13c755fc25">&#9670;&#160;</a></span>synchronize()</h2>
 
@@ -3569,6 +3658,20 @@ template&lt;typename K, typename AK, typename V, typename AV, typename Comp = st
       <table class="memname">
         <tr>
           <td class="memname">bool amrex::Gpu::in_single_stream_region = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a572f017bbdc6dad7db6a7c5da153a4b5" name="a572f017bbdc6dad7db6a7c5da153a4b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a572f017bbdc6dad7db6a7c5da153a4b5">&#9670;&#160;</a></span>in_stream_ordered_region</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::Gpu::in_stream_ordered_region = false</td>
         </tr>
       </table>
 </div><div class="memdoc">

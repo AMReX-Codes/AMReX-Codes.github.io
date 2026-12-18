@@ -105,8 +105,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8ceab6b26a62e5f59dd7dc083218c1b3" id="r_a8ceab6b26a62e5f59dd7dc083218c1b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ceab6b26a62e5f59dd7dc083218c1b3">sync</a> ()</td></tr>
 <tr class="memitem:ad1e1ccdbc61c5f41a2e3d600388ac654" id="r_ad1e1ccdbc61c5f41a2e3d600388ac654"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1e1ccdbc61c5f41a2e3d600388ac654">free_async</a> (<a class="el" href="classamrex_1_1Arena.html">Arena</a> *arena, void *mem)</td></tr>
 <tr class="memitem:a57a0d79e1355972193c71b39ac2a3e04" id="r_a57a0d79e1355972193c71b39ac2a3e04"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57a0d79e1355972193c71b39ac2a3e04">wait_list_size</a> ()</td></tr>
+<tr class="memitem:adc5fac3e56e71dbf2637f1999e59d481" id="r_adc5fac3e56e71dbf2637f1999e59d481"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::pair&lt; <a class="el" href="classamrex_1_1Arena.html">Arena</a> *, void * &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc5fac3e56e71dbf2637f1999e59d481">take_wait_list</a> ()</td></tr>
+<tr class="memdesc:adc5fac3e56e71dbf2637f1999e59d481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes and returns this stream's pending frees (Gpu::detail::StreamSequencer::join).  <br /></td></tr>
+<tr class="memitem:ae0f553fa9de72c0804f607b6f13a036e" id="r_ae0f553fa9de72c0804f607b6f13a036e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0f553fa9de72c0804f607b6f13a036e">add_to_wait_list</a> (<a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::pair&lt; <a class="el" href="classamrex_1_1Arena.html">Arena</a> *, void * &gt; &gt; &amp;&amp;frees)</td></tr>
+<tr class="memdesc:ae0f553fa9de72c0804f607b6f13a036e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds frees whose memory this stream's queued work is ordered after.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae0f553fa9de72c0804f607b6f13a036e" name="ae0f553fa9de72c0804f607b6f13a036e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f553fa9de72c0804f607b6f13a036e">&#9670;&#160;</a></span>add_to_wait_list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Gpu::StreamManager::add_to_wait_list </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::pair&lt; <a class="el" href="classamrex_1_1Arena.html">Arena</a> *, void * &gt; &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>frees</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds frees whose memory this stream's queued work is ordered after. </p>
+
+</div>
+</div>
 <a id="ad1e1ccdbc61c5f41a2e3d600388ac654" name="ad1e1ccdbc61c5f41a2e3d600388ac654"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad1e1ccdbc61c5f41a2e3d600388ac654">&#9670;&#160;</a></span>free_async()</h2>
 
@@ -192,6 +215,33 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc5fac3e56e71dbf2637f1999e59d481" name="adc5fac3e56e71dbf2637f1999e59d481"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc5fac3e56e71dbf2637f1999e59d481">&#9670;&#160;</a></span>take_wait_list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; std::pair&lt; <a class="el" href="classamrex_1_1Arena.html">Arena</a> *, void * &gt; &gt; amrex::Gpu::StreamManager::take_wait_list </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes and returns this stream's pending frees (Gpu::detail::StreamSequencer::join). </p>
 
 </div>
 </div>

@@ -357,7 +357,7 @@ template&lt;typename <a class="el" href="classamrex_1_1ParticleContainer__impl.h
 </div><div class="memdoc">
 
 <p>Submit a job functor to the asynchronous writer thread. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>In a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a> (including a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a>), this call waits for all GPU streams to finish their queued work, so the job can read host memory that the GPU wrote. Outside one, it does not wait: the caller must make sure that GPU work the job depends on has finished (<a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> loops synchronize at their end, but, e.g., a <a class="el" href="namespaceamrex_1_1Gpu.html#a6cb0d90b937d4749b2219ad0e9fa8277">Gpu::dtoh_memcpy_async</a> outside one does not). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">a_f</td><td>Functor that performs the output operations. </td></tr>
   </table>

@@ -19,6 +19,8 @@ var annotated_dup =
         [ "GraphSafeGuard", "structamrex_1_1Gpu_1_1GraphSafeGuard.html", "structamrex_1_1Gpu_1_1GraphSafeGuard" ],
         [ "SingleStreamRegion", "structamrex_1_1Gpu_1_1SingleStreamRegion.html", "structamrex_1_1Gpu_1_1SingleStreamRegion" ],
         [ "NoSyncRegion", "structamrex_1_1Gpu_1_1NoSyncRegion.html", "structamrex_1_1Gpu_1_1NoSyncRegion" ],
+        [ "StreamOrderedRegion", "structamrex_1_1Gpu_1_1StreamOrderedRegion.html", "structamrex_1_1Gpu_1_1StreamOrderedRegion" ],
+        [ "DeviceStreamSequencerBackend", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend" ],
         [ "StreamManager", "classamrex_1_1Gpu_1_1StreamManager.html", "classamrex_1_1Gpu_1_1StreamManager" ],
         [ "Device", "classamrex_1_1Gpu_1_1Device.html", "classamrex_1_1Gpu_1_1Device" ],
         [ "ExternalGpuStreamRegion", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion" ],

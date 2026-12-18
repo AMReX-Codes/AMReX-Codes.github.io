@@ -51,13 +51,14 @@ var searchData=
   ['streamiter_48',['StreamIter',['../classamrex_1_1Gpu_1_1StreamIter.html',1,'amrex::Gpu']]],
   ['streamitinfo_49',['StreamItInfo',['../structamrex_1_1Gpu_1_1StreamItInfo.html',1,'amrex::Gpu']]],
   ['streammanager_50',['StreamManager',['../classamrex_1_1Gpu_1_1StreamManager.html',1,'amrex::Gpu']]],
-  ['streamretry_51',['StreamRetry',['../classamrex_1_1StreamRetry.html',1,'amrex']]],
-  ['structofarrays_52',['StructOfArrays',['../structamrex_1_1StructOfArrays.html',1,'amrex']]],
-  ['sundialsintegrator_53',['SundialsIntegrator',['../classamrex_1_1SundialsIntegrator.html',1,'amrex']]],
-  ['sundialsuserdata_54',['SundialsUserData',['../structamrex_1_1SundialsUserData.html',1,'amrex']]],
-  ['swapcomponents_55',['SwapComponents',['../structamrex_1_1NonLocalBC_1_1SwapComponents.html',1,'amrex::NonLocalBC']]],
-  ['swapcomponents_3c_20compi_2c_20_2d1_20_3e_56',['SwapComponents&lt; CompI, -1 &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3_01CompI_00_01-1_01_4.html',1,'amrex::NonLocalBC']]],
-  ['swapcomponents_3c_2d1_2c_20_2d1_20_3e_57',['SwapComponents&lt;-1, -1 &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3-1_00_01-1_01_4.html',1,'amrex::NonLocalBC']]],
-  ['swapcomponents_3c_2d1_2c_20compj_20_3e_58',['SwapComponents&lt;-1, CompJ &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3-1_00_01CompJ_01_4.html',1,'amrex::NonLocalBC']]],
-  ['syncatexitonly_59',['SyncAtExitOnly',['../structamrex_1_1Gpu_1_1SyncAtExitOnly.html',1,'amrex::Gpu']]]
+  ['streamorderedregion_51',['StreamOrderedRegion',['../structamrex_1_1Gpu_1_1StreamOrderedRegion.html',1,'amrex::Gpu']]],
+  ['streamretry_52',['StreamRetry',['../classamrex_1_1StreamRetry.html',1,'amrex']]],
+  ['structofarrays_53',['StructOfArrays',['../structamrex_1_1StructOfArrays.html',1,'amrex']]],
+  ['sundialsintegrator_54',['SundialsIntegrator',['../classamrex_1_1SundialsIntegrator.html',1,'amrex']]],
+  ['sundialsuserdata_55',['SundialsUserData',['../structamrex_1_1SundialsUserData.html',1,'amrex']]],
+  ['swapcomponents_56',['SwapComponents',['../structamrex_1_1NonLocalBC_1_1SwapComponents.html',1,'amrex::NonLocalBC']]],
+  ['swapcomponents_3c_20compi_2c_20_2d1_20_3e_57',['SwapComponents&lt; CompI, -1 &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3_01CompI_00_01-1_01_4.html',1,'amrex::NonLocalBC']]],
+  ['swapcomponents_3c_2d1_2c_20_2d1_20_3e_58',['SwapComponents&lt;-1, -1 &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3-1_00_01-1_01_4.html',1,'amrex::NonLocalBC']]],
+  ['swapcomponents_3c_2d1_2c_20compj_20_3e_59',['SwapComponents&lt;-1, CompJ &gt;',['../structamrex_1_1NonLocalBC_1_1SwapComponents_3-1_00_01CompJ_01_4.html',1,'amrex::NonLocalBC']]],
+  ['syncatexitonly_60',['SyncAtExitOnly',['../structamrex_1_1Gpu_1_1SyncAtExitOnly.html',1,'amrex::Gpu']]]
 ];
