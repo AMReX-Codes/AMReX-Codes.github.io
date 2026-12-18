@@ -87,6 +87,7 @@ var group__amrex__eb =
       [ "setBCoeffs", "classamrex_1_1MLEBABecLap.html#a2e2ad18e6268911b3b2ea953d762cea6", null ],
       [ "setBCoeffs", "classamrex_1_1MLEBABecLap.html#a9088117f62b7fdf5ddf44a3cccea40eb", null ],
       [ "setBCoeffs", "classamrex_1_1MLEBABecLap.html#a41a0bab0f39a7886bee16b3db3253ef7", null ],
+      [ "setDirichletNodesToZero", "classamrex_1_1MLEBABecLap.html#a23860c1e0d380ee12aa2d53232768573", null ],
       [ "setEBDirichlet", "classamrex_1_1MLEBABecLap.html#a780796d3dee5dfa89cba56c05383868d", null ],
       [ "setEBDirichlet", "classamrex_1_1MLEBABecLap.html#aaa5d24895fc813690a700fff13302d30", null ],
       [ "setEBDirichlet", "classamrex_1_1MLEBABecLap.html#a21036dcdb342fa89b6bc11b0cf730d04", null ],

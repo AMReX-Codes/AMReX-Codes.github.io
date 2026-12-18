@@ -171,6 +171,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6c7b9e7f8c29dd4ca75b7254f81409d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">EB-aware factory used when the solver needs auxiliary storage on (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
 <tr class="memitem:a083ceaee929d2e3520ddd5a78841726a" id="r_a083ceaee929d2e3520ddd5a78841726a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a083ceaee929d2e3520ddd5a78841726a">isCrossStencil</a> () const override</td></tr>
 <tr class="memdesc:a083ceaee929d2e3520ddd5a78841726a"><td class="mdescLeft">&#160;</td><td class="mdescRight">EB discretization uses a non-cross stencil.  <br /></td></tr>
+<tr class="memitem:a23860c1e0d380ee12aa2d53232768573" id="r_a23860c1e0d380ee12aa2d53232768573"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23860c1e0d380ee12aa2d53232768573">setDirichletNodesToZero</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;mf) const override</td></tr>
+<tr class="memdesc:a23860c1e0d380ee12aa2d53232768573"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero <code class="param">mf</code> in overset-masked and EB covered cells so that <a class="el" href="classamrex_1_1GMRES.html" title="GMRES.">GMRES</a> ignores them.  <br /></td></tr>
 <tr class="memitem:a4bbbf7ec80f85720a9f788391d33dc0a" id="r_a4bbbf7ec80f85720a9f788391d33dc0a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bbbf7ec80f85720a9f788391d33dc0a">applyBC</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;in, <a class="el" href="classamrex_1_1MLCellLinOpT.html">BCMode</a> bc_mode, <a class="el" href="classamrex_1_1MLCellLinOpT.html">StateMode</a> s_mode, const <a class="el" href="namespaceamrex.html#a4ce524fd38f695f35b98c7a51792bcd6">MLMGBndry</a> *bndry=nullptr, bool skip_fillboundary=false) const override</td></tr>
 <tr class="memdesc:a4bbbf7ec80f85720a9f788391d33dc0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply physical BCs to <code class="param">in</code> on (<code class="param">amrlev</code>,<code class="param">mglev</code>) using the supplied BC metadata.  <br /></td></tr>
 <tr class="memitem:a8e392e42b5c238124145af83776d575a" id="r_a8e392e42b5c238124145af83776d575a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e392e42b5c238124145af83776d575a">apply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;out, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;in, <a class="el" href="classamrex_1_1MLCellLinOpT.html">BCMode</a> bc_mode, <a class="el" href="classamrex_1_1MLCellLinOpT.html">StateMode</a> s_mode, const <a class="el" href="namespaceamrex.html#a4ce524fd38f695f35b98c7a51792bcd6">MLMGBndry</a> *bndry=nullptr) const override</td></tr>
@@ -235,8 +237,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acdef494a31a555b648c2eae8cdd8cbb9 inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe the AMR hierarchy when overset masks participate.  <br /></td></tr>
 <tr class="memitem:a8df6b1b3a7ba8c42e73ab9db25ba67b6 inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a8df6b1b3a7ba8c42e73ab9db25ba67b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1iMultiFab.html">iMultiFab</a> const *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a8df6b1b3a7ba8c42e73ab9db25ba67b6">getOversetMask</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev) const</td></tr>
 <tr class="memdesc:a8df6b1b3a7ba8c42e73ab9db25ba67b6 inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overset mask for (<code class="param">amrlev</code>,<code class="param">mglev</code>); returns <span class="tt">nullptr</span> when not defined.  <br /></td></tr>
-<tr class="memitem:a76c83a76bea9715006d1c962471346aa inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a76c83a76bea9715006d1c962471346aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a76c83a76bea9715006d1c962471346aa">setDirichletNodesToZero</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;mf) const override</td></tr>
-<tr class="memdesc:a76c83a76bea9715006d1c962471346aa inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero out Dirichlet nodes on (<code class="param">amrlev</code>,<code class="param">mglev</code>) so that <a class="el" href="classamrex_1_1GMRES.html" title="GMRES.">GMRES</a> can treat them as known.  <br /></td></tr>
 <tr class="memitem:a46ce2fb6c16a6fa062ea46f1946f5261 inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a46ce2fb6c16a6fa062ea46f1946f5261"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a46ce2fb6c16a6fa062ea46f1946f5261">getFluxes</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> *, 3 &gt; &gt; &amp;a_flux, const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_sol, <a class="el" href="classamrex_1_1MLCellABecLapT.html#a97dd28df6c3a612116bc4d4f95fb98fb">Location</a> a_loc) const final</td></tr>
 <tr class="memdesc:a46ce2fb6c16a6fa062ea46f1946f5261 inherit pub_methods_classamrex_1_1MLCellABecLapT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill per-face fluxes using the supplied solution hierarchy.  <br /></td></tr>
 <tr class="memitem:a24dfc2b679a5fdd0f3deb1dd11d58d9e inherit pub_methods_classamrex_1_1MLCellABecLapT" id="r_a24dfc2b679a5fdd0f3deb1dd11d58d9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLCellABecLapT.html#a24dfc2b679a5fdd0f3deb1dd11d58d9e">getFluxes</a> (const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_flux, const <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; &amp;a_sol) const final</td></tr>
@@ -2380,6 +2380,44 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a23860c1e0d380ee12aa2d53232768573" name="a23860c1e0d380ee12aa2d53232768573"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23860c1e0d380ee12aa2d53232768573">&#9670;&#160;</a></span>setDirichletNodesToZero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::MLEBABecLap::setDirichletNodesToZero </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>mglev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mf</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zero <code class="param">mf</code> in overset-masked and EB covered cells so that <a class="el" href="classamrex_1_1GMRES.html" title="GMRES.">GMRES</a> ignores them. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLCellABecLapT.html#a76c83a76bea9715006d1c962471346aa">amrex::MLCellABecLapT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

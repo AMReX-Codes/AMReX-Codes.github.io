@@ -1,5 +1,6 @@
 var NAVTREEINDEX68 =
 {
+"structamrex_1_1Gpu_1_1Handler.html#a41753d9de3af3c9a7c7b3f69b0ee7f7a":[4,0,0,1,43,1],
 "structamrex_1_1Gpu_1_1HostToDevice.html":[2,0,0,6,8],
 "structamrex_1_1Gpu_1_1HostToDevice.html":[4,0,0,1,7],
 "structamrex_1_1Gpu_1_1LaunchSafeGuard.html":[2,0,0,6,11],
@@ -248,6 +249,5 @@ var NAVTREEINDEX68 =
 "structamrex_1_1IsArenaAllocator.html":[4,0,0,166],
 "structamrex_1_1IsArenaAllocator_3_01T_01_4.html":[2,0,0,195],
 "structamrex_1_1IsArenaAllocator_3_01T_01_4.html":[4,0,0,167],
-"structamrex_1_1IsBaseFab.html":[2,0,0,286],
-"structamrex_1_1IsBaseFab.html":[4,0,0,258]
+"structamrex_1_1IsBaseFab.html":[2,0,0,286]
 };

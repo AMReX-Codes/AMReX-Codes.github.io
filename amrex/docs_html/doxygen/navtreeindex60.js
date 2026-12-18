@@ -1,5 +1,6 @@
 var NAVTREEINDEX60 =
 {
+"namespaceamrex_1_1mpidatatypes.html#ae4ce0e3e08c56092c211a9eaae820c4f":[2,0,0,9,10],
 "namespaceamrex_1_1mpidatatypes.html#ae4df1fb8b59599b3b84b6b1b7a9f17f4":[2,0,0,9,2],
 "namespaceamrex_1_1mpidatatypes.html#af67c2f54224df483acea2ba4ede055e7":[2,0,0,9,3],
 "namespaceamrex_1_1openbc.html":[2,0,0,40],
@@ -248,6 +249,5 @@ var NAVTREEINDEX60 =
 "structamrex_1_1AmrInfo.html#aec9f071fb0930efe09a4efe35edc4a2f":[4,0,0,31,0],
 "structamrex_1_1ArenaAllocatorBase.html":[2,0,0,180],
 "structamrex_1_1ArenaAllocatorBase.html":[4,0,0,152],
-"structamrex_1_1ArenaAllocatorBase.html#a14617724279ae05ee72af2b519c485e4":[2,0,0,180,1],
-"structamrex_1_1ArenaAllocatorBase.html#a14617724279ae05ee72af2b519c485e4":[4,0,0,152,1]
+"structamrex_1_1ArenaAllocatorBase.html#a14617724279ae05ee72af2b519c485e4":[2,0,0,180,1]
 };

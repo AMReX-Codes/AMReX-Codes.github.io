@@ -1,5 +1,6 @@
 var NAVTREEINDEX58 =
 {
+"namespaceamrex_1_1FGColor.html#afca8013d5b489e37aa5c257ad3073aab":[2,0,0,3,0],
 "namespaceamrex_1_1FileSystem.html":[2,0,0,12],
 "namespaceamrex_1_1FileSystem.html#a1d18aa37c7282628e9a859d787628a05":[2,0,0,12,2],
 "namespaceamrex_1_1FileSystem.html#a24463caec09ff707dff2489055c463b5":[2,0,0,12,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1NonLocalBC.html#a466aeb3cb3ec555a08dae19eebee3a85":[2,0,0,22,29],
 "namespaceamrex_1_1NonLocalBC.html#a493d422d1af4e21f2261fdc5b989b02d":[2,0,0,22,26],
 "namespaceamrex_1_1NonLocalBC.html#a4c463633befd943464c6c2e95ec26a52":[2,0,0,22,58],
-"namespaceamrex_1_1NonLocalBC.html#a4dd95e8cb6f7b9e553df36215def8b00":[2,0,0,22,70],
-"namespaceamrex_1_1NonLocalBC.html#a55b37ea111b73b22255dd083f98c035e":[2,0,0,22,63]
+"namespaceamrex_1_1NonLocalBC.html#a4dd95e8cb6f7b9e553df36215def8b00":[2,0,0,22,70]
 };

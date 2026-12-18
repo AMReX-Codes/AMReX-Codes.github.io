@@ -1,5 +1,6 @@
 var NAVTREEINDEX75 =
 {
+"structamrex_1_1ParticleTileData.html#adfec304d600c86d3dc5fda841cd2aaff":[1,11,2,30],
 "structamrex_1_1ParticleTileData.html#ae3cec743b9aa673b03afb8f7ddda1e5a":[1,11,2,27],
 "structamrex_1_1ParticleTileData.html#af53dd2bb7ca0f780d4fbd86cbab4bee9":[1,11,2,33],
 "structamrex_1_1ParticleTileDataRT.html":[2,0,0,489],
@@ -248,6 +249,5 @@ var NAVTREEINDEX75 =
 "structamrex_1_1ReduceOpLogicalAnd.html":[1,7,3],
 "structamrex_1_1ReduceOpLogicalAnd.html#a8b956283c32d35641220780e961d8f7d":[1,7,3,1],
 "structamrex_1_1ReduceOpLogicalAnd.html#ac5d2896bd0b9293566f1e31f382d9c31":[1,7,3,0],
-"structamrex_1_1ReduceOpLogicalAnd.html#ad857df8e4f2be172a526cdde37bb87c4":[1,7,3,2],
-"structamrex_1_1ReduceOpLogicalOr.html":[1,7,4]
+"structamrex_1_1ReduceOpLogicalAnd.html#ad857df8e4f2be172a526cdde37bb87c4":[1,7,3,2]
 };
