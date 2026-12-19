@@ -139,95 +139,93 @@ $(function(){initNavTree('AMReX__GpuSequencer_8H_source.html','',''); });
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> wait (<span class="keywordtype">int</span> stream) = 0;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> waitAll () = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    [[nodiscard]] <span class="keyword">virtual</span> FreeList takeFrees (<span class="keywordtype">int</span> stream) = 0;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    [[nodiscard]] <span class="keyword">virtual</span> FreeList takeFrees (<span class="keywordtype">int</span> stream) = 0;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> giveFrees (<span class="keywordtype">int</span> stream, FreeList&amp;&amp; frees) = 0;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keyword">enum class</span> StreamEdge {</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    Host,     </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    Gpu,      </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    Unordered </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">class </span>LoopStreams</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>{</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    LoopStreams () = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    ~LoopStreams () = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    LoopStreams (LoopStreams <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    LoopStreams&amp; operator= (LoopStreams <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    LoopStreams&amp; operator= (LoopStreams&amp;&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    LoopStreams (LoopStreams&amp;&amp; rhs) noexcept</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        : m_origin(rhs.m_origin), m_width(std::exchange(rhs.m_width, 0)),</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>          m_join(rhs.m_join), m_ordered(rhs.m_ordered)</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    {}</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> giveFrees (<span class="keywordtype">int</span> stream, FreeList&amp;&amp; frees) = 0;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>};</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">enum class</span> StreamEdge {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    Host,     </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    Gpu,      </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    Unordered </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>};</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">class </span>LoopStreams</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>{</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    LoopStreams () = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    ~LoopStreams () = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    LoopStreams (LoopStreams <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    LoopStreams&amp; operator= (LoopStreams <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    LoopStreams&amp; operator= (LoopStreams&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    LoopStreams (LoopStreams&amp;&amp; rhs) noexcept</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        : m_origin(rhs.m_origin), m_width(std::exchange(rhs.m_width, 0)),</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>          m_join(rhs.m_join), m_ordered(rhs.m_ordered)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {}</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    [[nodiscard]] <span class="keywordtype">bool</span> isOpen () const noexcept { <span class="keywordflow">return</span> m_width &gt; 0; }</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    [[nodiscard]] <span class="keywordtype">bool</span> isOpen () const noexcept { <span class="keywordflow">return</span> m_width &gt; 0; }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    [[nodiscard]] <span class="keywordtype">int</span> width () const noexcept { <span class="keywordflow">return</span> m_width; }</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    [[nodiscard]] <span class="keywordtype">int</span> width () const noexcept { <span class="keywordflow">return</span> m_width; }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    [[nodiscard]] <span class="keywordtype">int</span> origin () const noexcept { <span class="keywordflow">return</span> m_origin; }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keyword">friend</span> <span class="keyword">class </span>StreamSequencer;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">int</span> m_origin = 0;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordtype">int</span> m_width = 0;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    StreamEdge m_join = StreamEdge::Host;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordtype">bool</span> m_ordered = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>};</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keyword">class </span>StreamSequencer</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>{</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> max_lanes = 64;</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keyword">explicit</span> StreamSequencer (StreamSequencerBackend&amp; backend) : m_backend(&amp;backend) {}</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keyword">struct </span>ForkInfo</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    {</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="keywordtype">int</span> nitems = 0;     </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keywordtype">int</span> max_width = 1;  </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        StreamEdge fork = StreamEdge::Host; </div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        StreamEdge join = StreamEdge::Host; </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <span class="keywordtype">bool</span> shared = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keywordtype">bool</span> ordered = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    };</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">void</span> fork (LoopStreams&amp; streams, ForkInfo <span class="keyword">const</span>&amp; info);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordtype">void</span> lane (LoopStreams <span class="keyword">const</span>&amp; streams, <span class="keywordtype">int</span> i);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span></div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordtype">void</span> join (LoopStreams&amp; streams);</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#afb838df749f34c401f0e81d46dfac9ad">orderLoopStreamsAfterCurrent</a> (StreamEdge edge);</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span></div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordtype">void</span> await ();</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    [[nodiscard]] <span class="keywordtype">int</span> openLanes () const noexcept;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    [[nodiscard]] <span class="keywordtype">int</span> origin () const noexcept { <span class="keywordflow">return</span> m_origin; }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keyword">friend</span> <span class="keyword">class </span>StreamSequencer;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">int</span> m_origin = 0;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">int</span> m_width = 0;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    StreamEdge m_join = StreamEdge::Host;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">bool</span> m_ordered = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>};</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="keyword">class </span>StreamSequencer</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>{</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> max_lanes = 64;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">explicit</span> StreamSequencer (StreamSequencerBackend&amp; backend) : m_backend(&amp;backend) {}</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keyword">struct </span>ForkInfo</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordtype">int</span> nitems = 0;     </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="keywordtype">int</span> max_width = 1;  </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        StreamEdge fork = StreamEdge::Host; </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        StreamEdge join = StreamEdge::Host; </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="keywordtype">bool</span> shared = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordtype">bool</span> ordered = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    };</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">void</span> fork (LoopStreams&amp; streams, ForkInfo <span class="keyword">const</span>&amp; info);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">void</span> lane (LoopStreams <span class="keyword">const</span>&amp; streams, <span class="keywordtype">int</span> i);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordtype">void</span> join (LoopStreams&amp; streams);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#afb838df749f34c401f0e81d46dfac9ad">orderLoopStreamsAfterCurrent</a> (StreamEdge edge);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordtype">void</span> await ();</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    [[nodiscard]] <span class="keywordtype">int</span> openLanes () const noexcept;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    [[nodiscard]] StreamSequencerBackend&amp; backend () noexcept { <span class="keywordflow">return</span> *m_backend; }</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    [[nodiscard]] StreamSequencerBackend&amp; backend () noexcept { <span class="keywordflow">return</span> *m_backend; }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    StreamSequencerBackend* m_backend;</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    std::array&lt;std::atomic&lt;int&gt;, max_lanes&gt; m_lane_users{};</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>};</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span><span class="preprocessor">#ifdef AMREX_USE_GPU</span></div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span></div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>[[nodiscard]] StreamSequencer&amp; theStreamSequencer () noexcept;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    StreamSequencerBackend* m_backend;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    std::array&lt;std::atomic&lt;int&gt;, max_lanes&gt; m_lane_users{};</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>};</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><span class="preprocessor">#ifdef AMREX_USE_GPU</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>[[nodiscard]] StreamSequencer&amp; theStreamSequencer () noexcept;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span></div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#afb838df749f34c401f0e81d46dfac9ad">orderLoopStreamsAfterCurrent</a> () noexcept;</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceamrex_1_1Gpu.html#afb838df749f34c401f0e81d46dfac9ad">orderLoopStreamsAfterCurrent</a> () noexcept;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>}</div>
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>}</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aAMReX__GpuControl_8H_html"><div class="ttname"><a href="AMReX__GpuControl_8H.html">AMReX_GpuControl.H</a></div></div>
 <div class="ttc" id="aAMReX__Vector_8H_html"><div class="ttname"><a href="AMReX__Vector_8H.html">AMReX_Vector.H</a></div></div>
 <div class="ttc" id="aclassamrex_1_1Arena_html"><div class="ttname"><a href="classamrex_1_1Arena.html">amrex::Arena</a></div><div class="ttdoc">Abstract base class for memory arenas.</div><div class="ttdef"><b>Definition</b> AMReX_Arena.H:154</div></div>

@@ -6,6 +6,5 @@ var classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend =
     [ "order", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#a14f3e8ce4398f9333c4ef025f9b5a9ad", null ],
     [ "setCurrent", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#a0415544b681c0768a54a4551e2c9dab6", null ],
     [ "takeFrees", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#a4198d09d3f992352e807b98c0428482a", null ],
-    [ "wait", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#ae3fbef1f8f6c70201a7e26a724f85720", null ],
-    [ "waitAll", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#aa0436576a81f3e1010fc2269b9e8a5c3", null ]
+    [ "wait", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html#ae3fbef1f8f6c70201a7e26a724f85720", null ]
 ];
