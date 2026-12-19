@@ -27,5 +27,6 @@ var classamrex_1_1MLABecLapDriftT =
     [ "setDriftRelaxation", "classamrex_1_1MLABecLapDriftT.html#a61e4a6958a453406739671d512e892a0", null ],
     [ "setScalars", "classamrex_1_1MLABecLapDriftT.html#a64f3d5de8fc3ced3efa2e068f828210e", null ],
     [ "supportsAlgMG", "classamrex_1_1MLABecLapDriftT.html#aba641769604095f8708f788edb730ed8", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLABecLapDriftT.html#a84de0c1d6682003f0077f760522837f8", null ],
     [ "update", "classamrex_1_1MLABecLapDriftT.html#a1838b7d8979560be83d2aebf86c8107f", null ]
 ];

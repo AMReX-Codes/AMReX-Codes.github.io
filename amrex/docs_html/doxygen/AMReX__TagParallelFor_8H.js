@@ -5,6 +5,7 @@ var AMReX__TagParallelFor_8H =
     [ "amrex::Array4MaskCopyTag&lt; T0, T1 &gt;", "structamrex_1_1Array4MaskCopyTag.html", "structamrex_1_1Array4MaskCopyTag" ],
     [ "amrex::Array4Tag&lt; T &gt;", "structamrex_1_1Array4Tag.html", "structamrex_1_1Array4Tag" ],
     [ "amrex::Array4BoxTag&lt; T &gt;", "structamrex_1_1Array4BoxTag.html", "structamrex_1_1Array4BoxTag" ],
+    [ "amrex::LocalIndexBoxTag", "structamrex_1_1LocalIndexBoxTag.html", "structamrex_1_1LocalIndexBoxTag" ],
     [ "amrex::Array4BoxValTag&lt; T &gt;", "structamrex_1_1Array4BoxValTag.html", "structamrex_1_1Array4BoxValTag" ],
     [ "amrex::Array4BoxOrientationTag&lt; T &gt;", "structamrex_1_1Array4BoxOrientationTag.html", "structamrex_1_1Array4BoxOrientationTag" ],
     [ "amrex::Array4BoxOffsetTag&lt; T &gt;", "structamrex_1_1Array4BoxOffsetTag.html", "structamrex_1_1Array4BoxOffsetTag" ],

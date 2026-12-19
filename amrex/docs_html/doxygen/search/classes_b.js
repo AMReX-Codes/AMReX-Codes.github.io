@@ -21,11 +21,12 @@ var searchData=
   ['linear_18',['Linear',['../structamrex_1_1ParticleInterpolator_1_1Linear.html',1,'amrex::ParticleInterpolator']]],
   ['linedistfcnelement2d_19',['LineDistFcnElement2d',['../classamrex_1_1LineDistFcnElement2d.html',1,'amrex']]],
   ['linopenumtype_20',['LinOpEnumType',['../structamrex_1_1LinOpEnumType.html',1,'amrex']]],
-  ['localr2c_21',['LocalR2C',['../classamrex_1_1FFT_1_1LocalR2C.html',1,'amrex::FFT']]],
-  ['location_22',['Location',['../classamrex_1_1MLCellLinOpT.html',1,'amrex']]],
-  ['logicaland_23',['LogicalAnd',['../structamrex_1_1LogicalAnd.html',1,'amrex']]],
-  ['logicalor_24',['LogicalOr',['../structamrex_1_1LogicalOr.html',1,'amrex']]],
-  ['lookuptable_25',['LookUpTable',['../structamrex_1_1MC_1_1LookUpTable.html',1,'amrex::MC']]],
-  ['lpinfo_26',['LPInfo',['../structamrex_1_1LPInfo.html',1,'amrex']]],
-  ['lusolver_27',['LUSolver',['../classamrex_1_1LUSolver.html',1,'amrex']]]
+  ['localindexboxtag_21',['LocalIndexBoxTag',['../structamrex_1_1LocalIndexBoxTag.html',1,'amrex']]],
+  ['localr2c_22',['LocalR2C',['../classamrex_1_1FFT_1_1LocalR2C.html',1,'amrex::FFT']]],
+  ['location_23',['Location',['../classamrex_1_1MLCellLinOpT.html',1,'amrex']]],
+  ['logicaland_24',['LogicalAnd',['../structamrex_1_1LogicalAnd.html',1,'amrex']]],
+  ['logicalor_25',['LogicalOr',['../structamrex_1_1LogicalOr.html',1,'amrex']]],
+  ['lookuptable_26',['LookUpTable',['../structamrex_1_1MC_1_1LookUpTable.html',1,'amrex::MC']]],
+  ['lpinfo_27',['LPInfo',['../structamrex_1_1LPInfo.html',1,'amrex']]],
+  ['lusolver_28',['LUSolver',['../classamrex_1_1LUSolver.html',1,'amrex']]]
 ];

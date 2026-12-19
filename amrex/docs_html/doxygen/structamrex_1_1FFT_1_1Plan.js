@@ -8,7 +8,6 @@ var structamrex_1_1FFT_1_1Plan =
     [ "compute_r2r", "structamrex_1_1FFT_1_1Plan.html#ac01681d91fc3c3b78d3b0bc83f728422", null ],
     [ "destroy", "structamrex_1_1FFT_1_1Plan.html#a40a75d3378402a322324040d4e87d1cd", null ],
     [ "destroy_vendor_plan", "structamrex_1_1FFT_1_1Plan.html#a791bb445961d41e01bb43afa0bd07b3c", null ],
-    [ "free_scratch_space", "structamrex_1_1FFT_1_1Plan.html#a77c84431716c58741f7938208b075136", null ],
     [ "get_r2r_kind", "structamrex_1_1FFT_1_1Plan.html#a7a5c175b18e78fc83a2d368e2c26ec4a", null ],
     [ "init_c2c", "structamrex_1_1FFT_1_1Plan.html#a8c64b0f08eb79211679f77405ba4ea11", null ],
     [ "init_r2c", "structamrex_1_1FFT_1_1Plan.html#abe19d02c67eb2b462364cbc41c067295", null ],

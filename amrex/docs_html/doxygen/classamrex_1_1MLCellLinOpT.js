@@ -37,6 +37,7 @@ var classamrex_1_1MLCellLinOpT =
     [ "endPrecondBC", "classamrex_1_1MLCellLinOpT.html#a3edbe84b38cdfad3b9de1710151ba787", null ],
     [ "Fapply", "classamrex_1_1MLCellLinOpT.html#a3841e981caa197033fcd74eee93f0daf", null ],
     [ "FFlux", "classamrex_1_1MLCellLinOpT.html#afe5923a535c1b1f50aaf4e04cc5dc589", null ],
+    [ "FFluxReg", "classamrex_1_1MLCellLinOpT.html#a736734c29631377e21cf96fcfcd2195f", null ],
     [ "fixSolvabilityByOffset", "classamrex_1_1MLCellLinOpT.html#ac44f404584644c6cb3f7548de48206d0", null ],
     [ "Fsmooth", "classamrex_1_1MLCellLinOpT.html#a07fa09c5665782a39755f32fccdb7ec6", null ],
     [ "getSolvabilityOffset", "classamrex_1_1MLCellLinOpT.html#a08e68e2870cd7367dd09d2ef777261b3", null ],

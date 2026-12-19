@@ -1,7 +1,7 @@
 var searchData=
 [
   ['tag_0',['tag',['../structamrex_1_1FBData.html#af44e5964682abeb59937bec1038cdc9e',1,'amrex::FBData::tag'],['../structamrex_1_1PCData.html#a3d9d2fe62bbf3d6d228fb14bbe04eb34',1,'amrex::PCData::tag']]],
-  ['tags_1',['tags',['../structamrex_1_1MFInfo.html#ad0f86517b8114fbc3cfd3c5ef532a592',1,'amrex::MFInfo']]],
+  ['tags_1',['tags',['../structamrex_1_1MFInfo.html#ad0f86517b8114fbc3cfd3c5ef532a592',1,'amrex::MFInfo::tags'],['../structamrex_1_1MLNodeLinOpT_1_1BCTagCache.html#ad28e43dd2cb1062fed6089af153c47b2',1,'amrex::MLNodeLinOpT::BCTagCache::tags']]],
   ['test10_2',['test10',['../structamrex_1_1MC_1_1LookUpTable.html#ae7308d4cc5aadd36a77d41269d1274e3',1,'amrex::MC::LookUpTable']]],
   ['test12_3',['test12',['../structamrex_1_1MC_1_1LookUpTable.html#ab701314633151542aef1adda6bb13263',1,'amrex::MC::LookUpTable']]],
   ['test13_4',['test13',['../structamrex_1_1MC_1_1LookUpTable.html#ac58e0777ade432a75d7e61e3efcd7ad0',1,'amrex::MC::LookUpTable']]],

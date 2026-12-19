@@ -1,6 +1,5 @@
 var classamrex_1_1MLTerrainPoisson =
 [
-    [ "BCTag", "structamrex_1_1MLTerrainPoisson_1_1BCTag.html", "structamrex_1_1MLTerrainPoisson_1_1BCTag" ],
     [ "BCMode", "classamrex_1_1MLTerrainPoisson.html#aba2b7f61eb253124dd69d44149cf4413", null ],
     [ "FAB", "classamrex_1_1MLTerrainPoisson.html#a237803d3967875031626c894195c5c0d", null ],
     [ "Location", "classamrex_1_1MLTerrainPoisson.html#ade17f920a41ac4ed032cd0fa86f2a348", null ],
@@ -42,6 +41,7 @@ var classamrex_1_1MLTerrainPoisson =
     [ "setDirichletNodesToZero", "classamrex_1_1MLTerrainPoisson.html#a8c0eae1a0ac6270a179f683b7115d566", null ],
     [ "setZPhys", "classamrex_1_1MLTerrainPoisson.html#ad09255ffea23bab1ba130b819560fdcf", null ],
     [ "setZSplitSolver", "classamrex_1_1MLTerrainPoisson.html#a646b805564e152ace2217fa25a7f1133", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLTerrainPoisson.html#a9e6186801d9a7df6a31f8a8504594d92", null ],
     [ "update", "classamrex_1_1MLTerrainPoisson.html#a3ca2750c20509a463f234a7ac9e296d3", null ],
     [ "updateCoefs", "classamrex_1_1MLTerrainPoisson.html#a4ccc6cf274008c5adf31ebae9308719e", null ]
 ];

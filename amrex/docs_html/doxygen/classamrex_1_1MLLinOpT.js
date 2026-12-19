@@ -134,6 +134,7 @@ var classamrex_1_1MLLinOpT =
     [ "supportsAlgMG", "classamrex_1_1MLLinOpT.html#ae23270778f6604a060a4fad1d721b732", null ],
     [ "supportsAnisotropicCoarsening", "classamrex_1_1MLLinOpT.html#a92c9246dd8cea04698e1eb1697dafae9", null ],
     [ "supportsMixedPrecision", "classamrex_1_1MLLinOpT.html#a457ffb2d2ab0ca6c88c669b6e8a0daf9", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLLinOpT.html#a2747ec21ce089040a5a7426f0a8bdad7", null ],
     [ "unapplyMetricTerm", "classamrex_1_1MLLinOpT.html#a55af37784969019a67063273bb110fa9", null ],
     [ "unimposeNeumannBC", "classamrex_1_1MLLinOpT.html#a7638192652cefcbec614ead71a810ffc", null ],
     [ "update", "classamrex_1_1MLLinOpT.html#a81443deada65588ba7a71e191def4aa0", null ],

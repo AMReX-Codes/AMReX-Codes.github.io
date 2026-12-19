@@ -42,6 +42,7 @@ var classamrex_1_1MLCurlCurl =
     [ "smooth", "classamrex_1_1MLCurlCurl.html#a4c0286475c0d056c08e892becaa4cf47", null ],
     [ "smooth4", "classamrex_1_1MLCurlCurl.html#a7b8448ec4cebb216a725c03e0bb37bee", null ],
     [ "solutionResidual", "classamrex_1_1MLCurlCurl.html#a68c7fc765c4f93349326b9a7cd3d038e", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLCurlCurl.html#a3d687c91059256adf68b6c8488e181a6", null ],
     [ "update", "classamrex_1_1MLCurlCurl.html#a348b93fae0250369d6129dbc8703c93e", null ],
     [ "xdoty", "classamrex_1_1MLCurlCurl.html#aafe03e36ef3a7d8c99466b3762358794", null ]
 ];

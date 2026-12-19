@@ -1867,8 +1867,8 @@ the GPU streams when the scope is exited, unless the enclosing code is
 already inside a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code>.  This is convenient for functions
 that want to skip the implicit synchronizations internally but return with
 all their GPU work completed.  For example, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">solve</span></code> uses it
-together with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SingleStreamRegion</span></code> when
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span></code> has been called.</p>
+together with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> (described below) by default
+for AMReX’s own linear operators (see <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span></code>).</p>
 <p>Inside a no-sync region, all GPU work should be launched on a single stream
 (e.g., by also using <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SingleStreamRegion</span></code>) unless the ordering
 between streams is managed explicitly.  Temporary <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>s and
@@ -1897,11 +1897,11 @@ concurrency of multiple streams.  Inside it, every <code class="code highlight c
 streams on the GPU instead of synchronizing the host: before the loop, the
 streams it uses wait for the work already queued on the current stream
 (stream 0, or the stream of an enclosing <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> iteration), and after
-the loop, that stream waits for all of them and is current again (with
-SYCL, the host synchronizes instead).  Work queued after the loop is
-therefore ordered after the whole loop, and the host waits only where it
-reads results or synchronizes explicitly.  An <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop inside an
-iteration of another <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop is not supported.</p>
+the loop, that stream waits for all of them and is current again.  Work
+queued after the loop is therefore ordered after the whole loop, and the
+host waits only where it reads results or synchronizes explicitly.  An
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop inside an iteration of another <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop is not
+supported.</p>
 <p>Inside the region, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">streamSynchronize</span><span class="p">()</span></code> on the current stream
 waits for all the GPU work that AMReX queued before it in the program,
 whatever the number of streams.  Only the iterations of one loop have no
@@ -1929,8 +1929,8 @@ inside the region should come from <code class="code highlight cpp c++ docutils 
 with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">freeAsync</span></code> (e.g., through an <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Elixir</span></code>).  Such memory
 is released once the GPU work queued before the free has completed.
 Outside the region, a stream with more than 100 pending frees makes the
-host wait for it; inside the region (with CUDA and HIP), the pending frees
-are instead released when an event recorded after their work has completed.
+host wait for it; inside the region, the pending frees are instead
+released when an event recorded after their work has completed.
 The host then waits only if more than 16 such groups of frees are still
 pending on one stream, which keeps the memory they hold bounded.</p>
 <p>Async output (<code class="docutils literal notranslate"><span class="pre">amrex.async_out=1</span></code>, see <a class="reference internal" href="IO.html#sec-io-async"><span class="std std-ref">Async Output</span></a>) started inside

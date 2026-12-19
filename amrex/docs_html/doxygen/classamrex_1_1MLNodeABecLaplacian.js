@@ -29,5 +29,6 @@ var classamrex_1_1MLNodeABecLaplacian =
     [ "setBCoeffs", "classamrex_1_1MLNodeABecLaplacian.html#a7c38bc186861725f433fa6a10b05604f", null ],
     [ "setScalars", "classamrex_1_1MLNodeABecLaplacian.html#aa2615f55a027cc9678c8fad74fd8f7ff", null ],
     [ "smoothNeedsNodalSync", "classamrex_1_1MLNodeABecLaplacian.html#a6b507800eb09f2ac38ef23a5248bd640", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLNodeABecLaplacian.html#affe8a56eb1390598d16af1b21b840097", null ],
     [ "update", "classamrex_1_1MLNodeABecLaplacian.html#a7d4de7a03f5dcdc4c52c4451afb04737", null ]
 ];

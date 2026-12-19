@@ -16,7 +16,7 @@ var searchData=
   ['loadbalance_5flevel0_5fint_13',['loadbalance_level0_int',['../classamrex_1_1Amr.html#a4c3e758e6025e4cf4f975f445d1eb6f3',1,'amrex::Amr']]],
   ['loadbalance_5fmax_5ffac_14',['loadbalance_max_fac',['../classamrex_1_1Amr.html#ada948dc3a7c2301b9aab5f9b9f65507f',1,'amrex::Amr']]],
   ['loadbalance_5fwith_5fworkestimates_15',['loadbalance_with_workestimates',['../classamrex_1_1Amr.html#a6019d262d557fc37c9706c05a6cc5794',1,'amrex::Amr']]],
-  ['local_5findex_16',['local_index',['../structamrex_1_1MLTerrainPoisson_1_1BCTag.html#af25b5133197e7fc1f9317ce4b59afa4a',1,'amrex::MLTerrainPoisson::BCTag']]],
+  ['local_5findex_16',['local_index',['../structamrex_1_1LocalIndexBoxTag.html#ac0f266c2d7289fbc6e3e42504d596a6e',1,'amrex::LocalIndexBoxTag']]],
   ['local_5findex_5fmap_17',['local_index_map',['../classamrex_1_1MFIter.html#a8a8cdb1fbae0dace9fcc0dc622c3409d',1,'amrex::MFIter']]],
   ['local_5fneighbor_5fsizes_18',['local_neighbor_sizes',['../classamrex_1_1NeighborParticleContainer__impl.html#aaa1580e6ced9fe8ee3a1e923a3aad265',1,'amrex::NeighborParticleContainer_impl']]],
   ['local_5fneighbors_19',['local_neighbors',['../classamrex_1_1NeighborParticleContainer__impl.html#ac03085d96db5483dbf5f25a3ea0986ea',1,'amrex::NeighborParticleContainer_impl']]],

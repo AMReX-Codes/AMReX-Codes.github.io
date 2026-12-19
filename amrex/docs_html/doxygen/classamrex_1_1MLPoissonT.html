@@ -166,6 +166,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a46fe8bdcadd6679f29d19971eeb19242" id="r_a46fe8bdcadd6679f29d19971eeb19242"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46fe8bdcadd6679f29d19971eeb19242">prepareForSolve</a> () final</td></tr>
 <tr class="memdesc:a46fe8bdcadd6679f29d19971eeb19242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare coefficients and singularity flags before entering <a class="el" href="group__amrex__solver__mlmg.html#gada4ae08b8beef042861f862f7b17d5a1">MLMG</a>.  <br /></td></tr>
 <tr class="memitem:a0615fb08b2eb07ea963a89e107fe56e9" id="r_a0615fb08b2eb07ea963a89e107fe56e9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0615fb08b2eb07ea963a89e107fe56e9">supportsMixedPrecision</a> () const override</td></tr>
+<tr class="memitem:af24bd797e64a963da9bc64d52093b694" id="r_af24bd797e64a963da9bc64d52093b694"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af24bd797e64a963da9bc64d52093b694">supportsNoGpuSync</a> () const override</td></tr>
+<tr class="memdesc:af24bd797e64a963da9bc64d52093b694"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>).  <br /></td></tr>
 <tr class="memitem:a908ed94e88ef21f70373a16c1665229d" id="r_a908ed94e88ef21f70373a16c1665229d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a908ed94e88ef21f70373a16c1665229d">isSingular</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev) const final</td></tr>
 <tr class="memdesc:a908ed94e88ef21f70373a16c1665229d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the operator is singular on AMR level <code class="param">amrlev</code>.  <br /></td></tr>
 <tr class="memitem:a3e11b6d8928e597b0146fcccfa45fd05" id="r_a3e11b6d8928e597b0146fcccfa45fd05"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e11b6d8928e597b0146fcccfa45fd05">isBottomSingular</a> () const final</td></tr>
@@ -178,6 +180,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af9232adb87973674d3243a2e01a10155"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a smoothing sweep on (<code class="param">amrlev</code>,<code class="param">mglev</code>). <code class="param">redblack</code> selects the red (0) or black (1) half of the grid.  <br /></td></tr>
 <tr class="memitem:aeaa94cc1348075ef9ad4e9025e7e8e9e" id="r_aeaa94cc1348075ef9ad4e9025e7e8e9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaa94cc1348075ef9ad4e9025e7e8e9e">FFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> &amp;mfi, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="#a7669bc7ef521da4a7dc238fbb2f45813">FAB</a> *, 3 &gt; &amp;flux, const <a class="el" href="#a7669bc7ef521da4a7dc238fbb2f45813">FAB</a> &amp;sol, <a class="el" href="#aee09d92cf1cb6a1f95ccadead11ccac4">Location</a> loc, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> face_only=0) const final</td></tr>
 <tr class="memdesc:aeaa94cc1348075ef9ad4e9025e7e8e9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute per-face fluxes from <code class="param">sol</code> on the tilebox described by <code class="param">mfi</code> and write them to <code class="param">flux</code> with location <code class="param">loc</code>.  <br /></td></tr>
+<tr class="memitem:a850e26eb20ae726647f07d06311bd04b" id="r_a850e26eb20ae726647f07d06311bd04b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a850e26eb20ae726647f07d06311bd04b">FFluxReg</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> crse_amrlev, const MF &amp;crse_sol, const MF &amp;fine_sol) const final</td></tr>
+<tr class="memdesc:a850e26eb20ae726647f07d06311bd04b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the coarse/fine boundary fluxes to the flux register in one pass per level.  <br /></td></tr>
 <tr class="memitem:a557eb6e2ad1b92790b50e1781835b692" id="r_a557eb6e2ad1b92790b50e1781835b692"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a557eb6e2ad1b92790b50e1781835b692">normalize</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, MF &amp;mf) const final</td></tr>
 <tr class="memdesc:a557eb6e2ad1b92790b50e1781835b692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divide <code class="param">mf</code> by the diagonal of the operator (used by CG-family bottom solvers).  <br /></td></tr>
 <tr class="memitem:ab2de7ccf4ff7b1a71d80807c35edc388" id="r_ab2de7ccf4ff7b1a71d80807c35edc388"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a0a273ffe9d2206819c602129db225071">RT</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2de7ccf4ff7b1a71d80807c35edc388">getAScalar</a> () const final</td></tr>
@@ -1165,6 +1169,46 @@ template&lt;typename MF&gt; </div>
 
 </div>
 </div>
+<a id="a850e26eb20ae726647f07d06311bd04b" name="a850e26eb20ae726647f07d06311bd04b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a850e26eb20ae726647f07d06311bd04b">&#9670;&#160;</a></span>FFluxReg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1MLPoissonT.html">amrex::MLPoissonT</a>&lt; MF &gt;::FFluxReg </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>crse_amrlev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MF &amp;</td>          <td class="paramname"><span class="paramname"><em>crse_sol</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MF &amp;</td>          <td class="paramname"><span class="paramname"><em>fine_sol</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add the coarse/fine boundary fluxes to the flux register in one pass per level. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLCellLinOpT.html#a736734c29631377e21cf96fcfcd2195f">amrex::MLCellLinOpT&lt; MF &gt;</a>.</p>
+
+</div>
+</div>
 <a id="af9232adb87973674d3243a2e01a10155" name="af9232adb87973674d3243a2e01a10155"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af9232adb87973674d3243a2e01a10155">&#9670;&#160;</a></span>Fsmooth()</h2>
 
@@ -1655,6 +1699,38 @@ template&lt;typename MF&gt; </div>
 <p>Mixed precision: true only for the exact operator types that build a single precision copy of themselves, not for classes derived from them. </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a457ffb2d2ab0ca6c88c669b6e8a0daf9">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
+
+</div>
+</div>
+<a id="af24bd797e64a963da9bc64d52093b694" name="af24bd797e64a963da9bc64d52093b694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af24bd797e64a963da9bc64d52093b694">&#9670;&#160;</a></span>supportsNoGpuSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classamrex_1_1MLPoissonT.html">amrex::MLPoissonT</a>&lt; MF &gt;::supportsNoGpuSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>). </p>
+<p>There, <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> loops do not make the host wait for the GPU. An operator that reads GPU results on the host, or hands GPU data to another stream, a library or MPI, must call <a class="el" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> first. Temporaries it creates and destroys inside solve() must come from <a class="el" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena()</a> or be freed with <a class="el" href="namespaceamrex_1_1Gpu.html#a2e573a00e2c0d0bff8097bd9f3dd422e">Gpu::freeAsync</a> (e.g., an <a class="el" href="classamrex_1_1Elixir.html">Elixir</a>). <a class="el" href="classamrex_1_1AMReX.html" title="Runtime context stored for each active amrex::Initialize() call.">AMReX</a>'s operators return true for their own class only; a derived class returns true by overriding this function. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a2747ec21ce089040a5a7426f0a8bdad7">amrex::MLLinOpT&lt; MF &gt;</a>.</p>
 
 </div>
 </div>

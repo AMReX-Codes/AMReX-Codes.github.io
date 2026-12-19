@@ -2346,14 +2346,14 @@ template&lt;typename MF&gt; </div>
 <p>Apply <a class="el" href="group__amrex__solver__mlmg.html#gada4ae08b8beef042861f862f7b17d5a1">MLMG</a> as a right-preconditioner with relaxed tolerances. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">a_sol</td><td>Destination (acts like the correction). </td></tr>
+    <tr><td class="paramname">a_sol</td><td>Destination (acts like the correction); set to zero first. </td></tr>
     <tr><td class="paramname">a_rhs</td><td>Source residual that should be smoothed. </td></tr>
     <tr><td class="paramname">a_tol_rel</td><td>Relative tolerance passed to the inner solve. </td></tr>
     <tr><td class="paramname">a_tol_abs</td><td>Absolute tolerance passed to the inner solve. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Residual norm reported by the inner V-cycle. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Residual norm if converged before the last cycle, otherwise zero (the residual after the last cycle is not computed). </dd></dl>
 
 </div>
 </div>
@@ -3218,10 +3218,10 @@ template&lt;typename MF&gt; </div>
 </div><div class="memdoc">
 
 <p>Control implicit GPU synchronization inside <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a>. </p>
-<p>When enabled, <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a> runs in a single-stream region without the implicit stream synchronizations normally performed by <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> and many amrex functions. The GPU streams are synchronized once when <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a> returns, unless the caller is already in a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>. This is off by default. Skipping the synchronizations helps small problems with few boxes, but running on a single stream can slow down solvers that launch many small per-box kernels (e.g., the nodal and EB solvers with many boxes per process). Try both settings for your problem.</p>
+<p>When enabled and the operator supports it (<a class="el" href="classamrex_1_1MLLinOpT.html#a2747ec21ce089040a5a7426f0a8bdad7">MLLinOp::supportsNoGpuSync()</a>, true for <a class="el" href="classamrex_1_1AMReX.html" title="Runtime context stored for each active amrex::Initialize() call.">AMReX</a>'s operators), <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a> runs in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a>: <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> loops still use multiple GPU streams, but the host does not wait for the GPU at the end of each loop. The GPU streams are synchronized once when <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a> returns, unless the caller is already in a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>. If the operator does not support it, an explicit setNoGpuSync(true) has no effect and the first <a class="el" href="#afa3e2aa5b90524633ea96626119fe9ab" title="Solve the multilevel system; optional checkpoint_file is for debugging only.">solve()</a> says so when verbose &gt;= 1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">do_not_sync</td><td>True skips the implicit syncs. Default is false. </td></tr>
+    <tr><td class="paramname">do_not_sync</td><td>True skips the implicit syncs. Default is true. </td></tr>
   </table>
   </dd>
 </dl>

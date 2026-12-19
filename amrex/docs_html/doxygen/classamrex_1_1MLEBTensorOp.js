@@ -37,6 +37,7 @@ var classamrex_1_1MLEBTensorOp =
     [ "setShearViscosity", "classamrex_1_1MLEBTensorOp.html#a5f0ab748bd6113cdf149b780c7ce9ee3", null ],
     [ "setShearViscosity", "classamrex_1_1MLEBTensorOp.html#a514d2b861724430a7a0d3182bbf26d06", null ],
     [ "smooth", "classamrex_1_1MLEBTensorOp.html#a7decf72c4af1c5afe244d518420b9881", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLEBTensorOp.html#afde3f9a828ff225525539888089b3f44", null ],
     [ "update", "classamrex_1_1MLEBTensorOp.html#aa4a38baa43b1454a82381cbb0b8ff253", null ],
     [ "m_eb_kappa", "classamrex_1_1MLEBTensorOp.html#aa52b74715e6fd800ad391684b5a2321b", null ],
     [ "m_has_eb_kappa", "classamrex_1_1MLEBTensorOp.html#aed368e6d9fa6a5cb5b193e4368d39cb7", null ],

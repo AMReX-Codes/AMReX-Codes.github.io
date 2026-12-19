@@ -160,6 +160,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aea991638ae9cea1583bd4101bb22d1d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if AMR level <code class="param">amrlev</code> is singular.  <br /></td></tr>
 <tr class="memitem:ac2ad630180b0745bdf96664c696731fa" id="r_ac2ad630180b0745bdf96664c696731fa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2ad630180b0745bdf96664c696731fa">isBottomSingular</a> () const final</td></tr>
 <tr class="memdesc:ac2ad630180b0745bdf96664c696731fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the bottom level is singular.  <br /></td></tr>
+<tr class="memitem:afde3f9a828ff225525539888089b3f44" id="r_afde3f9a828ff225525539888089b3f44"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afde3f9a828ff225525539888089b3f44">supportsNoGpuSync</a> () const override</td></tr>
+<tr class="memdesc:afde3f9a828ff225525539888089b3f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>).  <br /></td></tr>
 <tr class="memitem:a11ebb75b0246b6a3df2dbc44d2cdb2ab" id="r_a11ebb75b0246b6a3df2dbc44d2cdb2ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11ebb75b0246b6a3df2dbc44d2cdb2ab">apply</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;out, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;in, <a class="el" href="classamrex_1_1MLCellLinOpT.html">BCMode</a> bc_mode, <a class="el" href="classamrex_1_1MLCellLinOpT.html">StateMode</a> s_mode, const <a class="el" href="namespaceamrex.html#a4ce524fd38f695f35b98c7a51792bcd6">MLMGBndry</a> *bndry=nullptr) const final</td></tr>
 <tr class="memdesc:a11ebb75b0246b6a3df2dbc44d2cdb2ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the EB tensor operator at (<code class="param">amrlev</code>,<code class="param">mglev</code>).  <br /></td></tr>
 <tr class="memitem:ab48e48b1ed403abf6e7933fb59db6504" id="r_ab48e48b1ed403abf6e7933fb59db6504"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab48e48b1ed403abf6e7933fb59db6504">applyBC</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;in, <a class="el" href="classamrex_1_1MLCellLinOpT.html">BCMode</a> bc_mode, <a class="el" href="classamrex_1_1MLCellLinOpT.html">StateMode</a> s_mode, const <a class="el" href="namespaceamrex.html#a4ce524fd38f695f35b98c7a51792bcd6">MLMGBndry</a> *bndry=nullptr, bool skip_fillboundary=false) const final</td></tr>
@@ -245,6 +247,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5a16b7371654dbd8f60d24bd0ce5307a inherit pub_methods_classamrex_1_1MLEBABecLap"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a smoothing sweep on (<code class="param">amrlev</code>,<code class="param">mglev</code>). <code class="param">redblack</code> selects the red (0) or black (1) half of the grid.  <br /></td></tr>
 <tr class="memitem:a32352fb77e198447e7a2733fdc291b8e inherit pub_methods_classamrex_1_1MLEBABecLap" id="r_a32352fb77e198447e7a2733fdc291b8e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLEBABecLap.html#a32352fb77e198447e7a2733fdc291b8e">FFlux</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, const <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> &amp;mfi, const <a class="el" href="group__amrex__linear__containers.html#ga28e5ca0f9f7724d3307e5b3cbb8687dd">Array</a>&lt; <a class="el" href="classamrex_1_1FArrayBox.html">FArrayBox</a> *, 3 &gt; &amp;flux, const <a class="el" href="classamrex_1_1FArrayBox.html">FArrayBox</a> &amp;sol, <a class="el" href="classamrex_1_1MLCellABecLapT.html#a97dd28df6c3a612116bc4d4f95fb98fb">Location</a> loc, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> face_only=0) const final</td></tr>
 <tr class="memdesc:a32352fb77e198447e7a2733fdc291b8e inherit pub_methods_classamrex_1_1MLEBABecLap"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute EB-aware fluxes for <code class="param">sol</code> on the tilebox described by <code class="param">mfi</code>, storing to <code class="param">flux</code> at <code class="param">loc</code> (respecting <code class="param">face_only</code>).  <br /></td></tr>
+<tr class="memitem:a7921021ce4eb4bfdd97b514f819e0aef inherit pub_methods_classamrex_1_1MLEBABecLap" id="r_a7921021ce4eb4bfdd97b514f819e0aef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLEBABecLap.html#a7921021ce4eb4bfdd97b514f819e0aef">FFluxReg</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> crse_amrlev, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;crse_sol, const <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;fine_sol) const final</td></tr>
+<tr class="memdesc:a7921021ce4eb4bfdd97b514f819e0aef inherit pub_methods_classamrex_1_1MLEBABecLap"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the coarse/fine boundary fluxes to the flux register in one pass per level.  <br /></td></tr>
 <tr class="memitem:a46a2ca99991a5f651d7a44004618ddaf inherit pub_methods_classamrex_1_1MLEBABecLap" id="r_a46a2ca99991a5f651d7a44004618ddaf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLEBABecLap.html#a46a2ca99991a5f651d7a44004618ddaf">normalize</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> amrlev, <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> &amp;mf) const final</td></tr>
 <tr class="memdesc:a46a2ca99991a5f651d7a44004618ddaf inherit pub_methods_classamrex_1_1MLEBABecLap"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divide <code class="param">mf</code> by the diagonal of the operator (used by CG-family bottom solvers).  <br /></td></tr>
 <tr class="memitem:aaf57770551b1bc15d4ebfa8847c34b07 inherit pub_methods_classamrex_1_1MLEBABecLap" id="r_aaf57770551b1bc15d4ebfa8847c34b07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLEBABecLap.html#aaf57770551b1bc15d4ebfa8847c34b07">getAScalar</a> () const final</td></tr>
@@ -1937,6 +1941,36 @@ Additional Inherited Members</h2></td></tr>
 <p>Smooth with the scalar smoother of <a class="el" href="classamrex_1_1MLEBABecLap.html" title="Embedded-boundary ABec Laplacian (alpha a - beta div(b grad phi)).">MLEBABecLap</a>, which only needs the face ghost cells, so the corner and edge fill is skipped. </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLCellLinOpT.html#a133ab3dba06ba405a2fae618f377e170">amrex::MLCellLinOpT&lt; MultiFab &gt;</a>.</p>
+
+</div>
+</div>
+<a id="afde3f9a828ff225525539888089b3f44" name="afde3f9a828ff225525539888089b3f44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afde3f9a828ff225525539888089b3f44">&#9670;&#160;</a></span>supportsNoGpuSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLEBTensorOp::supportsNoGpuSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>). </p>
+<p>There, <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> loops do not make the host wait for the GPU. An operator that reads GPU results on the host, or hands GPU data to another stream, a library or MPI, must call <a class="el" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> first. Temporaries it creates and destroys inside solve() must come from <a class="el" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena()</a> or be freed with <a class="el" href="namespaceamrex_1_1Gpu.html#a2e573a00e2c0d0bff8097bd9f3dd422e">Gpu::freeAsync</a> (e.g., an <a class="el" href="classamrex_1_1Elixir.html">Elixir</a>). <a class="el" href="classamrex_1_1AMReX.html" title="Runtime context stored for each active amrex::Initialize() call.">AMReX</a>'s operators return true for their own class only; a derived class returns true by overriding this function. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLEBABecLap.html#a454559a27d04a58e7e9439e633f46129">amrex::MLEBABecLap</a>.</p>
 
 </div>
 </div>

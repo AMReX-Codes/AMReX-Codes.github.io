@@ -176,12 +176,14 @@ requires (<a class="el" href="structamrex_1_1IsCallableR.html">IsCallableR</a>&l
 <tr class="memdesc:a809608553788df59e22ce9620120f28d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell size used to pick the directions to coarsen when <a class="el" href="#a7f8049e55c97560d5323ae1bec3034c8" title="True if the operator supports MG levels coarsened in any subset of directions. Then MLMG coarsens str...">supportsAnisotropicCoarsening()</a> is true. A direction with weaker coupling counts as having longer cells.  <br /></td></tr>
 <tr class="memitem:a7b71a25d4e537365f335881e99207bd7" id="r_a7b71a25d4e537365f335881e99207bd7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b71a25d4e537365f335881e99207bd7">supportsAlgMG</a> () const override</td></tr>
 <tr class="memdesc:a7b71a25d4e537365f335881e99207bd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if makeAlgMG is implemented for this operator.  <br /></td></tr>
-<tr class="memitem:af062e1d05cad99dc9b94831874fb5813" id="r_af062e1d05cad99dc9b94831874fb5813"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af062e1d05cad99dc9b94831874fb5813">fillAlgMatrix</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> const &amp;mfi, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> const &gt; const &amp;gid, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> const &gt; const &amp;lid, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> *ncols, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> *cols, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> *mat) const override</td></tr>
-<tr class="memdesc:af062e1d05cad99dc9b94831874fb5813"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the matrix rows of one box for the algebraic solver.  <br /></td></tr>
+<tr class="memitem:a1660eff58c3c845a187ec0fa9656db71" id="r_a1660eff58c3c845a187ec0fa9656db71"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1660eff58c3c845a187ec0fa9656db71">supportsNoGpuSync</a> () const override</td></tr>
+<tr class="memdesc:a1660eff58c3c845a187ec0fa9656db71"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>).  <br /></td></tr>
+<tr class="memitem:abdd3ef787a8c32e9996f012e190c0070" id="r_abdd3ef787a8c32e9996f012e190c0070"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdd3ef787a8c32e9996f012e190c0070">fillAlgMatrix</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> const &amp;mfi, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> const &gt; const &amp;gid, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> const &gt; const &amp;lid, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> *ncols, <a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> *cols, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> *mat) const override</td></tr>
+<tr class="memdesc:abdd3ef787a8c32e9996f012e190c0070"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the matrix rows of one box for the algebraic solver.  <br /></td></tr>
 <tr class="memitem:a2231f9367266d1c910966d3e406766ed" id="r_a2231f9367266d1c910966d3e406766ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2231f9367266d1c910966d3e406766ed">fillRHS</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> const &amp;mfi, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> const &gt; const &amp;lid, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> *rhs, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> const &gt; const &amp;bfab) const override</td></tr>
 <tr class="memdesc:a2231f9367266d1c910966d3e406766ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the right-hand side of the rows of one box on MG level <code class="param">mglev</code>.  <br /></td></tr>
-<tr class="memitem:a980a25b9e532140a5dc4ee279855e609" id="r_a980a25b9e532140a5dc4ee279855e609"><td class="memTemplParams" colspan="2">template&lt;typename AlgInt, typename AlgGid&gt; </td></tr>
-<tr class="memitem:a980a25b9e532140a5dc4ee279855e609 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a980a25b9e532140a5dc4ee279855e609">fillMatrix_doit</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> const &amp;mfi, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; AlgGid const &gt; const &amp;gid, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> const &gt; const &amp;lid, AlgInt *ncols, AlgInt *cols, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> *mat) const</td></tr>
+<tr class="memitem:a6ce78d3581181463bd6039fc154d3830" id="r_a6ce78d3581181463bd6039fc154d3830"><td class="memTemplParams" colspan="2">template&lt;typename AlgInt, typename AlgGid&gt; </td></tr>
+<tr class="memitem:a6ce78d3581181463bd6039fc154d3830 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ce78d3581181463bd6039fc154d3830">fillMatrix_doit</a> (<a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> mglev, <a class="el" href="classamrex_1_1MFIter.html">MFIter</a> const &amp;mfi, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; AlgGid const &gt; const &amp;gid, <a class="el" href="group__amrex__fab__containers.html#gad92491d1925501cac1baab359e4ba023">Array4</a>&lt; <a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a> const &gt; const &amp;lid, AlgInt *ncols, AlgInt *cols, <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082">Real</a> *mat) const</td></tr>
 <tr class="memitem:afda0a0f1ebd7ae2e71370ed2e627d6f8" id="r_afda0a0f1ebd7ae2e71370ed2e627d6f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afda0a0f1ebd7ae2e71370ed2e627d6f8">postSolve</a> (<a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1MultiFab.html">MultiFab</a> * &gt; const &amp;sol) const override</td></tr>
 <tr class="memdesc:afda0a0f1ebd7ae2e71370ed2e627d6f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-process the solution hierarchy.  <br /></td></tr>
 <tr class="memitem:a7159e7311c48849b5ccd3accd297a32e" id="r_a7159e7311c48849b5ccd3accd297a32e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#a9303c93b47b7839de8ce552cb7cb21c4">BottomSolver</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7159e7311c48849b5ccd3accd297a32e">getDefaultBottomSolver</a> () const override</td></tr>
@@ -452,6 +454,7 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a2be81acd9cd4a6ff753e7a3c05b08cce inherit pro_attribs_classamrex_1_1MLNodeLinOpT" id="r_a2be81acd9cd4a6ff753e7a3c05b08cce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLNodeLinOpT.html#a2be81acd9cd4a6ff753e7a3c05b08cce">m_overset_dirichlet_mask</a></td></tr>
 <tr class="memitem:abb8bd8a666aaa91e2f5a34552387c7db inherit pro_attribs_classamrex_1_1MLNodeLinOpT" id="r_abb8bd8a666aaa91e2f5a34552387c7db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLNodeLinOpT.html#abb8bd8a666aaa91e2f5a34552387c7db">m_smooth_num_sweeps</a></td></tr>
 <tr class="memitem:a208a7aaedeb1545be44403261b652b56 inherit pro_attribs_classamrex_1_1MLNodeLinOpT" id="r_a208a7aaedeb1545be44403261b652b56"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLNodeLinOpT.html#a208a7aaedeb1545be44403261b652b56">m_in_solution_mode</a></td></tr>
+<tr class="memitem:a156a51d524ef3bcd721ecff08e183c4c inherit pro_attribs_classamrex_1_1MLNodeLinOpT" id="r_a156a51d524ef3bcd721ecff08e183c4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; BCTagCache &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLNodeLinOpT.html#a156a51d524ef3bcd721ecff08e183c4c">m_bc_tags</a></td></tr>
 <tr class="inherit_header pro_attribs_classamrex_1_1MLLinOpT"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classamrex_1_1MLLinOpT')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classamrex_1_1MLLinOpT.html">amrex::MLLinOpT&lt; MultiFab &gt;</a></td></tr>
 <tr class="memitem:a3ce13a246f322ad246cf6217b26f174f inherit pro_attribs_classamrex_1_1MLLinOpT" id="r_a3ce13a246f322ad246cf6217b26f174f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLLinOpT.html#a3ce13a246f322ad246cf6217b26f174f">mg_box_min_width</a></td></tr>
 <tr class="memitem:a2c3fc7b84d860915b7aa6bb06417800f inherit pro_attribs_classamrex_1_1MLLinOpT" id="r_a2c3fc7b84d860915b7aa6bb06417800f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classamrex_1_1MLLinOpT.html#a2c3fc7b84d860915b7aa6bb06417800f">mg_domain_min_width</a></td></tr>
@@ -1011,8 +1014,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="af062e1d05cad99dc9b94831874fb5813" name="af062e1d05cad99dc9b94831874fb5813"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af062e1d05cad99dc9b94831874fb5813">&#9670;&#160;</a></span>fillAlgMatrix()</h2>
+<a id="abdd3ef787a8c32e9996f012e190c0070" name="abdd3ef787a8c32e9996f012e190c0070"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdd3ef787a8c32e9996f012e190c0070">&#9670;&#160;</a></span>fillAlgMatrix()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1021,7 +1024,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void amrex::MLEBNodeFDLaplacian::fillAlgMatrix </td>
+          <td class="memname"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> amrex::MLEBNodeFDLaplacian::fillAlgMatrix </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
         </tr>
@@ -1064,14 +1067,14 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Fill the matrix rows of one box for the algebraic solver. </p>
-<p><a class="el" href="structamrex_1_1Same.html">Same</a> packed layout as the <a class="el" href="classamrex_1_1Hypre.html" title="Lightweight base class shared by HYPRE-backed linear solvers, HypreABecLap, HypreABecLap2,...">Hypre</a> version: ncols[lid] entries per row, diagonal first, neighbors without a row dropped. The MG level is on AMR level 0. Global row ids are numeric_limits&lt;Long&gt;::max() and local ids negative where there is no row. </p>
+<p><a class="el" href="structamrex_1_1Same.html">Same</a> packed layout as the <a class="el" href="classamrex_1_1Hypre.html" title="Lightweight base class shared by HYPRE-backed linear solvers, HypreABecLap, HypreABecLap2,...">Hypre</a> version: ncols[lid] entries per row, diagonal first, neighbors without a row dropped. The MG level is on AMR level 0. Global row ids are numeric_limits&lt;Long&gt;::max() and local ids negative where there is no row. Returns the number of entries. </p>
 
-<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a58ba4fa70cb3bb0da837c895f9932449">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLNodeLinOpT.html#a5290f01782a18085dd50d520a8d7649a">amrex::MLNodeLinOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>
-<a id="a980a25b9e532140a5dc4ee279855e609" name="a980a25b9e532140a5dc4ee279855e609"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a980a25b9e532140a5dc4ee279855e609">&#9670;&#160;</a></span>fillMatrix_doit()</h2>
+<a id="a6ce78d3581181463bd6039fc154d3830" name="a6ce78d3581181463bd6039fc154d3830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ce78d3581181463bd6039fc154d3830">&#9670;&#160;</a></span>fillMatrix_doit()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1079,7 +1082,7 @@ Additional Inherited Members</h2></td></tr>
 template&lt;typename AlgInt, typename AlgGid&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">void amrex::MLEBNodeFDLaplacian::fillMatrix_doit </td>
+          <td class="memname"><a class="el" href="group__amrex__arithmetic__types.html#gad7eaa2cf8545bf00c83aafc1955036d8">Long</a> amrex::MLEBNodeFDLaplacian::fillMatrix_doit </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespaceamrex.html#ad2e8127753e9be0ebf531435c6511937">int</a></td>          <td class="paramname"><span class="paramname"><em>mglev</em></span>, </td>
         </tr>
@@ -1947,6 +1950,36 @@ requires (<a class="el" href="structamrex_1_1IsCallableR.html">IsCallableR</a>&l
 <p>The MG levels of AMR level 0 are then built at the first solve, by <a class="el" href="classamrex_1_1MLLinOpT.html#aa84ed042f3adf668922e8f15ac56d0da">prepareMGHierarchy()</a> in prepareForSolve; see <a class="el" href="#a22447ab1358e9f468a501ba5cb9d099e" title="Build the MG levels of AMR level 0 below the finest one.">buildMGHierarchy()</a>. </p>
 
 <p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a92c9246dd8cea04698e1eb1697dafae9">amrex::MLLinOpT&lt; MultiFab &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a1660eff58c3c845a187ec0fa9656db71" name="a1660eff58c3c845a187ec0fa9656db71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1660eff58c3c845a187ec0fa9656db71">&#9670;&#160;</a></span>supportsNoGpuSync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool amrex::MLEBNodeFDLaplacian::supportsNoGpuSync </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if <a class="el" href="classamrex_1_1MLMGT.html#afa3e2aa5b90524633ea96626119fe9ab">MLMG::solve()</a> may run this operator in a <a class="el" href="structamrex_1_1Gpu_1_1StreamOrderedRegion.html">Gpu::StreamOrderedRegion</a> (see <a class="el" href="classamrex_1_1MLMGT.html#a087ba1aceb4d78b45c30aa9d4630f501">MLMG::setNoGpuSync()</a>). </p>
+<p>There, <a class="el" href="classamrex_1_1MFIter.html" title="Iterator for looping ever tiles and boxes of amrex::FabArray based containers.">MFIter</a> loops do not make the host wait for the GPU. An operator that reads GPU results on the host, or hands GPU data to another stream, a library or MPI, must call <a class="el" href="namespaceamrex_1_1Gpu.html#a67a618504ee5fb94bd65a5d393e344b4">Gpu::streamSynchronize()</a> first. Temporaries it creates and destroys inside solve() must come from <a class="el" href="group__amrex__memory.html#gad371ec91e94c5131b6002127a1008157">The_Async_Arena()</a> or be freed with <a class="el" href="namespaceamrex_1_1Gpu.html#a2e573a00e2c0d0bff8097bd9f3dd422e">Gpu::freeAsync</a> (e.g., an <a class="el" href="classamrex_1_1Elixir.html">Elixir</a>). <a class="el" href="classamrex_1_1AMReX.html" title="Runtime context stored for each active amrex::Initialize() call.">AMReX</a>'s operators return true for their own class only; a derived class returns true by overriding this function. </p>
+
+<p>Reimplemented from <a class="el" href="classamrex_1_1MLLinOpT.html#a2747ec21ce089040a5a7426f0a8bdad7">amrex::MLLinOpT&lt; MultiFab &gt;</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,6 @@
 var classamrex_1_1MLNodeLinOpT =
 [
+    [ "BCTagCache", "structamrex_1_1MLNodeLinOpT_1_1BCTagCache.html", "structamrex_1_1MLNodeLinOpT_1_1BCTagCache" ],
     [ "BCMode", "classamrex_1_1MLNodeLinOpT.html#a9011f738ec581ee091e6c45981a9f278", null ],
     [ "BCType", "classamrex_1_1MLNodeLinOpT.html#adbe3c1e253c7b87938f95b35985c45c5", null ],
     [ "CoarseningStrategy", "classamrex_1_1MLNodeLinOpT.html#aeac51259525d7be4b1548b4baf9cfaa5", null ],
@@ -22,7 +23,7 @@ var classamrex_1_1MLNodeLinOpT =
     [ "define", "classamrex_1_1MLNodeLinOpT.html#a7295821bbb6de8916c714a93c3aa83ab", null ],
     [ "dotProductPrecond", "classamrex_1_1MLNodeLinOpT.html#a93cf48b48642c3c179dfb6e1aa348369", null ],
     [ "Fapply", "classamrex_1_1MLNodeLinOpT.html#a606f4a3354618e6ceaaec2d96ae5bd3e", null ],
-    [ "fillAlgMatrix", "classamrex_1_1MLNodeLinOpT.html#a58ba4fa70cb3bb0da837c895f9932449", null ],
+    [ "fillAlgMatrix", "classamrex_1_1MLNodeLinOpT.html#a5290f01782a18085dd50d520a8d7649a", null ],
     [ "fillRHS", "classamrex_1_1MLNodeLinOpT.html#a0fb6f685d27be137ee71070be86d20db", null ],
     [ "fixSolvabilityByOffset", "classamrex_1_1MLNodeLinOpT.html#a1bc4e2f52b0eb684010dcb6c49029b58", null ],
     [ "fixUpResidualMask", "classamrex_1_1MLNodeLinOpT.html#a302f45cca10a680250294c0c69dbc8b3", null ],
@@ -53,6 +54,7 @@ var classamrex_1_1MLNodeLinOpT =
     [ "toRT", "classamrex_1_1MLNodeLinOpT.html#aa7ea162690aa3c122843225da133a5ff", null ],
     [ "xdoty", "classamrex_1_1MLNodeLinOpT.html#aef6fa86f795555793d75e539c28f0d32", null ],
     [ "HypreMLNodeLap", "classamrex_1_1MLNodeLinOpT.html#a0a409600efba772e851cf4ba761fe062", null ],
+    [ "m_bc_tags", "classamrex_1_1MLNodeLinOpT.html#a156a51d524ef3bcd721ecff08e183c4c", null ],
     [ "m_bottom_dot_mask", "classamrex_1_1MLNodeLinOpT.html#a4d7124efef9fa93f394f69613ad8f9a3", null ],
     [ "m_cc_fine_mask", "classamrex_1_1MLNodeLinOpT.html#ae3cb58eef9bd0dee898ab777f4619762", null ],
     [ "m_coarse_dot_mask", "classamrex_1_1MLNodeLinOpT.html#a15242c0f4eab2429615dd2d34c700c56", null ],

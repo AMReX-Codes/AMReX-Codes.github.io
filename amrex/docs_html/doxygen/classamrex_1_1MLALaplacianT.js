@@ -19,6 +19,7 @@ var classamrex_1_1MLALaplacianT =
     [ "Fapply", "classamrex_1_1MLALaplacianT.html#a7e7c474a3a2b509c38ec6f22eb810b23", null ],
     [ "Fapply_doit", "classamrex_1_1MLALaplacianT.html#a2797cd8ee601b0c50becdf4af7af483b", null ],
     [ "FFlux", "classamrex_1_1MLALaplacianT.html#a461e93f106164542455a34ddf9aa782a", null ],
+    [ "FFluxReg", "classamrex_1_1MLALaplacianT.html#aa3e449a3944a83e9977d6e2eb00ac6a4", null ],
     [ "Fsmooth", "classamrex_1_1MLALaplacianT.html#abcdd9ab9f087bf18744643b24d2e7471", null ],
     [ "getACoeffs", "classamrex_1_1MLALaplacianT.html#a6d9fb98f1c117abe5a2ba27437b3e081", null ],
     [ "getAScalar", "classamrex_1_1MLALaplacianT.html#a19a757a4a9de1abe19d066d87985c97b", null ],
@@ -37,5 +38,6 @@ var classamrex_1_1MLALaplacianT =
     [ "setACoeffs", "classamrex_1_1MLALaplacianT.html#aeb79fc965578886e2a266fc7404fd54e", null ],
     [ "setScalars", "classamrex_1_1MLALaplacianT.html#a41aaec43d94c9d9246f9f2a8219b0b33", null ],
     [ "supportsMixedPrecision", "classamrex_1_1MLALaplacianT.html#aa18ec4f03cace42492e49003128e0b7e", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLALaplacianT.html#ae842e268c2be338a4394d713cb8f9b6e", null ],
     [ "update", "classamrex_1_1MLALaplacianT.html#a47b92deed478d2df8e6a92070437a17c", null ]
 ];

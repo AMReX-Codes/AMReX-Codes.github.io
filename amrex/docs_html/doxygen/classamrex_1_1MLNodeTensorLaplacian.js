@@ -8,8 +8,8 @@ var classamrex_1_1MLNodeTensorLaplacian =
     [ "averageDownSolutionRHS", "classamrex_1_1MLNodeTensorLaplacian.html#ad850b403691ecac17689a7408af245b6", null ],
     [ "define", "classamrex_1_1MLNodeTensorLaplacian.html#a3965bbfda00c909c6f5b20ed97466876", null ],
     [ "Fapply", "classamrex_1_1MLNodeTensorLaplacian.html#a732fecdd892bfe194c84bab01af655b6", null ],
-    [ "fillAlgMatrix", "classamrex_1_1MLNodeTensorLaplacian.html#a523d383fbad0ac4e1eca9eff754a20b6", null ],
-    [ "fillMatrix_doit", "classamrex_1_1MLNodeTensorLaplacian.html#ad2b8a7da8e9a69ded6f4359d88c515fa", null ],
+    [ "fillAlgMatrix", "classamrex_1_1MLNodeTensorLaplacian.html#a128c3bd9ad781b3ac8eddcdc23545a8c", null ],
+    [ "fillMatrix_doit", "classamrex_1_1MLNodeTensorLaplacian.html#a78ac878cc959c2008063eda4c17d7063", null ],
     [ "fillRHS", "classamrex_1_1MLNodeTensorLaplacian.html#a4441aca1219f0a863c442cdfe7722210", null ],
     [ "fixUpResidualMask", "classamrex_1_1MLNodeTensorLaplacian.html#af00aee37c0b544681bc9883ccd96656d", null ],
     [ "Fsmooth", "classamrex_1_1MLNodeTensorLaplacian.html#aa734b354f866f78f860ae30f1ad9a2ad", null ],
@@ -27,6 +27,7 @@ var classamrex_1_1MLNodeTensorLaplacian =
     [ "smooth", "classamrex_1_1MLNodeTensorLaplacian.html#a5fa2c92269d6d8d952817b70896a9812", null ],
     [ "smoothNeedsNodalSync", "classamrex_1_1MLNodeTensorLaplacian.html#a78dba03452f64921da9d3a639676fb79", null ],
     [ "supportsAlgMG", "classamrex_1_1MLNodeTensorLaplacian.html#a07bb4dcae7ebff3d3de8f9baf6092f3f", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLNodeTensorLaplacian.html#a19681f2a0f65a7f0b469f65a7e99957f", null ],
     [ "update", "classamrex_1_1MLNodeTensorLaplacian.html#ae76d4207fd17375a0a21ceb9d5438856", null ],
     [ "nelems", "classamrex_1_1MLNodeTensorLaplacian.html#a0607bbf4e032f81bfd48d64cfca15cda", null ]
 ];

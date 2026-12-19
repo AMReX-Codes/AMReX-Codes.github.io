@@ -18,6 +18,7 @@ var classamrex_1_1MLPoissonT =
     [ "define", "classamrex_1_1MLPoissonT.html#af5f22af920dbd7b546cfac1567b784e8", null ],
     [ "Fapply", "classamrex_1_1MLPoissonT.html#a51fb5455fbb2f0940a4f4b99a03f1c44", null ],
     [ "FFlux", "classamrex_1_1MLPoissonT.html#aeaa94cc1348075ef9ad4e9025e7e8e9e", null ],
+    [ "FFluxReg", "classamrex_1_1MLPoissonT.html#a850e26eb20ae726647f07d06311bd04b", null ],
     [ "Fsmooth", "classamrex_1_1MLPoissonT.html#af9232adb87973674d3243a2e01a10155", null ],
     [ "get_dpdn_on_domain_faces", "classamrex_1_1MLPoissonT.html#a3c0f400080375c19846528fd69548d70", null ],
     [ "getACoeffs", "classamrex_1_1MLPoissonT.html#ac6c82336d35f52c342d2d1e95bd9ee60", null ],
@@ -32,5 +33,6 @@ var classamrex_1_1MLPoissonT =
     [ "operator=", "classamrex_1_1MLPoissonT.html#abe68f0851f479a923fb4616f65fea52b", null ],
     [ "prepareForSolve", "classamrex_1_1MLPoissonT.html#a46fe8bdcadd6679f29d19971eeb19242", null ],
     [ "supportNSolve", "classamrex_1_1MLPoissonT.html#a9985a165b354d7d4366441c90f89bd4d", null ],
-    [ "supportsMixedPrecision", "classamrex_1_1MLPoissonT.html#a0615fb08b2eb07ea963a89e107fe56e9", null ]
+    [ "supportsMixedPrecision", "classamrex_1_1MLPoissonT.html#a0615fb08b2eb07ea963a89e107fe56e9", null ],
+    [ "supportsNoGpuSync", "classamrex_1_1MLPoissonT.html#af24bd797e64a963da9bc64d52093b694", null ]
 ];

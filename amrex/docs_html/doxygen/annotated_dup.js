@@ -423,6 +423,7 @@ var annotated_dup =
       [ "Array4MaskCopyTag", "structamrex_1_1Array4MaskCopyTag.html", "structamrex_1_1Array4MaskCopyTag" ],
       [ "Array4Tag", "structamrex_1_1Array4Tag.html", "structamrex_1_1Array4Tag" ],
       [ "Array4BoxTag", "structamrex_1_1Array4BoxTag.html", "structamrex_1_1Array4BoxTag" ],
+      [ "LocalIndexBoxTag", "structamrex_1_1LocalIndexBoxTag.html", "structamrex_1_1LocalIndexBoxTag" ],
       [ "Array4BoxValTag", "structamrex_1_1Array4BoxValTag.html", "structamrex_1_1Array4BoxValTag" ],
       [ "Array4BoxOrientationTag", "structamrex_1_1Array4BoxOrientationTag.html", "structamrex_1_1Array4BoxOrientationTag" ],
       [ "Array4BoxOffsetTag", "structamrex_1_1Array4BoxOffsetTag.html", "structamrex_1_1Array4BoxOffsetTag" ],

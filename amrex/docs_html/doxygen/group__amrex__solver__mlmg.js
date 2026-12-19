@@ -28,6 +28,7 @@ var group__amrex__solver__mlmg =
       [ "setDriftRelaxation", "classamrex_1_1MLABecLapDriftT.html#a61e4a6958a453406739671d512e892a0", null ],
       [ "setScalars", "classamrex_1_1MLABecLapDriftT.html#a64f3d5de8fc3ced3efa2e068f828210e", null ],
       [ "supportsAlgMG", "classamrex_1_1MLABecLapDriftT.html#aba641769604095f8708f788edb730ed8", null ],
+      [ "supportsNoGpuSync", "classamrex_1_1MLABecLapDriftT.html#a84de0c1d6682003f0077f760522837f8", null ],
       [ "update", "classamrex_1_1MLABecLapDriftT.html#a1838b7d8979560be83d2aebf86c8107f", null ]
     ] ],
     [ "amrex::MLABecLaplacianT&lt; MF &gt;", "classamrex_1_1MLABecLaplacianT.html", [
@@ -55,6 +56,7 @@ var group__amrex__solver__mlmg =
       [ "Fapply", "classamrex_1_1MLABecLaplacianT.html#af9734ef15b9914e58c3e22a9d4ad7288", null ],
       [ "FFlux", "classamrex_1_1MLABecLaplacianT.html#a5837052690a0ad7ca9ac6cbd9db13f4d", null ],
       [ "FFlux", "classamrex_1_1MLABecLaplacianT.html#a245f41c86d0fdd8cccb34cd8c4290922", null ],
+      [ "FFluxReg", "classamrex_1_1MLABecLaplacianT.html#a100ba04dc177eb92e8f583a83316c89c", null ],
       [ "Fsmooth", "classamrex_1_1MLABecLaplacianT.html#ab357344b48b11e36aea446f1b54d67de", null ],
       [ "getACoeffs", "classamrex_1_1MLABecLaplacianT.html#aefe3e362f69b11655ea0e221c38cd8ee", null ],
       [ "getAScalar", "classamrex_1_1MLABecLaplacianT.html#aaa7bd08886e8e132fbd9b3982bcadaa6", null ],
@@ -78,6 +80,7 @@ var group__amrex__solver__mlmg =
       [ "supportNSolve", "classamrex_1_1MLABecLaplacianT.html#ae2d89f07a4d5145cef15ab891b8c1086", null ],
       [ "supportRobinBC", "classamrex_1_1MLABecLaplacianT.html#a4fda1e7c51f0f57be99c0d9a8d94f9f9", null ],
       [ "supportsMixedPrecision", "classamrex_1_1MLABecLaplacianT.html#ae83221d7d5530cf3f8fd6544a526f769", null ],
+      [ "supportsNoGpuSync", "classamrex_1_1MLABecLaplacianT.html#a9a09be88498a5f0d12303a0779f38bfb", null ],
       [ "update", "classamrex_1_1MLABecLaplacianT.html#af3a21bba5cafce9e1c1c75194f37ca93", null ],
       [ "m_a_coeffs", "classamrex_1_1MLABecLaplacianT.html#acd74fe42cd460e0e8cc50fae5550233e", null ],
       [ "m_a_scalar", "classamrex_1_1MLABecLaplacianT.html#a6238682285be8b4464de6531f73d5cd8", null ],
@@ -261,6 +264,7 @@ var group__amrex__solver__mlmg =
       [ "define", "classamrex_1_1MLPoissonT.html#af5f22af920dbd7b546cfac1567b784e8", null ],
       [ "Fapply", "classamrex_1_1MLPoissonT.html#a51fb5455fbb2f0940a4f4b99a03f1c44", null ],
       [ "FFlux", "classamrex_1_1MLPoissonT.html#aeaa94cc1348075ef9ad4e9025e7e8e9e", null ],
+      [ "FFluxReg", "classamrex_1_1MLPoissonT.html#a850e26eb20ae726647f07d06311bd04b", null ],
       [ "Fsmooth", "classamrex_1_1MLPoissonT.html#af9232adb87973674d3243a2e01a10155", null ],
       [ "get_dpdn_on_domain_faces", "classamrex_1_1MLPoissonT.html#a3c0f400080375c19846528fd69548d70", null ],
       [ "getACoeffs", "classamrex_1_1MLPoissonT.html#ac6c82336d35f52c342d2d1e95bd9ee60", null ],
@@ -275,14 +279,10 @@ var group__amrex__solver__mlmg =
       [ "operator=", "classamrex_1_1MLPoissonT.html#abe68f0851f479a923fb4616f65fea52b", null ],
       [ "prepareForSolve", "classamrex_1_1MLPoissonT.html#a46fe8bdcadd6679f29d19971eeb19242", null ],
       [ "supportNSolve", "classamrex_1_1MLPoissonT.html#a9985a165b354d7d4366441c90f89bd4d", null ],
-      [ "supportsMixedPrecision", "classamrex_1_1MLPoissonT.html#a0615fb08b2eb07ea963a89e107fe56e9", null ]
+      [ "supportsMixedPrecision", "classamrex_1_1MLPoissonT.html#a0615fb08b2eb07ea963a89e107fe56e9", null ],
+      [ "supportsNoGpuSync", "classamrex_1_1MLPoissonT.html#af24bd797e64a963da9bc64d52093b694", null ]
     ] ],
     [ "amrex::MLTerrainPoisson", "classamrex_1_1MLTerrainPoisson.html", [
-      [ "BCTag", "structamrex_1_1MLTerrainPoisson_1_1BCTag.html", [
-        [ "box", "structamrex_1_1MLTerrainPoisson_1_1BCTag.html#a3f7808210db839e0a87ee28001b39898", null ],
-        [ "bx", "structamrex_1_1MLTerrainPoisson_1_1BCTag.html#a7d97ff0bf746ca4bfa0e90a354eda0d1", null ],
-        [ "local_index", "structamrex_1_1MLTerrainPoisson_1_1BCTag.html#af25b5133197e7fc1f9317ce4b59afa4a", null ]
-      ] ],
       [ "BCMode", "classamrex_1_1MLTerrainPoisson.html#aba2b7f61eb253124dd69d44149cf4413", null ],
       [ "FAB", "classamrex_1_1MLTerrainPoisson.html#a237803d3967875031626c894195c5c0d", null ],
       [ "Location", "classamrex_1_1MLTerrainPoisson.html#ade17f920a41ac4ed032cd0fa86f2a348", null ],
@@ -324,6 +324,7 @@ var group__amrex__solver__mlmg =
       [ "setDirichletNodesToZero", "classamrex_1_1MLTerrainPoisson.html#a8c0eae1a0ac6270a179f683b7115d566", null ],
       [ "setZPhys", "classamrex_1_1MLTerrainPoisson.html#ad09255ffea23bab1ba130b819560fdcf", null ],
       [ "setZSplitSolver", "classamrex_1_1MLTerrainPoisson.html#a646b805564e152ace2217fa25a7f1133", null ],
+      [ "supportsNoGpuSync", "classamrex_1_1MLTerrainPoisson.html#a9e6186801d9a7df6a31f8a8504594d92", null ],
       [ "update", "classamrex_1_1MLTerrainPoisson.html#a3ca2750c20509a463f234a7ac9e296d3", null ],
       [ "updateCoefs", "classamrex_1_1MLTerrainPoisson.html#a4ccc6cf274008c5adf31ebae9308719e", null ]
     ] ],
