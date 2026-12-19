@@ -1,5 +1,7 @@
 var NAVTREEINDEX71 =
 {
+"structamrex_1_1MemProfiler_1_1MemInfo.html#a821bd45f3af572df6c5dad7f24de66fc":[2,0,0,213,0,0],
+"structamrex_1_1MemProfiler_1_1MemInfo.html#a821bd45f3af572df6c5dad7f24de66fc":[4,0,0,185,0,0],
 "structamrex_1_1MemProfiler_1_1MemInfo.html#a8661ed517702715ed45adc3550f8cad0":[2,0,0,213,0,1],
 "structamrex_1_1MemProfiler_1_1MemInfo.html#a8661ed517702715ed45adc3550f8cad0":[4,0,0,185,0,1],
 "structamrex_1_1MemProfiler_1_1NBuildsInfo.html":[2,0,0,213,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX71 =
 "structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a2b43db01447bc941d865e495da9c568f":[2,0,0,22,3,3],
 "structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a2b43db01447bc941d865e495da9c568f":[4,0,0,7,3,3],
 "structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a3a8fe25b0375f175a86024aef70cd49b":[2,0,0,22,3,6],
-"structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a3a8fe25b0375f175a86024aef70cd49b":[4,0,0,7,3,6],
-"structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a3f596ca7d60d1a611636dce914077b09":[2,0,0,22,3,2],
-"structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a3f596ca7d60d1a611636dce914077b09":[4,0,0,7,3,2]
+"structamrex_1_1NonLocalBC_1_1MultiBlockIndexMapping.html#a3a8fe25b0375f175a86024aef70cd49b":[4,0,0,7,3,6]
 };

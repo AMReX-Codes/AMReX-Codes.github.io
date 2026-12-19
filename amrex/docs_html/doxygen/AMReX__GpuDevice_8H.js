@@ -4,6 +4,7 @@ var AMReX__GpuDevice_8H =
     [ "amrex::Gpu::Device", "classamrex_1_1Gpu_1_1Device.html", "classamrex_1_1Gpu_1_1Device" ],
     [ "amrex::Gpu::ExternalGpuStreamRegion", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion" ],
     [ "amrex::Gpu::SyncAtExitOnly", "structamrex_1_1Gpu_1_1SyncAtExitOnly.html", "structamrex_1_1Gpu_1_1SyncAtExitOnly" ],
+    [ "amrex::Gpu::DeferredSyncRegion", "structamrex_1_1Gpu_1_1DeferredSyncRegion.html", null ],
     [ "AMREX_GPU_MAX_STREAMS", "AMReX__GpuDevice_8H.html#a81556578d460ebcebf8baf3163a36949", null ],
     [ "amrex::gpuDeviceProp_t", "namespaceamrex.html#af8f67fa036c957dcae028402e652d794", null ],
     [ "amrex::Gpu::ExternalStreamSync", "namespaceamrex_1_1Gpu.html#a7783d87262f3b9b81499e45a858a8be7", [

@@ -725,7 +725,9 @@ var hierarchy =
     [ "amrex::CArena::NodeTreeWithSize", "classamrex_1_1CArena_1_1NodeTreeWithSize.html", null ],
     [ "amrex::NonLocalBC::NoLocalCopy", "structamrex_1_1NonLocalBC_1_1NoLocalCopy.html", null ],
     [ "amrex::Gpu::NoSyncRegion", "structamrex_1_1Gpu_1_1NoSyncRegion.html", [
-      [ "amrex::Gpu::SyncAtExitOnly", "structamrex_1_1Gpu_1_1SyncAtExitOnly.html", null ]
+      [ "amrex::Gpu::SyncAtExitOnly", "structamrex_1_1Gpu_1_1SyncAtExitOnly.html", [
+        [ "amrex::Gpu::DeferredSyncRegion", "structamrex_1_1Gpu_1_1DeferredSyncRegion.html", null ]
+      ] ]
     ] ],
     [ "amrex::NullInterpHook&lt; MFFAB &gt;", "structamrex_1_1NullInterpHook.html", null ],
     [ "amrex::EBCellFlagFab::NumCells", "structamrex_1_1EBCellFlagFab_1_1NumCells.html", null ],
@@ -904,7 +906,9 @@ var hierarchy =
     [ "amrex::Gpu::StreamIter", "classamrex_1_1Gpu_1_1StreamIter.html", null ],
     [ "amrex::Gpu::StreamItInfo", "structamrex_1_1Gpu_1_1StreamItInfo.html", null ],
     [ "amrex::Gpu::StreamManager", "classamrex_1_1Gpu_1_1StreamManager.html", null ],
-    [ "amrex::Gpu::StreamOrderedRegion", "structamrex_1_1Gpu_1_1StreamOrderedRegion.html", null ],
+    [ "amrex::Gpu::StreamOrderedRegion", "structamrex_1_1Gpu_1_1StreamOrderedRegion.html", [
+      [ "amrex::Gpu::DeferredSyncRegion", "structamrex_1_1Gpu_1_1DeferredSyncRegion.html", null ]
+    ] ],
     [ "amrex::StreamRetry", "classamrex_1_1StreamRetry.html", null ],
     [ "amrex::Gpu::detail::StreamSequencerBackend", null, [
       [ "amrex::Gpu::DeviceStreamSequencerBackend", "classamrex_1_1Gpu_1_1DeviceStreamSequencerBackend.html", null ]

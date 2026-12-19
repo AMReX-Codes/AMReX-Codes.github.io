@@ -49,6 +49,7 @@ var namespaceamrex_1_1Gpu =
     [ "Device", "classamrex_1_1Gpu_1_1Device.html", "classamrex_1_1Gpu_1_1Device" ],
     [ "ExternalGpuStreamRegion", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion.html", "structamrex_1_1Gpu_1_1ExternalGpuStreamRegion" ],
     [ "SyncAtExitOnly", "structamrex_1_1Gpu_1_1SyncAtExitOnly.html", "structamrex_1_1Gpu_1_1SyncAtExitOnly" ],
+    [ "DeferredSyncRegion", "structamrex_1_1Gpu_1_1DeferredSyncRegion.html", null ],
     [ "Elixir", "classamrex_1_1Gpu_1_1Elixir.html", "classamrex_1_1Gpu_1_1Elixir" ],
     [ "KernelInfo", "classamrex_1_1Gpu_1_1KernelInfo.html", "classamrex_1_1Gpu_1_1KernelInfo" ],
     [ "ExecutionConfig", "structamrex_1_1Gpu_1_1ExecutionConfig.html", "structamrex_1_1Gpu_1_1ExecutionConfig" ],

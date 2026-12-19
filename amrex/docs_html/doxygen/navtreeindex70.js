@@ -1,5 +1,7 @@
 var NAVTREEINDEX70 =
 {
+"structamrex_1_1MC_1_1LookUpTable.html#aac33b329c0eebff97256dcf35b0f9642":[4,0,0,12,3,17],
+"structamrex_1_1MC_1_1LookUpTable.html#aaefd07326b3628d868a90cbe06210c37":[2,0,0,34,3,34],
 "structamrex_1_1MC_1_1LookUpTable.html#aaefd07326b3628d868a90cbe06210c37":[4,0,0,12,3,34],
 "structamrex_1_1MC_1_1LookUpTable.html#ab701314633151542aef1adda6bb13263":[2,0,0,34,3,3],
 "structamrex_1_1MC_1_1LookUpTable.html#ab701314633151542aef1adda6bb13263":[4,0,0,12,3,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX70 =
 "structamrex_1_1MaybeHostDeviceRunnable.html":[2,0,0,307],
 "structamrex_1_1MaybeHostDeviceRunnable.html":[4,0,0,279],
 "structamrex_1_1MemProfiler_1_1MemInfo.html":[2,0,0,213,0],
-"structamrex_1_1MemProfiler_1_1MemInfo.html":[4,0,0,185,0],
-"structamrex_1_1MemProfiler_1_1MemInfo.html#a821bd45f3af572df6c5dad7f24de66fc":[2,0,0,213,0,0],
-"structamrex_1_1MemProfiler_1_1MemInfo.html#a821bd45f3af572df6c5dad7f24de66fc":[4,0,0,185,0,0]
+"structamrex_1_1MemProfiler_1_1MemInfo.html":[4,0,0,185,0]
 };

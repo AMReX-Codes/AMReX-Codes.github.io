@@ -31,7 +31,7 @@ var NAVTREEINDEX2 =
 "AMReX__GpuControl_8H_source.html":[5,0,0,2,100],
 "AMReX__GpuControl_8cpp.html":[5,0,0,2,99],
 "AMReX__GpuDevice_8H.html":[5,0,0,2,102],
-"AMReX__GpuDevice_8H.html#a81556578d460ebcebf8baf3163a36949":[5,0,0,2,102,4],
+"AMReX__GpuDevice_8H.html#a81556578d460ebcebf8baf3163a36949":[5,0,0,2,102,5],
 "AMReX__GpuDevice_8H_source.html":[5,0,0,2,102],
 "AMReX__GpuDevice_8cpp.html":[5,0,0,2,101],
 "AMReX__GpuElixir_8H.html":[5,0,0,2,104],

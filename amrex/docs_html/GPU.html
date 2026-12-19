@@ -1933,6 +1933,24 @@ host wait for it; inside the region, the pending frees are instead
 released when an event recorded after their work has completed.
 The host then waits only if more than 16 such groups of frees are still
 pending on one stream, which keeps the memory they hold bounded.</p>
+<p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code> combines <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SyncAtExitOnly</span></code> and
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> in one object.  Inside its scope there is no
+implicit host synchronization and the GPU work stays in program order.  When
+the scope is exited, the GPU streams are synchronized, unless the enclosing
+code is already inside a no-sync region.  Use it in a function that should
+return with all its GPU work completed by default, and without waiting when
+it is called inside a no-sync region.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">advance</span><span class="w"> </span><span class="p">(</span><span class="n">MultiFab</span><span class="o">&amp;</span><span class="w"> </span><span class="n">mf</span><span class="p">,</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">geom</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span><span class="w"> </span><span class="n">region</span><span class="p">{};</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">MFIter</span><span class="w"> </span><span class="n">mfi</span><span class="p">(</span><span class="n">mf</span><span class="p">);</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">isValid</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">mfi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="c1">// several streams</span>
+
+<span class="w">  </span><span class="n">mf</span><span class="p">.</span><span class="n">FillBoundary</span><span class="p">(</span><span class="n">geom</span><span class="p">.</span><span class="n">periodicity</span><span class="p">());</span><span class="w"> </span><span class="c1">// ordered after the loop</span>
+
+<span class="p">}</span><span class="w"> </span><span class="c1">// The host waits here, unless the caller is in a no-sync region.</span>
+</pre></div>
+</div>
 <p>Async output (<code class="docutils literal notranslate"><span class="pre">amrex.async_out=1</span></code>, see <a class="reference internal" href="IO.html#sec-io-async"><span class="std std-ref">Async Output</span></a>) started inside
 any no-sync region, including a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>, waits for
 all GPU streams to finish before handing the data to the output thread.</p>
