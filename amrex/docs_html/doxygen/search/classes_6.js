@@ -43,9 +43,8 @@ var searchData=
   ['gputupleelement_3c_20idx_2d1_2c_20gputuple_3c_20tail_2e_2e_2e_20_3e_20_3e_40',['GpuTupleElement&lt; Idx-1, GpuTuple&lt; Tail... &gt; &gt;',['../structamrex_1_1GpuTupleElement.html',1,'amrex']]],
   ['gputuplesize_41',['GpuTupleSize',['../structamrex_1_1GpuTupleSize.html',1,'amrex']]],
   ['gputuplesize_3c_20gputuple_3c_20ts_2e_2e_2e_20_3e_20_3e_42',['GpuTupleSize&lt; GpuTuple&lt; Ts... &gt; &gt;',['../structamrex_1_1GpuTupleSize_3_01GpuTuple_3_01Ts_8_8_8_01_4_01_4.html',1,'amrex']]],
-  ['graphsafeguard_43',['GraphSafeGuard',['../structamrex_1_1Gpu_1_1GraphSafeGuard.html',1,'amrex::Gpu']]],
-  ['gridentry_44',['GridEntry',['../structamrex_1_1ParticleHeader_1_1GridEntry.html',1,'amrex::ParticleHeader']]],
-  ['gshoplevel_45',['GShopLevel',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]],
-  ['gshoplevel_3c_20chkptfile_20_3e_46',['GShopLevel&lt; ChkptFile &gt;',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]],
-  ['gshoplevel_3c_20stltools_20_3e_47',['GShopLevel&lt; STLtools &gt;',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]]
+  ['gridentry_43',['GridEntry',['../structamrex_1_1ParticleHeader_1_1GridEntry.html',1,'amrex::ParticleHeader']]],
+  ['gshoplevel_44',['GShopLevel',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]],
+  ['gshoplevel_3c_20chkptfile_20_3e_45',['GShopLevel&lt; ChkptFile &gt;',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]],
+  ['gshoplevel_3c_20stltools_20_3e_46',['GShopLevel&lt; STLtools &gt;',['../classamrex_1_1EB2_1_1GShopLevel.html',1,'amrex::EB2']]]
 ];

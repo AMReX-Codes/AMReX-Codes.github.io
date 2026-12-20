@@ -52,7 +52,6 @@ var dir_045e59958a67bf379077e0fcfc423b1e =
     [ "AMReX_CrtReport.cpp", "AMReX__CrtReport_8cpp.html", null ],
     [ "AMReX_CrtReport.H", "AMReX__CrtReport_8H.html", null ],
     [ "AMReX_CTOParallelForImpl.H", "AMReX__CTOParallelForImpl_8H.html", "AMReX__CTOParallelForImpl_8H" ],
-    [ "AMReX_CudaGraph.H", "AMReX__CudaGraph_8H.html", null ],
     [ "AMReX_CuptiTrace.cpp", "AMReX__CuptiTrace_8cpp.html", null ],
     [ "AMReX_CuptiTrace.H", "AMReX__CuptiTrace_8H.html", null ],
     [ "AMReX_DataAllocator.H", "AMReX__DataAllocator_8H.html", null ],

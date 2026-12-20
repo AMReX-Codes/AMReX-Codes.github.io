@@ -664,6 +664,7 @@
     <includes id="AMReX__CArena_8H" name="AMReX_CArena.H" local="no" import="no" module="no" objc="no">AMReX_CArena.H</includes>
     <includes id="AMReX__SArena_8H" name="AMReX_SArena.H" local="no" import="no" module="no" objc="no">AMReX_SArena.H</includes>
     <includes id="AMReX_8H" name="AMReX.H" local="no" import="no" module="no" objc="no">AMReX.H</includes>
+    <includes id="AMReX__BackgroundThread_8H" name="AMReX_BackgroundThread.H" local="no" import="no" module="no" objc="no">AMReX_BackgroundThread.H</includes>
     <includes id="AMReX__BLProfiler_8H" name="AMReX_BLProfiler.H" local="no" import="no" module="no" objc="no">AMReX_BLProfiler.H</includes>
     <includes id="AMReX__IParser_8H" name="AMReX_IParser.H" local="no" import="no" module="no" objc="no">AMReX_IParser.H</includes>
     <includes id="AMReX__Print_8H" name="AMReX_Print.H" local="no" import="no" module="no" objc="no">AMReX_Print.H</includes>
@@ -1747,11 +1748,6 @@
     <namespace>amrex</namespace>
   </compound>
   <compound kind="file">
-    <name>AMReX_CudaGraph.H</name>
-    <path>/home/runner/work/amrex/amrex/Src/Base/</path>
-    <filename>AMReX__CudaGraph_8H.html</filename>
-  </compound>
-  <compound kind="file">
     <name>AMReX_CuptiTrace.cpp</name>
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__CuptiTrace_8cpp.html</filename>
@@ -2064,6 +2060,7 @@
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__FabArrayBase_8cpp.html</filename>
     <includes id="AMReX__FabArrayBase_8H" name="AMReX_FabArrayBase.H" local="no" import="no" module="no" objc="no">AMReX_FabArrayBase.H</includes>
+    <includes id="AMReX__BackgroundThread_8H" name="AMReX_BackgroundThread.H" local="no" import="no" module="no" objc="no">AMReX_BackgroundThread.H</includes>
     <includes id="AMReX__ParmParse_8H" name="AMReX_ParmParse.H" local="no" import="no" module="no" objc="no">AMReX_ParmParse.H</includes>
     <includes id="AMReX__Utility_8H" name="AMReX_Utility.H" local="no" import="no" module="no" objc="no">AMReX_Utility.H</includes>
     <includes id="AMReX__Geometry_8H" name="AMReX_Geometry.H" local="no" import="no" module="no" objc="no">AMReX_Geometry.H</includes>
@@ -2418,7 +2415,6 @@
     <includes id="AMReX__GpuAllocators_8H" name="AMReX_GpuAllocators.H" local="no" import="no" module="no" objc="no">AMReX_GpuAllocators.H</includes>
     <includes id="AMReX__GpuContainers_8H" name="AMReX_GpuContainers.H" local="no" import="no" module="no" objc="no">AMReX_GpuContainers.H</includes>
     <includes id="AMReX__GpuParallelReduce_8H" name="AMReX_GpuParallelReduce.H" local="no" import="no" module="no" objc="no">AMReX_GpuParallelReduce.H</includes>
-    <includes id="AMReX__CudaGraph_8H" name="AMReX_CudaGraph.H" local="no" import="no" module="no" objc="no">AMReX_CudaGraph.H</includes>
     <namespace>amrex</namespace>
     <namespace>amrex::Cuda</namespace>
     <namespace>amrex::Gpu</namespace>
@@ -2546,7 +2542,6 @@
     <includes id="AMReX__GpuQualifiers_8H" name="AMReX_GpuQualifiers.H" local="no" import="no" module="no" objc="no">AMReX_GpuQualifiers.H</includes>
     <includes id="AMReX__GpuTypes_8H" name="AMReX_GpuTypes.H" local="no" import="no" module="no" objc="no">AMReX_GpuTypes.H</includes>
     <class kind="struct">amrex::Gpu::LaunchSafeGuard</class>
-    <class kind="struct">amrex::Gpu::GraphSafeGuard</class>
     <class kind="struct">amrex::Gpu::SingleStreamRegion</class>
     <class kind="struct">amrex::Gpu::NoSyncRegion</class>
     <class kind="struct">amrex::Gpu::StreamOrderedRegion</class>
@@ -16265,6 +16260,13 @@
       <anchorfile>classamrex_1_1BackgroundThread.html</anchorfile>
       <anchor>a1087e92b5b216fe4574e45078338cd51</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isWorkThread</name>
+      <anchorfile>classamrex_1_1BackgroundThread.html</anchorfile>
+      <anchor>a6bb85e650c748d5f9bfd6d487529a95b</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -36738,24 +36740,6 @@
     <name>amrex::GpuTupleSize&lt; GpuTuple&lt; Ts... &gt; &gt;</name>
     <filename>structamrex_1_1GpuTupleSize_3_01GpuTuple_3_01Ts_8_8_8_01_4_01_4.html</filename>
     <templarg>typename... Ts</templarg>
-  </compound>
-  <compound kind="struct">
-    <name>amrex::Gpu::GraphSafeGuard</name>
-    <filename>structamrex_1_1Gpu_1_1GraphSafeGuard.html</filename>
-    <member kind="function">
-      <type></type>
-      <name>GraphSafeGuard</name>
-      <anchorfile>structamrex_1_1Gpu_1_1GraphSafeGuard.html</anchorfile>
-      <anchor>a982a397f67b04e0cbf321b1e9ed77ea6</anchor>
-      <arglist>(bool flag) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>~GraphSafeGuard</name>
-      <anchorfile>structamrex_1_1Gpu_1_1GraphSafeGuard.html</anchorfile>
-      <anchor>a2a001842d80f5aba37cb7fb9ae90bbac</anchor>
-      <arglist>()</arglist>
-    </member>
   </compound>
   <compound kind="struct">
     <name>amrex::ParticleHeader::GridEntry</name>
@@ -88716,7 +88700,6 @@
     <class kind="struct">amrex::Gpu::DeviceToHost</class>
     <class kind="struct">amrex::Gpu::DeviceToDevice</class>
     <class kind="struct">amrex::Gpu::LaunchSafeGuard</class>
-    <class kind="struct">amrex::Gpu::GraphSafeGuard</class>
     <class kind="struct">amrex::Gpu::SingleStreamRegion</class>
     <class kind="struct">amrex::Gpu::NoSyncRegion</class>
     <class kind="struct">amrex::Gpu::StreamOrderedRegion</class>
@@ -88895,27 +88878,6 @@
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
       <anchor>a9f755b4680ecd261e7416fda7ca2b5bb</anchor>
       <arglist>(bool launch) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>inGraphRegion</name>
-      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
-      <anchor>a2fed08a89572d6c04add3c5587f647d8</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>notInGraphRegion</name>
-      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
-      <anchor>a73a7f12036e7cda0332aec8185d4c330</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>setGraphRegion</name>
-      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
-      <anchor>a092d5e2b6a052f9620c9d3c3757ed1be</anchor>
-      <arglist>(bool graph)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -89524,13 +89486,6 @@
       <name>in_launch_region</name>
       <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
       <anchor>a46c58e76f1942c7eefcf205b3ec3d24c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>in_graph_region</name>
-      <anchorfile>namespaceamrex_1_1Gpu.html</anchorfile>
-      <anchor>a3d36026586dd063c89350f39d815285a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -96295,7 +96250,6 @@
     <file>AMReX_CrtReport.cpp</file>
     <file>AMReX_CrtReport.H</file>
     <file>AMReX_CTOParallelForImpl.H</file>
-    <file>AMReX_CudaGraph.H</file>
     <file>AMReX_CuptiTrace.cpp</file>
     <file>AMReX_CuptiTrace.H</file>
     <file>AMReX_DataAllocator.H</file>

@@ -504,7 +504,6 @@ var hierarchy =
       [ "amrex::GpuTupleElement< Idx, GpuTuple< Head, Tail... > >", "structamrex_1_1GpuTupleElement_3_01Idx_00_01GpuTuple_3_01Head_00_01Tail_8_8_8_01_4_01_4.html", null ]
     ] ],
     [ "amrex::GpuTupleSize&lt; T &gt;", "structamrex_1_1GpuTupleSize.html", null ],
-    [ "amrex::Gpu::GraphSafeGuard", "structamrex_1_1Gpu_1_1GraphSafeGuard.html", null ],
     [ "amrex::ParticleHeader::GridEntry", "structamrex_1_1ParticleHeader_1_1GridEntry.html", null ],
     [ "amrex::Gpu::Handler", "structamrex_1_1Gpu_1_1Handler.html", null ],
     [ "amrex::CArena::Node::hash", "structamrex_1_1CArena_1_1Node_1_1hash.html", null ],

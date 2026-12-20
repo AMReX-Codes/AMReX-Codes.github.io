@@ -1869,16 +1869,20 @@ exiting.  A variant, <code class="code highlight cpp c++ docutils literal highli
 the GPU streams when the scope is exited, unless the enclosing code is
 already inside a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code>.  This is convenient for functions
 that want to skip the implicit synchronizations internally but return with
-all their GPU work completed.  For example, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">solve</span></code> uses it
-together with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> (described below) by default
-for AMReX’s own linear operators (see <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span></code>).</p>
+all their GPU work completed.  For example, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">solve</span></code> uses
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code> (described below), which combines it with
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>, by default for AMReX’s own linear operators
+(see <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span></code>).</p>
 <p>Inside a no-sync region, all GPU work should be launched on a single stream
 (e.g., by also using <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SingleStreamRegion</span></code>) unless the ordering
-between streams is managed explicitly.  Temporary <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>s and
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code>es that are created and destroyed inside the region should
-be allocated from <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Async_Arena</span><span class="p">()</span></code> (e.g., with
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFInfo</span><span class="p">().</span><span class="n">SetArena</span><span class="p">(</span><span class="n">The_Async_Arena</span><span class="p">())</span></code>), which releases their device
-memory in a stream-ordered fashion.  Memory freed to an ordinary arena, such
+between streams is managed explicitly.  When a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> or
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code> is destroyed inside the region, its data are released in a
+stream-ordered fashion, whatever arena they were allocated from.  Such a
+temporary can therefore go out of scope while kernels using it are still
+queued on the current stream.  Other device memory that is allocated and
+freed inside the region should come from <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Async_Arena</span><span class="p">()</span></code> or be
+released with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">freeAsync</span></code>.  Memory freed directly to an ordinary
+arena, such
 as <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Arena</span><span class="p">()</span></code>, may be returned to the system (e.g., when the arena
 is under pressure or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">amrex</span><span class="p">.</span><span class="n">the_arena_release_threshold</span></code> is small)
 while kernels using it are still queued on the stream.  Whether that is
@@ -1920,10 +1924,9 @@ that work itself.</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The memory rules above still apply: temporaries created and destroyed
-inside the region should come from <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Async_Arena</span><span class="p">()</span></code> or be released
-with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">freeAsync</span></code> (e.g., through an <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Elixir</span></code>).  Such memory
-is released once the GPU work queued before the free has completed.
+<p>The memory rules above still apply.  Memory that is freed in a
+stream-ordered fashion is released once the GPU work queued before the free
+has completed.
 Outside the region, a stream with more than 100 pending frees makes the
 host wait for it; inside the region, the pending frees are instead
 released when an event recorded after their work has completed.
