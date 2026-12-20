@@ -7378,7 +7378,7 @@ template&lt;typename BUF = value_type&gt; </div>
 </div><div class="memdoc">
 
 <p>Unpack received messages into dst on the GPU. </p>
-<p>The stream is synchronized before returning, except on the thread-safe or atomic path inside a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>. There the caller must release recv_data in stream order (e.g. <a class="el" href="namespaceamrex_1_1Gpu.html#a2e573a00e2c0d0bff8097bd9f3dd422e">Gpu::freeAsync</a>) or synchronize before freeing it. </p>
+<p>The stream is synchronized before returning, except inside a <a class="el" href="structamrex_1_1Gpu_1_1NoSyncRegion.html">Gpu::NoSyncRegion</a>. There the caller must release recv_data in stream order (e.g. <a class="el" href="namespaceamrex_1_1Gpu.html#a2e573a00e2c0d0bff8097bd9f3dd422e">Gpu::freeAsync</a>) or synchronize before freeing it. </p>
 
 </div>
 </div>
