@@ -584,14 +584,16 @@ not wait for the GPU at the end of each <code class="code highlight cpp c++ docu
 still use multiple GPU streams.  The GPU streams are synchronized once when
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">solve</span></code> returns, so the solution is complete when control comes back to
 the application, unless the application itself is inside a
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code>.  This applies to AMReX’s own operators.  An
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code>.  The same holds for <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">apply</span></code>,
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">compResidual</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getFluxes</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getGradSolution</span></code> and
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">getEBFluxes</span></code>.  This applies to AMReX’s own operators.  An
 operator written by the application, including one derived from an AMReX
 operator, solves with the implicit synchronizations unless it overrides
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLLinOp</span><span class="o">::</span><span class="n">supportsNoGpuSync</span><span class="p">()</span></code> to return true.  It may do so if it calls
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">streamSynchronize</span><span class="p">()</span></code> before reading GPU results on the host or
 handing GPU data to another stream, a library or MPI, and if the temporary
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>s and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code>es it creates and destroys during
-the solve come from <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Async_Arena</span><span class="p">()</span></code> or are released with
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>s and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code>es it creates and destroys in these
+calls come from <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">The_Async_Arena</span><span class="p">()</span></code> or are released with
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">freeAsync</span></code> (e.g., through an <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Elixir</span></code>).  Calling
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span><span class="p">(</span><span class="nb">false</span><span class="p">)</span></code> restores the implicit synchronizations.</p>
 <section id="multigrid-type">
