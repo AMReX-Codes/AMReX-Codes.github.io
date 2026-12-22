@@ -1980,7 +1980,9 @@ synchronized timers (see <a class="reference internal" href="#sec-gpu-profiling"
 is complete or ordered before the work queued afterward on stream 0.</p>
 <ul class="simple">
 <li><p>By default, work that ran on other streams has completed when the
-function returns. Only work on stream 0 may still be running.</p></li>
+function returns. Only work on stream 0 may still be running. The
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">_nowait</span></code> functions are an exception: their work on other streams may
+also still be running, but stream 0 waits for it on the GPU.</p></li>
 <li><p>Inside a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>, work on other streams may still
 be running, but stream 0 waits for it on the GPU.</p></li>
 </ul>

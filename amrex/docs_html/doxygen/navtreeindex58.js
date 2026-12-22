@@ -1,5 +1,6 @@
 var NAVTREEINDEX58 =
 {
+"namespaceamrex_1_1FFT.html#a1c6608e4b5b62dc02da17aa9ac6537b1":[2,0,0,39,20],
 "namespaceamrex_1_1FFT.html#a22341354ab53d4803156e7880cfac99a":[2,0,0,39,11],
 "namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0":[2,0,0,39,14],
 "namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a195fe59b6f103787a914aead0f3db502":[2,0,0,39,14,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1Math.html#a432fec91e1e245a27f7e53004b5aa84e":[2,0,0,19,4],
 "namespaceamrex_1_1Math.html#a49108631fbe797e0b4f4532332081e86":[2,0,0,19,10],
 "namespaceamrex_1_1Math.html#a58a968cda54d7709f770dce3a3072d73":[2,0,0,19,5],
-"namespaceamrex_1_1Math.html#a58ad8a699b545ffe6fa7d9d956d42d73":[2,0,0,19,6],
-"namespaceamrex_1_1Math.html#a7e56b8f1bc049730f72de2354c62d04b":[2,0,0,19,7]
+"namespaceamrex_1_1Math.html#a58ad8a699b545ffe6fa7d9d956d42d73":[2,0,0,19,6]
 };

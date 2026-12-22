@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"classamrex_1_1FaceConservativeLinear.html":[2,0,0,86],
 "classamrex_1_1FaceConservativeLinear.html":[4,0,0,58],
 "classamrex_1_1FaceConservativeLinear.html#a0181ab06dea6f0c924ead18e666872af":[2,0,0,86,4],
 "classamrex_1_1FaceConservativeLinear.html#a0181ab06dea6f0c924ead18e666872af":[4,0,0,58,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "classamrex_1_1GMRES.html#a48cf641a8756cba134fa0772aae1844f":[1,10,1,0,2],
 "classamrex_1_1GMRES.html#a7366bf0061b5d2feb8bff0f8e10c5dfa":[1,10,1,0,12],
 "classamrex_1_1GMRES.html#a8dc2651f6ba5a851cd4f1fd3e00d670e":[1,10,1,0,10],
-"classamrex_1_1GMRES.html#aafa45161777f122515985aab18d51328":[1,10,1,0,11],
-"classamrex_1_1GMRES.html#abbc2df09cc4a2e6c469910e339833542":[1,10,1,0,8]
+"classamrex_1_1GMRES.html#aafa45161777f122515985aab18d51328":[1,10,1,0,11]
 };

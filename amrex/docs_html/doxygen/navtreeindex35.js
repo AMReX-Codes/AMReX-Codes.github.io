@@ -1,5 +1,6 @@
 var NAVTREEINDEX35 =
 {
+"classamrex_1_1MLNodeABecLaplacian.html#aa9e73a4d8720519ab2cecb3cd62c5d9b":[2,0,0,413,20],
 "classamrex_1_1MLNodeABecLaplacian.html#aa9e73a4d8720519ab2cecb3cd62c5d9b":[4,0,0,385,20],
 "classamrex_1_1MLNodeABecLaplacian.html#abf08aeab5958c3f46c8b361b24076dfb":[2,0,0,413,3],
 "classamrex_1_1MLNodeABecLaplacian.html#abf08aeab5958c3f46c8b361b24076dfb":[4,0,0,385,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX35 =
 "classamrex_1_1MLNodeTensorLaplacian.html#a18dc95a71cf758e9589a1c38e684f68b":[2,0,0,414,3],
 "classamrex_1_1MLNodeTensorLaplacian.html#a18dc95a71cf758e9589a1c38e684f68b":[4,0,0,386,3],
 "classamrex_1_1MLNodeTensorLaplacian.html#a19681f2a0f65a7f0b469f65a7e99957f":[2,0,0,414,27],
-"classamrex_1_1MLNodeTensorLaplacian.html#a19681f2a0f65a7f0b469f65a7e99957f":[4,0,0,386,27],
-"classamrex_1_1MLNodeTensorLaplacian.html#a27c29a5146c7772beba2f5b12851e81f":[2,0,0,414,18]
+"classamrex_1_1MLNodeTensorLaplacian.html#a19681f2a0f65a7f0b469f65a7e99957f":[4,0,0,386,27]
 };

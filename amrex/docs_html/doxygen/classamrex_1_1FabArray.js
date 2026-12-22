@@ -207,6 +207,7 @@ var classamrex_1_1FabArray =
     [ "m_fabs_v", "classamrex_1_1FabArray.html#a7ecd52e23e86db0f9e8e99166900e63c", null ],
     [ "m_factory", "classamrex_1_1FabArray.html#a9172b400e374666d6100fa61ccc586db", null ],
     [ "m_hp_arrays", "classamrex_1_1FabArray.html#abbe02ae23186064d6bae686374657674", null ],
+    [ "m_local_comm_work", "classamrex_1_1FabArray.html#a33e6f90987bccecaee5c346877dfaaa9", null ],
     [ "m_single_chunk_arena", "classamrex_1_1FabArray.html#a4d42668928f56c18d43d24f673ebd2ce", null ],
     [ "m_single_chunk_size", "classamrex_1_1FabArray.html#a406dbcd37d688080e340c80a34ed2807", null ],
     [ "m_tags", "classamrex_1_1FabArray.html#a5ea249e7b897909f9d01b4fed851d7af", null ],

@@ -2023,6 +2023,9 @@ parameters, as the required data is stored during <cite>nowait</cite> and retrie
 choose to use non-blocking calls must ensure the calls are properly used to avoid race
 conditions, which typically means not interacting with the MultiFab between the
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">_nowait</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">_finish</span></code> calls.</p>
+<p>On GPUs, the <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">_nowait</span></code> function may return while its GPU work is still running,
+even in runs with a single process.  The source MultiFab must stay alive and unmodified,
+and the destination must not be used, until the <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">_finish</span></code> function returns.</p>
 </section>
 <section id="mfiter-and-tiling">
 <span id="sec-basics-mfiter"></span><h1>MFIter and Tiling<a class="headerlink" href="#mfiter-and-tiling" title="Link to this heading"></a></h1>
