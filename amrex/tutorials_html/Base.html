@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Base &mdash; amrex-tutorials 26.12-dev documentation</title>
+  <title>Base &mdash; amrex-tutorials 27.01-dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -16,7 +16,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e16bea5e"></script>
+      <script src="_static/documentation_options.js?v=de0493c0"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -67,6 +67,8 @@
 <li class="toctree-l2"><a class="reference internal" href="#checkpointrestart">CheckpointRestart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reductions">Reductions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gpucontainers">GpuContainers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deferredsyncregion">DeferredSyncRegion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#arenananonfree">ArenaNanOnFree</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#loadbalance">LoadBalance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#parser">Parser</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#compiletimeoptions">CompileTimeOptions</a></li>
@@ -1002,6 +1004,215 @@ reused only after the work already queued on the stream is done.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cmake --build build --target Base_GpuContainers -j 8</span>
 <span class="go">cd build/Base/GpuContainers</span>
 <span class="go">./GpuContainers inputs</span>
+</pre></div>
+</div>
+</section>
+<section id="deferredsyncregion">
+<span id="base-deferredsyncregion"></span><h2>DeferredSyncRegion<a class="headerlink" href="#deferredsyncregion" title="Link to this heading"></a></h2>
+<dl class="field-list simple">
+<dt class="field-odd">Level<span class="colon">:</span></dt>
+<dd class="field-odd"><p>★★</p>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/AMReX-Codes/amrex-tutorials/tree/main/Base/DeferredSyncRegion">Base/DeferredSyncRegion</a></p>
+</dd>
+<dt class="field-odd">Key APIs<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Gpu::DeferredSyncRegion</span></code>, <code class="docutils literal notranslate"><span class="pre">MFIter</span></code>, <code class="docutils literal notranslate"><span class="pre">FillBoundary</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MultiFab::max</span></code>, <code class="docutils literal notranslate"><span class="pre">BL_PROFILE</span></code></p>
+</dd>
+</dl>
+<p>Makes the CPU wait less often for the GPU. By default, the host waits for
+the GPU at the end of every <code class="docutils literal notranslate"><span class="pre">MFIter</span></code> loop, although the next thing it does
+is usually to launch more kernels. In the scope of a
+<code class="docutils literal notranslate"><span class="pre">Gpu::DeferredSyncRegion</span></code>, the GPU still runs the loops in program order,
+and the host waits once, at the end of the scope. The program solves the
+heat equation and compares the result to the exact solution of the scheme.</p>
+<p>Declare the region at the top of a function; the rest of the function is
+written as usual:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// One explicit step of the heat equation, new = old + c * Laplacian(old),</span>
+<span class="c1">// where c = dt/dx^2. In the region, the host does not wait for the GPU after</span>
+<span class="c1">// each MFIter loop, and the GPU still runs the loops in program order. The</span>
+<span class="c1">// host waits once, at the end of the function, or not at all if the caller</span>
+<span class="c1">// has a region of its own.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">advance</span><span class="w"> </span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">MultiFab</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi_new</span><span class="p">,</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">MultiFab</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi_old</span><span class="p">,</span>
+<span class="w">              </span><span class="n">amrex</span><span class="o">::</span><span class="n">Geometry</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">maybe_unused</span><span class="p">]]</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span><span class="w"> </span><span class="n">region</span><span class="p">{};</span>
+
+<span class="w">    </span><span class="n">phi_old</span><span class="p">.</span><span class="n">FillBoundary</span><span class="p">(</span><span class="n">geom</span><span class="p">.</span><span class="n">periodicity</span><span class="p">());</span>
+
+<span class="w">    </span><span class="c1">// A temporary MultiFab can be destroyed in the region: its memory is</span>
+<span class="w">    </span><span class="c1">// kept until the kernels using it are done.</span>
+<span class="w">    </span><span class="n">amrex</span><span class="o">::</span><span class="n">MultiFab</span><span class="w"> </span><span class="n">lap</span><span class="p">(</span><span class="n">phi_old</span><span class="p">.</span><span class="n">boxArray</span><span class="p">(),</span><span class="w"> </span><span class="n">phi_old</span><span class="p">.</span><span class="n">DistributionMap</span><span class="p">(),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="cp">#ifdef AMREX_USE_OMP</span>
+<span class="cp">#pragma omp parallel if (amrex::Gpu::notInLaunchRegion())</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">MFIter</span><span class="w"> </span><span class="n">mfi</span><span class="p">(</span><span class="n">lap</span><span class="p">,</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">TilingIfNotGPU</span><span class="p">());</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">isValid</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">mfi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi_old</span><span class="p">.</span><span class="n">const_array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lap</span><span class="p">.</span><span class="n">array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+<span class="w">        </span><span class="n">amrex</span><span class="o">::</span><span class="n">ParallelFor</span><span class="p">(</span><span class="n">mfi</span><span class="p">.</span><span class="n">tilebox</span><span class="p">(),</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">l</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AMREX_D_TERM</span><span class="p">(</span><span class="w">  </span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="mi">-1</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="n">_rt</span><span class="o">*</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)),</span>
+<span class="w">                                    </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="mi">-1</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="n">_rt</span><span class="o">*</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">k</span><span class="p">)),</span>
+<span class="w">                                    </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="n">_rt</span><span class="o">*</span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">)));</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="cp">#ifdef AMREX_USE_OMP</span>
+<span class="cp">#pragma omp parallel if (amrex::Gpu::notInLaunchRegion())</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">MFIter</span><span class="w"> </span><span class="n">mfi</span><span class="p">(</span><span class="n">phi_new</span><span class="p">,</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">TilingIfNotGPU</span><span class="p">());</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">isValid</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">mfi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi_old</span><span class="p">.</span><span class="n">const_array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lap</span><span class="p">.</span><span class="n">const_array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">pnew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi_new</span><span class="p">.</span><span class="n">array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+<span class="w">        </span><span class="n">amrex</span><span class="o">::</span><span class="n">ParallelFor</span><span class="p">(</span><span class="n">mfi</span><span class="p">.</span><span class="n">tilebox</span><span class="p">(),</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">pnew</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">l</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Regions nest, and only the outermost one waits at its end. With another
+region around the time loop, <code class="docutils literal notranslate"><span class="pre">advance</span></code> does not wait after each step:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">// The region in advance is nested in this one, so the host does</span>
+<span class="w">    </span><span class="c1">// not wait at the end of each step either.</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">maybe_unused</span><span class="p">]]</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span><span class="w"> </span><span class="n">region</span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nsteps</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">advance</span><span class="p">(</span><span class="n">phi_new</span><span class="p">,</span><span class="w"> </span><span class="n">phi_old</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">phi_new</span><span class="p">,</span><span class="w"> </span><span class="n">phi_old</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Reductions return a value to the host, so they wait for</span>
+<span class="w">        </span><span class="c1">// the GPU by themselves. They are safe in a region.</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">print_int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">print_int</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">amrex</span><span class="o">::</span><span class="n">Print</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Step &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;: max = &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">phi_old</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// The host waits here for all the remaining GPU work.</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MFIter</span></code> loops, <code class="docutils literal notranslate"><span class="pre">MultiFab</span></code> functions, reductions, and temporary
+<code class="docutils literal notranslate"><span class="pre">MultiFab</span></code>s and <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code>es are safe in a region. Two things need
+care:</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">Gpu::streamSynchronize()</span></code> before reading GPU results on the host,
+e.g. after <code class="docutils literal notranslate"><span class="pre">Gpu::copyAsync</span></code>, or passing them to a library that uses its
+own GPU stream.</p></li>
+<li><p>A temporary <code class="docutils literal notranslate"><span class="pre">Gpu::DeviceVector</span></code> is freed at once, while kernels may
+still be using it. Use <code class="docutils literal notranslate"><span class="pre">Gpu::AsyncVector</span></code>, or allocate from
+<code class="docutils literal notranslate"><span class="pre">The_Async_Arena()</span></code>. Run once with <code class="docutils literal notranslate"><span class="pre">amrex.arena_nan_on_free=1</span></code> to find
+such temporaries (<a class="reference internal" href="#base-arenananonfree"><span class="std std-ref">ArenaNanOnFree</span></a>).</p></li>
+</ul>
+<p>How much time a region saves depends on the application, so measure it. The
+waits cost the most when the kernels are short. On CPU, the region has no
+effect.</p>
+<p>Run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cmake --build build --target Base_DeferredSyncRegion -j 8</span>
+<span class="go">cd build/Base/DeferredSyncRegion</span>
+<span class="go">mpiexec -n 2 ./DeferredSyncRegion inputs</span>
+</pre></div>
+</div>
+</section>
+<section id="arenananonfree">
+<span id="base-arenananonfree"></span><h2>ArenaNanOnFree<a class="headerlink" href="#arenananonfree" title="Link to this heading"></a></h2>
+<dl class="field-list simple">
+<dt class="field-odd">Level<span class="colon">:</span></dt>
+<dd class="field-odd"><p>★★</p>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/AMReX-Codes/amrex-tutorials/tree/main/Base/ArenaNanOnFree">Base/ArenaNanOnFree</a></p>
+</dd>
+<dt class="field-odd">Key APIs<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">amrex.arena_nan_on_free</span></code>, <code class="docutils literal notranslate"><span class="pre">The_Async_Arena</span></code>, <code class="docutils literal notranslate"><span class="pre">The_Arena</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code>, <code class="docutils literal notranslate"><span class="pre">MultiFab::contains_nan</span></code></p>
+</dd>
+</dl>
+<p>Finds GPU kernels that use memory after it has been freed. Kernels are
+asynchronous on GPU, so a temporary can go out of scope while they are still
+using it. The results then change from run to run, or are right by luck.
+With the runtime parameter <code class="docutils literal notranslate"><span class="pre">amrex.arena_nan_on_free=1</span></code>, AMReX overwrites
+memory when it is freed. Floating-point numbers in it read as NaN, so the
+bug shows up as NaNs in the results. No change to the code is needed.</p>
+<p>The program solves the heat equation with the fluxes of each box in
+temporary <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code>es. They come from <code class="docutils literal notranslate"><span class="pre">The_Async_Arena()</span></code>, which
+keeps freed memory until the kernels using it are done:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// One explicit step of the heat equation, phi += c * Laplacian(phi), where</span>
+<span class="c1">// c = dt/dx^2. The fluxes of each box are stored in temporary FArrayBoxes</span>
+<span class="c1">// allocated from the given arena.</span>
+<span class="c1">//</span>
+<span class="c1">// The kernels are asynchronous on GPU: they may still be running when the</span>
+<span class="c1">// temporaries are destroyed at the end of the iteration. With</span>
+<span class="c1">// The_Async_Arena(), the memory is kept until these kernels are done. With</span>
+<span class="c1">// The_Arena(), it is freed at once, which is a bug.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">advance</span><span class="w"> </span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">MultiFab</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi_mf</span><span class="p">,</span><span class="w"> </span><span class="n">amrex</span><span class="o">::</span><span class="n">Geometry</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">c</span><span class="p">,</span>
+<span class="w">              </span><span class="n">amrex</span><span class="o">::</span><span class="n">Arena</span><span class="o">*</span><span class="w"> </span><span class="n">arena</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">phi_mf</span><span class="p">.</span><span class="n">FillBoundary</span><span class="p">(</span><span class="n">geom</span><span class="p">.</span><span class="n">periodicity</span><span class="p">());</span>
+
+<span class="cp">#ifdef AMREX_USE_OMP</span>
+<span class="cp">#pragma omp parallel if (amrex::Gpu::notInLaunchRegion())</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">MFIter</span><span class="w"> </span><span class="n">mfi</span><span class="p">(</span><span class="n">phi_mf</span><span class="p">);</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">isValid</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">mfi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">amrex</span><span class="o">::</span><span class="n">Box</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">bx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mfi</span><span class="p">.</span><span class="n">validbox</span><span class="p">();</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi_mf</span><span class="p">.</span><span class="n">array</span><span class="p">(</span><span class="n">mfi</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">AMREX_D_TERM</span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">FArrayBox</span><span class="w"> </span><span class="n">fx_fab</span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">surroundingNodes</span><span class="p">(</span><span class="n">bx</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">arena</span><span class="p">);,</span>
+<span class="w">                     </span><span class="n">amrex</span><span class="o">::</span><span class="n">FArrayBox</span><span class="w"> </span><span class="n">fy_fab</span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">surroundingNodes</span><span class="p">(</span><span class="n">bx</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">arena</span><span class="p">);,</span>
+<span class="w">                     </span><span class="n">amrex</span><span class="o">::</span><span class="n">FArrayBox</span><span class="w"> </span><span class="n">fz_fab</span><span class="p">(</span><span class="n">amrex</span><span class="o">::</span><span class="n">surroundingNodes</span><span class="p">(</span><span class="n">bx</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">arena</span><span class="p">);)</span>
+<span class="w">        </span><span class="n">AMREX_D_TERM</span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fx_fab</span><span class="p">.</span><span class="n">array</span><span class="p">();,</span>
+<span class="w">                     </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fy_fab</span><span class="p">.</span><span class="n">array</span><span class="p">();,</span>
+<span class="w">                     </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fz_fab</span><span class="p">.</span><span class="n">array</span><span class="p">();)</span>
+
+<span class="w">        </span><span class="n">amrex</span><span class="o">::</span><span class="n">ParallelFor</span><span class="p">(</span><span class="n">AMREX_D_DECL</span><span class="p">(</span><span class="n">fx_fab</span><span class="p">.</span><span class="n">box</span><span class="p">(),</span><span class="w"> </span><span class="n">fy_fab</span><span class="p">.</span><span class="n">box</span><span class="p">(),</span><span class="w"> </span><span class="n">fz_fab</span><span class="p">.</span><span class="n">box</span><span class="p">()),</span>
+<span class="w">            </span><span class="n">AMREX_D_DECL</span><span class="p">(</span>
+<span class="w">            </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">fx</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="mi">-1</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">fy</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="mi">-1</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">fz</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}));</span>
+
+<span class="w">        </span><span class="n">amrex</span><span class="o">::</span><span class="n">ParallelFor</span><span class="p">(</span><span class="n">bx</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">phi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">AMREX_D_TERM</span><span class="p">(</span><span class="w">  </span><span class="p">(</span><span class="n">fx</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fx</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)),</span>
+<span class="w">                                            </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">fy</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fy</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)),</span>
+<span class="w">                                            </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">fz</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fz</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">))));</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">use_async_arena=0</span></code> they come from <code class="docutils literal notranslate"><span class="pre">The_Arena()</span></code> instead, a common
+bug. In a GPU build, the error is then different in every run, and with the
+option on, the first step gives NaNs:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./ArenaNanOnFree<span class="w"> </span>inputs<span class="w"> </span><span class="nv">use_async_arena</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>amrex.arena_nan_on_free<span class="o">=</span><span class="m">0</span>
+<span class="go">Max error: 0.06777079043</span>
+<span class="go">FAILED</span>
+<span class="gp">$ </span>./ArenaNanOnFree<span class="w"> </span>inputs<span class="w"> </span><span class="nv">use_async_arena</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>amrex.arena_nan_on_free<span class="o">=</span><span class="m">1</span>
+<span class="go">Step 1: phi contains NaN</span>
+<span class="go">FAILED</span>
+</pre></div>
+</div>
+<p>To find the bug in your own code, call <code class="docutils literal notranslate"><span class="pre">mf.contains_nan(0,</span> <span class="pre">mf.nComp())</span></code> on
+the results of each function until you find the one that makes the first
+NaN, and look there for temporaries destroyed while kernels may still be
+using them. This form checks the valid cells only: with the option on, ghost
+cells that have not been filled yet can hold NaN in correct code. The option can also be turned on with the environment variable
+<code class="docutils literal notranslate"><span class="pre">AMREX_ARENA_NAN_ON_FREE=1</span></code>, e.g. for a whole test suite. It makes runs
+slower, and since the bug depends on timing, a run without NaNs does not
+prove that the code is correct.</p>
+<p>Run, in a GPU build:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cmake --build build --target Base_ArenaNanOnFree -j 8</span>
+<span class="go">cd build/Base/ArenaNanOnFree</span>
+<span class="go">./ArenaNanOnFree inputs</span>
 </pre></div>
 </div>
 </section>
