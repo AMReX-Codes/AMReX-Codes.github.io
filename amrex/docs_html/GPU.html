@@ -1873,10 +1873,21 @@ all their GPU work completed.  For example, <code class="code highlight cpp c++ 
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code> (described below), which combines it with
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>, by default for AMReX’s own linear operators
 (see <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MLMG</span><span class="o">::</span><span class="n">setNoGpuSync</span></code>).</p>
-<p>Inside a no-sync region, all GPU work should be launched on a single stream
-(e.g., by also using <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SingleStreamRegion</span></code>) unless the ordering
-between streams is managed explicitly.  When a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> or
-<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code> is destroyed inside the region, its data are released in a
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>To skip the implicit synchronizations, use <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code>
+or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> (described below), and do not switch
+AMReX’s GPU stream explicitly.  Inside such a region, AMReX does not
+always wait for the GPU before calling your functions (e.g., boundary,
+derive and tagging functions).  If they access data on the host, they must
+call <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">streamSynchronize</span><span class="p">()</span></code> first.</p>
+</div>
+<p>Inside a no-sync region (but not a stream-ordered region, i.e.,
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code>), all GPU
+work should be launched on a single stream (e.g., by also using
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">SingleStreamRegion</span></code>) unless the ordering between streams is managed
+explicitly.  In any no-sync region, when a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> or
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FArrayBox</span></code> is destroyed, its data are released in a
 stream-ordered fashion, whatever arena they were allocated from.  Such a
 temporary can therefore go out of scope while kernels using it are still
 queued on the current stream.  Other device memory that is allocated and
@@ -1950,6 +1961,11 @@ it is called inside a no-sync region.</p>
 <span class="p">}</span><span class="w"> </span><span class="c1">// The host waits here, unless the caller is in a no-sync region.</span>
 </pre></div>
 </div>
+<p>The two regions differ only at the end of the scope.
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code> does not wait there, so GPU work may still be
+running afterward, whereas <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code> waits unless it is
+inside another no-sync region (e.g., an outer <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code>).
+If unsure, use <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">DeferredSyncRegion</span></code>.</p>
 <p>Async output (<code class="docutils literal notranslate"><span class="pre">amrex.async_out=1</span></code>, see <a class="reference internal" href="IO.html#sec-io-async"><span class="std std-ref">Async Output</span></a>) started inside
 any no-sync region, including a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">StreamOrderedRegion</span></code>, waits for
 all GPU streams to finish before handing the data to the output thread.</p>
@@ -1989,9 +2005,9 @@ be running, but stream 0 waits for it on the GPU.</p></li>
 <p>So GPU work you queue afterward, including the next AMReX function or loop,
 sees the results, and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">streamSynchronize</span><span class="p">()</span></code> is enough before the
 host reads them. The rule does not hold in a plain <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">NoSyncRegion</span></code>
-that uses more than one stream. Code that queues work on other streams
-itself (with <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">Device</span><span class="o">::</span><span class="n">setStreamIndex</span></code> or a library’s own stream)
-must order that work before stream 0, or wait for it, to keep the rule.</p>
+that uses more than one stream, or if you switch AMReX’s stream explicitly.
+Code that queues work on a library’s own stream must order that work before
+stream 0, or wait for it, to keep the rule.</p>
 <p>Do not start an <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop, or call a <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code>-level function,
 inside an iteration of another <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code> loop. Nested <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MFIter</span></code>
 loops are not supported.</p>
