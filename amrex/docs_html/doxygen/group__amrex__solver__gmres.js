@@ -25,6 +25,7 @@ var group__amrex__solver__gmres =
       [ "apply", "classamrex_1_1GMRESMLMGT.html#ad353ecb2b027631fdedfb39e6e1b6f69", null ],
       [ "assign", "classamrex_1_1GMRESMLMGT.html#a138d24d2d6ebef04c5387fd7eec96a27", null ],
       [ "dotProduct", "classamrex_1_1GMRESMLMGT.html#a680d39500d23ee50adb54b1c991df90b", null ],
+      [ "dotProducts", "classamrex_1_1GMRESMLMGT.html#a9b9607357cf89928d20ae8413b96070e", null ],
       [ "getGMRES", "classamrex_1_1GMRESMLMGT.html#a471867142fafd2cbdacd862756bb7be6", null ],
       [ "getNumIters", "classamrex_1_1GMRESMLMGT.html#a3584e996a150386dbf8ee7b731ee3ffa", null ],
       [ "getResidualNorm", "classamrex_1_1GMRESMLMGT.html#aca83734d854ed846c8c16e8cba18ab0a", null ],

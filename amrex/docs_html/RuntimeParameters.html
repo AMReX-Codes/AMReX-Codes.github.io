@@ -199,6 +199,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_comms_arena_defragmentation"><code class="docutils literal notranslate"><span class="pre">amrex.the_comms_arena_defragmentation</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.use_separate_comms_arena"><code class="docutils literal notranslate"><span class="pre">amrex.use_separate_comms_arena</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.the_arena_is_managed"><code class="docutils literal notranslate"><span class="pre">amrex.the_arena_is_managed</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#amrex.arena_nan_on_free"><code class="docutils literal notranslate"><span class="pre">amrex.arena_nan_on_free</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.abort_on_out_of_gpu_memory"><code class="docutils literal notranslate"><span class="pre">amrex.abort_on_out_of_gpu_memory</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.mf.alloc_single_chunk"><code class="docutils literal notranslate"><span class="pre">amrex.mf.alloc_single_chunk</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#amrex.vector_growth_factor"><code class="docutils literal notranslate"><span class="pre">amrex.vector_growth_factor</span></code></a></li>
@@ -1483,6 +1484,21 @@ this one-time cost, for example by timing later steps separately.</p>
 <span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">the_arena_is_managed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">false</span></span><a class="headerlink" href="#amrex.the_arena_is_managed" title="Link to this definition"></a></dt>
 <dd><p>This controls if AMReX uses the managed memory for the main arena. This
 is only relevant for GPU runs.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="amrex.arena_nan_on_free">
+<span class="sig-prename descclassname"><span class="pre">amrex.</span></span><span class="sig-name descname"><span class="pre">arena_nan_on_free</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">false</span></span><a class="headerlink" href="#amrex.arena_nan_on_free" title="Link to this definition"></a></dt>
+<dd><p>If this is true, AMReX’s memory arenas fill memory with all-ones bytes
+when it is freed. Floating-point data then reads as quiet NaN and
+integers as -1. This helps find code that uses memory after freeing it,
+for example a GPU kernel still running when a temporary it uses is
+destroyed. It is meant for debugging and makes runs slower. In CPU
+builds it does not cover the main arena. Freeing arena memory from a
+GPU stream callback (e.g., a function passed to <code class="docutils literal notranslate"><span class="pre">cudaLaunchHostFunc</span></code>)
+is not supported with this option. It can also be turned on by
+setting the environment variable <code class="docutils literal notranslate"><span class="pre">AMREX_ARENA_NAN_ON_FREE=1</span></code>; this
+runtime parameter, if given, takes precedence.</p>
 </dd></dl>
 
 <dl class="py data">

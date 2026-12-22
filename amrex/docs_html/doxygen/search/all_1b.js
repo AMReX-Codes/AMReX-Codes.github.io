@@ -34,7 +34,7 @@ var searchData=
   ['_7eebcellflagfab_31',['~EBCellFlagFab',['../classamrex_1_1EBCellFlagFab.html#a56cf5fc06dc4b6e09eeed8f5139b4f50',1,'amrex::EBCellFlagFab']]],
   ['_7eebdatacollection_32',['~EBDataCollection',['../classamrex_1_1EBDataCollection.html#ac0a68c8f5a6914b596f4c47f43d2f6aa',1,'amrex::EBDataCollection']]],
   ['_7eebfarraybox_33',['~EBFArrayBox',['../classamrex_1_1EBFArrayBox.html#a655b9f308a0fed9d3a680828a63a976b',1,'amrex::EBFArrayBox']]],
-  ['_7eebfarrayboxfactory_34',['~EBFArrayBoxFactory',['../classamrex_1_1EBFArrayBoxFactory.html#acc29524f4cabd3655de95618b8744ef7',1,'amrex::EBFArrayBoxFactory']]],
+  ['_7eebfarrayboxfactory_34',['~EBFArrayBoxFactory',['../classamrex_1_1EBFArrayBoxFactory.html#a1493743d00863571cc148c5915b91dc3',1,'amrex::EBFArrayBoxFactory']]],
   ['_7eelixir_35',['~Elixir',['../classamrex_1_1Gpu_1_1Elixir.html#aaf8c50c534f3c06f0b7adf47ca0944f3',1,'amrex::Gpu::Elixir::~Elixir()'],['../classamrex_1_1Elixir.html#aaf8c50c534f3c06f0b7adf47ca0944f3',1,'amrex::Elixir::~Elixir()']]],
   ['_7eerrorfunc_36',['~ErrorFunc',['../classamrex_1_1ErrorRec_1_1ErrorFunc.html#af70f30880c5c75a565485bc4f588ac90',1,'amrex::ErrorRec::ErrorFunc']]],
   ['_7eerrorfunc2_37',['~ErrorFunc2',['../classamrex_1_1ErrorRec_1_1ErrorFunc2.html#a0a96ab151cdade77a13d8742e58fced0',1,'amrex::ErrorRec::ErrorFunc2']]],

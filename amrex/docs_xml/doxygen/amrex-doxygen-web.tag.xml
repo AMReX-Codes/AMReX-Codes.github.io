@@ -1637,9 +1637,11 @@
     <path>/home/runner/work/amrex/amrex/Src/Base/</path>
     <filename>AMReX__CArena_8cpp.html</filename>
     <includes id="AMReX__CArena_8H" name="AMReX_CArena.H" local="no" import="no" module="no" objc="no">AMReX_CArena.H</includes>
+    <includes id="AMReX__BackgroundThread_8H" name="AMReX_BackgroundThread.H" local="no" import="no" module="no" objc="no">AMReX_BackgroundThread.H</includes>
     <includes id="AMReX__BLassert_8H" name="AMReX_BLassert.H" local="no" import="no" module="no" objc="no">AMReX_BLassert.H</includes>
     <includes id="AMReX__Gpu_8H" name="AMReX_Gpu.H" local="no" import="no" module="no" objc="no">AMReX_Gpu.H</includes>
     <includes id="AMReX__ParallelReduce_8H" name="AMReX_ParallelReduce.H" local="no" import="no" module="no" objc="no">AMReX_ParallelReduce.H</includes>
+    <includes id="AMReX__ParmParse_8H" name="AMReX_ParmParse.H" local="no" import="no" module="no" objc="no">AMReX_ParmParse.H</includes>
     <namespace>amrex</namespace>
   </compound>
   <compound kind="file">
@@ -21755,6 +21757,20 @@
       <anchor>a77c2ae14a68569c5cdfc6c5e014af038</anchor>
       <arglist>() final</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>Initialize</name>
+      <anchorfile>classamrex_1_1CArena.html</anchorfile>
+      <anchor>a03e307472edcc6522dbb080218ff07e5</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>Finalize</name>
+      <anchorfile>classamrex_1_1CArena.html</anchorfile>
+      <anchor>a607182917c0f703b1fdc8df3923b0c66</anchor>
+      <arglist>()</arglist>
+    </member>
     <member kind="variable" static="yes">
       <type>static constexpr std::size_t</type>
       <name>DefaultHunkSize</name>
@@ -21782,6 +21798,20 @@
       <anchorfile>classamrex_1_1CArena.html</anchorfile>
       <anchor>a496e3022b2c758f0f8cde7b20f954066</anchor>
       <arglist>() final</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>fill_on_free</name>
+      <anchorfile>classamrex_1_1CArena.html</anchorfile>
+      <anchor>ac3b337f397ad0a6b9a295e1abc602699</anchor>
+      <arglist>(void *p, std::size_t nbytes)</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>wait_for_fill</name>
+      <anchorfile>classamrex_1_1CArena.html</anchorfile>
+      <anchor>a1bb195a517666bd50bf3cf90b0ec0249</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="variable" protection="protected">
       <type>std::vector&lt; std::pair&lt; void *, std::size_t &gt; &gt;</type>
@@ -21844,6 +21874,13 @@
       <name>carena_mutex</name>
       <anchorfile>classamrex_1_1CArena.html</anchorfile>
       <anchor>a445be9f2ccca25ca4d2c8db026400136</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="protected">
+      <type>bool</type>
+      <name>m_fill_pending</name>
+      <anchorfile>classamrex_1_1CArena.html</anchorfile>
+      <anchor>a0033292e1812d1575d2a6296a4a0567c</anchor>
       <arglist></arglist>
     </member>
     <member kind="friend" protection="protected">
@@ -27694,8 +27731,8 @@
       <type></type>
       <name>~EBFArrayBoxFactory</name>
       <anchorfile>classamrex_1_1EBFArrayBoxFactory.html</anchorfile>
-      <anchor>acc29524f4cabd3655de95618b8744ef7</anchor>
-      <arglist>() override=default</arglist>
+      <anchor>a1493743d00863571cc148c5915b91dc3</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -36316,6 +36353,13 @@
       <anchorfile>classamrex_1_1GMRESMLMGT.html</anchorfile>
       <anchor>a680d39500d23ee50adb54b1c991df90b</anchor>
       <arglist>(VEC const &amp;mf1, VEC const &amp;mf2) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>dotProducts</name>
+      <anchorfile>classamrex_1_1GMRESMLMGT.html</anchorfile>
+      <anchor>a9b9607357cf89928d20ae8413b96070e</anchor>
+      <arglist>(VEC const &amp;mf, Vector&lt; VEC const * &gt; const &amp;basis, Vector&lt; RT &gt; &amp;result) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -46932,8 +46976,8 @@
       <type>RT</type>
       <name>dotProductPrecond</name>
       <anchorfile>classamrex_1_1MLCellLinOpT.html</anchorfile>
-      <anchor>a37110a6d5cf422efd25f1a966dcd3af5</anchor>
-      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y) const final</arglist>
+      <anchor>ae406c79150508686ab6a44ec8b3d1afa</anchor>
+      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y, bool local=false) const final</arglist>
     </member>
     <member kind="function">
       <type>RT</type>
@@ -49365,8 +49409,8 @@
       <type>virtual RT</type>
       <name>dotProductPrecond</name>
       <anchorfile>classamrex_1_1MLLinOpT.html</anchorfile>
-      <anchor>a96396d7924dbdfd503b5bad5e2b029c3</anchor>
-      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y) const</arglist>
+      <anchor>a3135234ff156ba2bcf36405834fa4722</anchor>
+      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y, bool local=false) const</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual RT</type>
@@ -52116,8 +52160,8 @@
       <type>RT</type>
       <name>dotProductPrecond</name>
       <anchorfile>classamrex_1_1MLNodeLinOpT.html</anchorfile>
-      <anchor>a93cf48b48642c3c179dfb6e1aa348369</anchor>
-      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y) const final</arglist>
+      <anchor>a32ccc548c1a960e20676a631ff9c7e64</anchor>
+      <arglist>(Vector&lt; MF const * &gt; const &amp;x, Vector&lt; MF const * &gt; const &amp;y, bool local=false) const final</arglist>
     </member>
     <member kind="function">
       <type>RT</type>

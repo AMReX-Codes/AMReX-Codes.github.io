@@ -133,6 +133,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a821dec52fa233a2c160dcde74401d868"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the 2-norm of <code class="param">mf</code> using the multigrid operator's weighting.  <br /></td></tr>
 <tr class="memitem:a680d39500d23ee50adb54b1c991df90b" id="r_a680d39500d23ee50adb54b1c991df90b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a58326c59efaee01db3f1d4c798d4e238">RT</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a680d39500d23ee50adb54b1c991df90b">dotProduct</a> (<a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;mf1, <a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;mf2) const</td></tr>
 <tr class="memdesc:a680d39500d23ee50adb54b1c991df90b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the preconditioner-aware dot product between <code class="param">mf1</code> and <code class="param">mf2</code>.  <br /></td></tr>
+<tr class="memitem:a9b9607357cf89928d20ae8413b96070e" id="r_a9b9607357cf89928d20ae8413b96070e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b9607357cf89928d20ae8413b96070e">dotProducts</a> (<a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;mf, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const * &gt; const &amp;basis, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#a58326c59efaee01db3f1d4c798d4e238">RT</a> &gt; &amp;result) const</td></tr>
+<tr class="memdesc:a9b9607357cf89928d20ae8413b96070e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot products of <code class="param">mf</code> with each vector in <code class="param">basis</code>, using one collective reduction.  <br /></td></tr>
 <tr class="memitem:ad353ecb2b027631fdedfb39e6e1b6f69" id="r_ad353ecb2b027631fdedfb39e6e1b6f69"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad353ecb2b027631fdedfb39e6e1b6f69">apply</a> (<a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> &amp;lhs, <a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;rhs) const</td></tr>
 <tr class="memdesc:ad353ecb2b027631fdedfb39e6e1b6f69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the operator supplied to the constructor.  <br /></td></tr>
 <tr class="memitem:afa85a1ef64f688b12e857eba9c442281" id="r_afa85a1ef64f688b12e857eba9c442281"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa85a1ef64f688b12e857eba9c442281">precond</a> (<a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> &amp;lhs, <a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;rhs) const</td></tr>
@@ -340,6 +342,9 @@ template&lt;typename MF&gt; </div>
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename MF&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">auto <a class="el" href="classamrex_1_1GMRESMLMGT.html">amrex::GMRESMLMGT</a>&lt; MF &gt;::dotProduct </td>
@@ -352,9 +357,44 @@ template&lt;typename MF&gt; </div>
           <td class="paramtype"><a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>mf2</em></span>&#160;) const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Return the preconditioner-aware dot product between <code class="param">mf1</code> and <code class="param">mf2</code>. </p>
+
+</div>
+</div>
+<a id="a9b9607357cf89928d20ae8413b96070e" name="a9b9607357cf89928d20ae8413b96070e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b9607357cf89928d20ae8413b96070e">&#9670;&#160;</a></span>dotProducts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MF&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1GMRESMLMGT.html">amrex::GMRESMLMGT</a>&lt; MF &gt;::dotProducts </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>mf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#a4026a664e44c7fb70195946b2aff6fc9">VEC</a> const * &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>basis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#a58326c59efaee01db3f1d4c798d4e238">RT</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dot products of <code class="param">mf</code> with each vector in <code class="param">basis</code>, using one collective reduction. </p>
 
 </div>
 </div>

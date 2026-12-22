@@ -2217,6 +2217,14 @@ When tracking down a CUDA launch error, <code class="code highlight cpp c++ docu
 be used to synchronize the device, the current GPU stream, or all GPU
 streams, respectively, and track down the specific launch that causes the
 error. This error-checking macro will not return any information for SYCL.</p>
+<p>A common GPU bug is freeing memory while a kernel that uses it is still
+running, for example when a temporary goes out of scope without a
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">Gpu</span><span class="o">::</span><span class="n">streamSynchronize</span><span class="p">()</span></code>. Such a bug often goes unnoticed, because
+the memory usually still holds the old values. To find it, run with
+<code class="docutils literal notranslate"><span class="pre">amrex.arena_nan_on_free=1</span></code> or the environment variable
+<code class="docutils literal notranslate"><span class="pre">AMREX_ARENA_NAN_ON_FREE=1</span></code>. Memory freed to AMReX’s arenas is then
+overwritten, so that floating-point values read as NaN. This makes runs
+slower and is meant for debugging only.</p>
 </section>
 <section id="particle-support">
 <h1>Particle Support<a class="headerlink" href="#particle-support" title="Link to this heading"></a></h1>

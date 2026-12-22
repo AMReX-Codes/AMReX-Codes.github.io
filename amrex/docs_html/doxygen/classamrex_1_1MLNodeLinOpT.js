@@ -21,7 +21,7 @@ var classamrex_1_1MLNodeLinOpT =
     [ "buildMGHierarchy", "classamrex_1_1MLNodeLinOpT.html#a49770750c11ae6c218ac2ad54671d31b", null ],
     [ "correctionResidual", "classamrex_1_1MLNodeLinOpT.html#a1f99b4434054051cf9c434dfb8904492", null ],
     [ "define", "classamrex_1_1MLNodeLinOpT.html#a7295821bbb6de8916c714a93c3aa83ab", null ],
-    [ "dotProductPrecond", "classamrex_1_1MLNodeLinOpT.html#a93cf48b48642c3c179dfb6e1aa348369", null ],
+    [ "dotProductPrecond", "classamrex_1_1MLNodeLinOpT.html#a32ccc548c1a960e20676a631ff9c7e64", null ],
     [ "Fapply", "classamrex_1_1MLNodeLinOpT.html#a606f4a3354618e6ceaaec2d96ae5bd3e", null ],
     [ "fillAlgMatrix", "classamrex_1_1MLNodeLinOpT.html#a5290f01782a18085dd50d520a8d7649a", null ],
     [ "fillRHS", "classamrex_1_1MLNodeLinOpT.html#a0fb6f685d27be137ee71070be86d20db", null ],

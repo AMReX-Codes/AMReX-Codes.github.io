@@ -33,7 +33,7 @@ var classamrex_1_1MLCellLinOpT =
     [ "computeCFLimiter", "classamrex_1_1MLCellLinOpT.html#a1471755a8549171c5f40bcdb0ed03692", null ],
     [ "correctionResidual", "classamrex_1_1MLCellLinOpT.html#a51480d2022ad9346d6eb11f3cbfd631a", null ],
     [ "define", "classamrex_1_1MLCellLinOpT.html#aa6df034e49814000ac0304a3579890b6", null ],
-    [ "dotProductPrecond", "classamrex_1_1MLCellLinOpT.html#a37110a6d5cf422efd25f1a966dcd3af5", null ],
+    [ "dotProductPrecond", "classamrex_1_1MLCellLinOpT.html#ae406c79150508686ab6a44ec8b3d1afa", null ],
     [ "endPrecondBC", "classamrex_1_1MLCellLinOpT.html#a3edbe84b38cdfad3b9de1710151ba787", null ],
     [ "Fapply", "classamrex_1_1MLCellLinOpT.html#a3841e981caa197033fcd74eee93f0daf", null ],
     [ "FFlux", "classamrex_1_1MLCellLinOpT.html#afe5923a535c1b1f50aaf4e04cc5dc589", null ],

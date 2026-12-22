@@ -38,7 +38,7 @@ var classamrex_1_1MLLinOpT =
     [ "doAgglomeration", "classamrex_1_1MLLinOpT.html#a33e77669d6f0da47f28959678db508e4", null ],
     [ "doConsolidation", "classamrex_1_1MLLinOpT.html#add56650e9ecd05e16a7f2f71bcbe7c9b", null ],
     [ "doSemicoarsening", "classamrex_1_1MLLinOpT.html#aa99dea32527b34287aa64542b5545256", null ],
-    [ "dotProductPrecond", "classamrex_1_1MLLinOpT.html#a96396d7924dbdfd503b5bad5e2b029c3", null ],
+    [ "dotProductPrecond", "classamrex_1_1MLLinOpT.html#a3135234ff156ba2bcf36405834fa4722", null ],
     [ "dpInfo", "classamrex_1_1MLLinOpT.html#ab1ae8fd38fce27f4f3d8a3c0529187fc", null ],
     [ "endPrecondBC", "classamrex_1_1MLLinOpT.html#a9e00df855bac527e0d4a11a5c31eb435", null ],
     [ "Factory", "classamrex_1_1MLLinOpT.html#a23933063b2982e47f97dcc3f0adbaec6", null ],
