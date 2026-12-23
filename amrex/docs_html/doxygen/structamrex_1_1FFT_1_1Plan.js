@@ -16,6 +16,7 @@ var structamrex_1_1FFT_1_1Plan =
     [ "init_r2r", "structamrex_1_1FFT_1_1Plan.html#a5bd556d4b6acd1ea75a0bd83c58fa18e", null ],
     [ "pack_r2r_buffer", "structamrex_1_1FFT_1_1Plan.html#a6290c31392b5e57ad4487d10ba742a2a", null ],
     [ "set_ptrs", "structamrex_1_1FFT_1_1Plan.html#ae0328039c31339c8e6d522bafa448c43", null ],
+    [ "type1_N", "structamrex_1_1FFT_1_1Plan.html#ad5d7806a69765089bd4857496e9d7234", null ],
     [ "unpack_r2r_buffer", "structamrex_1_1FFT_1_1Plan.html#a28a8099234f1d2adf12743efe3efff7e", null ],
     [ "defined", "structamrex_1_1FFT_1_1Plan.html#adcb6a055c0d510ef07b9dbb7da1621a4", null ],
     [ "defined2", "structamrex_1_1FFT_1_1Plan.html#a4fccdeff1f411720917139f2bb045197", null ],

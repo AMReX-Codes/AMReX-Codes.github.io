@@ -1,5 +1,7 @@
 var NAVTREEINDEX59 =
 {
+"namespaceamrex_1_1Math.html#a27610e20c205db0ff72d5a1691e3f7e8":[2,0,0,19,9],
+"namespaceamrex_1_1Math.html#a2b4554b4a0469a6ba03b671bba656d18":[2,0,0,19,21],
 "namespaceamrex_1_1Math.html#a3c35c52ce1cf31103992e7383be8e7fb":[2,0,0,19,19],
 "namespaceamrex_1_1Math.html#a432fec91e1e245a27f7e53004b5aa84e":[2,0,0,19,4],
 "namespaceamrex_1_1Math.html#a49108631fbe797e0b4f4532332081e86":[2,0,0,19,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX59 =
 "namespaceamrex_1_1VectorGrowthStrategy.html#a23797f03fc4dcc6e5448b9a8e0695d14":[2,0,0,27,4],
 "namespaceamrex_1_1VectorGrowthStrategy.html#a2afcd7a898bfccec154ad83db5165aab":[2,0,0,27,3],
 "namespaceamrex_1_1VectorGrowthStrategy.html#a41878a0e62c1df914fba3fda248ea56d":[2,0,0,27,5],
-"namespaceamrex_1_1VectorGrowthStrategy.html#a8ef1324687971e98cff6d9df253b95fa":[2,0,0,27,0],
-"namespaceamrex_1_1VectorGrowthStrategy.html#ae40903e99ce2fa70dfcfbc71e8e1f9d1":[2,0,0,27,2],
-"namespaceamrex_1_1algoim.html":[2,0,0,33]
+"namespaceamrex_1_1VectorGrowthStrategy.html#a8ef1324687971e98cff6d9df253b95fa":[2,0,0,27,0]
 };

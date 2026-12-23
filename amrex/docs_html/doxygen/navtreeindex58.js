@@ -11,6 +11,7 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0a965dbaac085fc891bfbbd4f9d145bbc8":[2,0,0,39,14,0],
 "namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0af6cb3e816496528d4187db53bc66567f":[2,0,0,39,14,2],
 "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964":[2,0,0,39,12],
+"namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a4ee8651dcf6fef892f6124c812b6b06d":[2,0,0,39,12,4],
 "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd":[2,0,0,39,12,3],
 "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964aa2b6f2a6066ed8700d83335fc50a2b8e":[2,0,0,39,12,2],
 "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964acc935c5faf4c8f7a0468d7552a9b8138":[2,0,0,39,12,1],
@@ -34,6 +35,7 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70ac70bb61e81cea6f173b53118b81b8777":[2,0,0,39,16,3],
 "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70acd22f1d30583eed691425160cda56334":[2,0,0,39,16,9],
 "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70ae61120a0b13890f759569a04b035054a":[2,0,0,39,16,4],
+"namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70ae7875c2d4e3af97f67bba54258fd8dd0":[2,0,0,39,16,12],
 "namespaceamrex_1_1FGColor.html":[1,15,1],
 "namespaceamrex_1_1FGColor.html#a06499b8d0da3f3ab7bd99745820f6f33":[2,0,0,3,9],
 "namespaceamrex_1_1FGColor.html#a080b20c9b78c553919c4563ddd75ff1e":[2,0,0,3,16],
@@ -247,7 +249,5 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1Math.html":[2,0,0,19],
 "namespaceamrex_1_1Math.html#a04397575fd751dc38b18cbe3fc0150f4":[2,0,0,19,11],
 "namespaceamrex_1_1Math.html#a199e918d7328e65a8af2cf79ee007a59":[2,0,0,19,14],
-"namespaceamrex_1_1Math.html#a21ccf14b84c98ae83de6f8e9efb45d45":[2,0,0,19,18],
-"namespaceamrex_1_1Math.html#a27610e20c205db0ff72d5a1691e3f7e8":[2,0,0,19,9],
-"namespaceamrex_1_1Math.html#a2b4554b4a0469a6ba03b671bba656d18":[2,0,0,19,21]
+"namespaceamrex_1_1Math.html#a21ccf14b84c98ae83de6f8e9efb45d45":[2,0,0,19,18]
 };

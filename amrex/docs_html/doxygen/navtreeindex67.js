@@ -1,5 +1,9 @@
 var NAVTREEINDEX67 =
 {
+"structamrex_1_1FabCopyDescriptor.html#abe60f2cf30aac61d68454a6823d1e3a4":[2,0,0,157,10],
+"structamrex_1_1FabCopyDescriptor.html#abe60f2cf30aac61d68454a6823d1e3a4":[4,0,0,129,10],
+"structamrex_1_1FabCopyDescriptor.html#abf33adc9a73450887814df15429e64ac":[2,0,0,157,15],
+"structamrex_1_1FabCopyDescriptor.html#abf33adc9a73450887814df15429e64ac":[4,0,0,129,15],
 "structamrex_1_1FabCopyDescriptor.html#acbfb910d7582f3e32b2e263e1581e382":[2,0,0,157,11],
 "structamrex_1_1FabCopyDescriptor.html#acbfb910d7582f3e32b2e263e1581e382":[4,0,0,129,11],
 "structamrex_1_1FabCopyDescriptor.html#ad3452f40f7460d04c39e99172fc9d2f7":[2,0,0,157,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX67 =
 "structamrex_1_1Gpu_1_1DeviceToDevice.html":[2,0,0,6,10],
 "structamrex_1_1Gpu_1_1DeviceToDevice.html":[4,0,0,1,9],
 "structamrex_1_1Gpu_1_1DeviceToHost.html":[2,0,0,6,9],
-"structamrex_1_1Gpu_1_1DeviceToHost.html":[4,0,0,1,8],
-"structamrex_1_1Gpu_1_1ExecConfig.html":[2,0,0,6,24],
-"structamrex_1_1Gpu_1_1ExecConfig.html":[4,0,0,1,23],
-"structamrex_1_1Gpu_1_1ExecConfig.html#accbd2f03dfd3ca35ab4d265c68ba102a":[2,0,0,6,24,0],
-"structamrex_1_1Gpu_1_1ExecConfig.html#accbd2f03dfd3ca35ab4d265c68ba102a":[4,0,0,1,23,0]
+"structamrex_1_1Gpu_1_1DeviceToHost.html":[4,0,0,1,8]
 };

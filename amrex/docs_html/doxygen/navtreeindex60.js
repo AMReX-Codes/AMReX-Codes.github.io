@@ -1,5 +1,7 @@
 var NAVTREEINDEX60 =
 {
+"namespaceamrex_1_1VectorGrowthStrategy.html#ae40903e99ce2fa70dfcfbc71e8e1f9d1":[2,0,0,27,2],
+"namespaceamrex_1_1algoim.html":[2,0,0,33],
 "namespaceamrex_1_1algoim.html#a2c8ca6ff2da3fdde81370a1dd00c9416":[2,0,0,33,2],
 "namespaceamrex_1_1algoim.html#a6784c63be461e49a81c5c587605674e4":[2,0,0,33,0],
 "namespaceamrex_1_1algoim.html#a6b99c75e6fa2d79faaa75829b765049e":[2,0,0,33,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX60 =
 "structamrex_1_1AmrAssignGrid.html":[2,0,0,480],
 "structamrex_1_1AmrAssignGrid.html":[4,0,0,452],
 "structamrex_1_1AmrAssignGrid.html#a34d743ea0713f912d08dec0a20cdaa38":[2,0,0,480,4],
-"structamrex_1_1AmrAssignGrid.html#a34d743ea0713f912d08dec0a20cdaa38":[4,0,0,452,4],
-"structamrex_1_1AmrAssignGrid.html#a3c5745e3fb6016f3be7777b00c7a458f":[2,0,0,480,0],
-"structamrex_1_1AmrAssignGrid.html#a3c5745e3fb6016f3be7777b00c7a458f":[4,0,0,452,0]
+"structamrex_1_1AmrAssignGrid.html#a34d743ea0713f912d08dec0a20cdaa38":[4,0,0,452,4]
 };

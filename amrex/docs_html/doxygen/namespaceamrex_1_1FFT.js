@@ -16,7 +16,8 @@ var namespaceamrex_1_1FFT =
       [ "periodic", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964ae6ffdec5e14fce371eb7ae99edebbbee", null ],
       [ "even", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964acc935c5faf4c8f7a0468d7552a9b8138", null ],
       [ "odd", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964aa2b6f2a6066ed8700d83335fc50a2b8e", null ],
-      [ "even_node", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd", null ]
+      [ "even_node", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd", null ],
+      [ "odd_node", "namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a4ee8651dcf6fef892f6124c812b6b06d", null ]
     ] ],
     [ "CommStrategy", "namespaceamrex_1_1FFT.html#a07ce886f28f4f4d4d7825a6708aa77f4", [
       [ "automatic", "namespaceamrex_1_1FFT.html#a07ce886f28f4f4d4d7825a6708aa77f4a2bd9c0ed00116be1258e0cc66617d7c8", null ],
@@ -47,7 +48,8 @@ var namespaceamrex_1_1FFT =
       [ "r2r_oo_b", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70a1fdfc79a761ab9439d9e340839e1a2f9", null ],
       [ "r2r_eo", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70acd22f1d30583eed691425160cda56334", null ],
       [ "r2r_oe", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70a4ee907351a59cc0ee8d584bf9a38d71b", null ],
-      [ "r2r_ee_node", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70a2e9ad4c2cce9792029640e504a106aa7", null ]
+      [ "r2r_ee_node", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70a2e9ad4c2cce9792029640e504a106aa7", null ],
+      [ "r2r_oo_node", "namespaceamrex_1_1FFT.html#aab68145bf2931040e7ebba7ac2b15f70ae7875c2d4e3af97f67bba54258fd8dd0", null ]
     ] ],
     [ "amrex_get_enum_traits", "namespaceamrex_1_1FFT.html#a542661e8b1666720daf3bd3c0149d829", null ],
     [ "amrex_get_enum_traits", "namespaceamrex_1_1FFT.html#a93aa4941cfa7e1664b3ff47dabcdfc2d", null ],

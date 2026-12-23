@@ -254,25 +254,88 @@ of transformation are supported, not just from real to complex.</p>
 </section>
 <section id="fft-r2x-class">
 <span id="sec-fft-r2x"></span><h1>FFT::R2X Class<a class="headerlink" href="#fft-r2x-class" title="Link to this heading"></a></h1>
-<p>Class template <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span></code> performs parallel real-to-real and mixed
-periodic/cosine/sine transforms on AMReX <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> containers. Each
-coordinate direction takes a low/high pair of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span></code> values:</p>
+<p>Class template <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span></code> supports Fourier, cosine and sine transforms
+of real data. The transform in each direction is chosen by a pair of
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span></code> values, which give the symmetry of the data at the low
+and high ends.</p>
 <ul class="simple">
-<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">periodic</span><span class="p">,</span><span class="w"> </span><span class="n">periodic</span><span class="p">)</span></code>: standard DFT (logical period <span class="math notranslate nohighlight">\(n\)</span>).</p></li>
-<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even</span><span class="p">,</span><span class="w"> </span><span class="n">even</span><span class="p">)</span></code>: DCT-II forward / DCT-III backward, mirror symmetry
-half a cell outside the endpoints (logical period <span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
-<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">odd</span><span class="p">,</span><span class="w"> </span><span class="n">odd</span><span class="p">)</span></code>: DST-II forward / DST-III backward, anti-symmetry half a
-cell outside the endpoints (logical period <span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
-<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even</span><span class="p">,</span><span class="w"> </span><span class="n">odd</span><span class="p">)</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">odd</span><span class="p">,</span><span class="w"> </span><span class="n">even</span><span class="p">)</span></code>: DCT-IV and DST-IV (logical period
-<span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
-<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even_node</span><span class="p">,</span><span class="w"> </span><span class="n">even_node</span><span class="p">)</span></code>: DCT-I (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFTW_REDFT00</span></code>), mirror symmetry
-about the first and last data points themselves (logical period
-<span class="math notranslate nohighlight">\(2(n-1)\)</span>). It is self-inverse up to <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">scalingFactor</span><span class="p">()</span></code>, requires at
-least 2 points in any transformed direction, and performs best when
-<span class="math notranslate nohighlight">\(n-1\)</span> (rather than <span class="math notranslate nohighlight">\(n\)</span>) is a fast FFT length.</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd</span></code>: even or odd about the point half a grid
+spacing outside the first or last data point, such as a domain face for
+cell-centered data.</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even_node</span></code>: even about the first or last data point.</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd_node</span></code>: odd about the point one grid spacing outside the first or
+last data point. The data are zero there and are not stored.</p></li>
 </ul>
-<p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span><span class="o">::</span><span class="n">scalingFactor</span><span class="p">()</span></code> returns the reciprocal of the product of the
-logical periods over all transformed directions.</p>
+<p>The table below lists the pairs and their transforms, using the names of
+FFTW’s real-to-real kinds.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Boundary pair</p></th>
+<th class="head"><p>Forward transform</p></th>
+<th class="head"><p>Backward transform</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">periodic</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">periodic</span></code></p></td>
+<td><p>DFT</p></td>
+<td><p>inverse DFT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even</span></code></p></td>
+<td><p>REDFT10 (DCT-II)</p></td>
+<td><p>REDFT01 (DCT-III)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd</span></code></p></td>
+<td><p>RODFT10 (DST-II)</p></td>
+<td><p>RODFT01 (DST-III)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd</span></code></p></td>
+<td><p>REDFT11 (DCT-IV)</p></td>
+<td><p>REDFT11 (DCT-IV)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even</span></code></p></td>
+<td><p>RODFT11 (DST-IV)</p></td>
+<td><p>RODFT11 (DST-IV)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even_node</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even_node</span></code></p></td>
+<td><p>REDFT00 (DCT-I)</p></td>
+<td><p>REDFT00 (DCT-I)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd_node</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd_node</span></code></p></td>
+<td><p>RODFT00 (DST-I)</p></td>
+<td><p>RODFT00 (DST-I)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even_node</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd_node</span></code></p></td>
+<td><p>REDFT01 (DCT-III)</p></td>
+<td><p>REDFT10 (DCT-II)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">odd_node</span></code>, <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">even_node</span></code></p></td>
+<td><p>RODFT01 (DST-III)</p></td>
+<td><p>RODFT10 (DST-II)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Other pairings are not supported. DCT-I requires at least 2 points. It
+performs best when <span class="math notranslate nohighlight">\(n-1\)</span>, rather than <span class="math notranslate nohighlight">\(n\)</span>, is a fast FFT length,
+and DST-I when <span class="math notranslate nohighlight">\(n+1\)</span> is. A forward transform followed by a backward
+transform scales the data by <span class="math notranslate nohighlight">\(n\)</span> in a periodic direction with
+<span class="math notranslate nohighlight">\(n\)</span> points, <span class="math notranslate nohighlight">\(2(n-1)\)</span> for DCT-I, <span class="math notranslate nohighlight">\(2(n+1)\)</span> for DST-I, and
+<span class="math notranslate nohighlight">\(2n\)</span> otherwise. <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">R2X</span><span class="o">::</span><span class="n">scalingFactor</span><span class="p">()</span></code> returns the inverse of the
+product over the transformed directions. Below is an example.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="p">,</span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">&gt;</span><span class="p">,</span><span class="n">AMREX_SPACEDIM</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bc</span>
+<span class="w">    </span><span class="p">{</span><span class="n">AMREX_D_DECL</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even_node</span><span class="p">,</span><span class="w"> </span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even_node</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd</span><span class="p">,</span><span class="w"> </span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">periodic</span><span class="p">,</span><span class="w"> </span><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">periodic</span><span class="p">))};</span>
+<span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span><span class="w"> </span><span class="nf">r2x</span><span class="p">(</span><span class="n">geom</span><span class="p">.</span><span class="n">Domain</span><span class="p">(),</span><span class="w"> </span><span class="n">bc</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">scaling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r2x</span><span class="p">.</span><span class="n">scalingFactor</span><span class="p">();</span>
+<span class="n">r2x</span><span class="p">.</span><span class="n">forwardThenBackward</span><span class="p">(</span><span class="n">mfin</span><span class="p">,</span><span class="w"> </span><span class="n">mfout</span><span class="p">,</span>
+<span class="w">    </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="n">AMREX_GPU_DEVICE</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sp</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">scaling</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+</pre></div>
+</div>
+<p>The spectral data passed to the function are real unless a direction is
+periodic.</p>
 </section>
 <section id="poisson-solver">
 <h1>Poisson Solver<a class="headerlink" href="#poisson-solver" title="Link to this heading"></a></h1>
@@ -282,7 +345,8 @@ logical periods over all transformed directions.</p>
 <p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Poisson</span></code> supports periodic (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">periodic</span></code>),
 homogeneous Neumann (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even</span></code>), and homogeneous Dirichlet
 (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd</span></code>) boundaries using FFT; <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even_node</span></code>
-is not supported by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Poisson</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">PoissonHybrid</span></code>. Below is an example of
+and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd_node</span></code> are not supported by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Poisson</span></code> or
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">PoissonHybrid</span></code>. Below is an example of
 using the solver.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Geometry</span><span class="w"> </span><span class="nf">geom</span><span class="p">(...);</span>
 <span class="n">MultiFab</span><span class="w"> </span><span class="nf">soln</span><span class="p">(...);</span>

@@ -142,10 +142,14 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a07ce886f28f4f4d4d7825a6708aa77f4a09f2839323bd93ef1a409b35b67a2d17">alltoall</a>
  }</td></tr>
 <tr class="memdesc:a07ce886f28f4f4d4d7825a6708aa77f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the distributed transposes exchange data between processes.  <a href="#a07ce886f28f4f4d4d7825a6708aa77f4">More...</a><br /></td></tr>
-<tr class="memitem:a2a5b9696bd31b9e62eb1fda9e2bb9964" id="r_a2a5b9696bd31b9e62eb1fda9e2bb9964"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964">Boundary</a> : int { <a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964ae6ffdec5e14fce371eb7ae99edebbbee">periodic</a>
+<tr class="memitem:a2a5b9696bd31b9e62eb1fda9e2bb9964" id="r_a2a5b9696bd31b9e62eb1fda9e2bb9964"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964">Boundary</a> : int { <br />
+&#160;&#160;<a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964ae6ffdec5e14fce371eb7ae99edebbbee">periodic</a>
 , <a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964acc935c5faf4c8f7a0468d7552a9b8138">even</a>
 , <a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964aa2b6f2a6066ed8700d83335fc50a2b8e">odd</a>
 , <a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd">even_node</a>
+, <br />
+&#160;&#160;<a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964a4ee8651dcf6fef892f6124c812b6b06d">odd_node</a>
+<br />
  }</td></tr>
 <tr class="memdesc:a2a5b9696bd31b9e62eb1fda9e2bb9964"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boundary types for FFT::R2X and the FFT Poisson solvers.  <a href="#a2a5b9696bd31b9e62eb1fda9e2bb9964">More...</a><br /></td></tr>
 <tr class="memitem:aab68145bf2931040e7ebba7ac2b15f70" id="r_aab68145bf2931040e7ebba7ac2b15f70"><td class="memItemLeft" align="right" valign="top">enum struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab68145bf2931040e7ebba7ac2b15f70">Kind</a> { <br />
@@ -163,6 +167,8 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#aab68145bf2931040e7ebba7ac2b15f70acd22f1d30583eed691425160cda56334">r2r_eo</a>
 , <a class="el" href="#aab68145bf2931040e7ebba7ac2b15f70a4ee907351a59cc0ee8d584bf9a38d71b">r2r_oe</a>
 , <a class="el" href="#aab68145bf2931040e7ebba7ac2b15f70a2e9ad4c2cce9792029640e504a106aa7">r2r_ee_node</a>
+, <br />
+&#160;&#160;<a class="el" href="#aab68145bf2931040e7ebba7ac2b15f70ae7875c2d4e3af97f67bba54258fd8dd0">r2r_oo_node</a>
 <br />
  }</td></tr>
 </table><table class="memberdecls">
@@ -217,15 +223,18 @@ template&lt;typename T = Real, <a class="el" href="#a28c4d0ce41c89d0d14f83d98b45
 
 <p><a class="el" href="#a2a5b9696bd31b9e62eb1fda9e2bb9964" title="Boundary types for FFT::R2X and the FFT Poisson solvers.">Boundary</a> types for <a class="el" href="classamrex_1_1FFT_1_1R2X.html" title="Discrete Fourier Transform.">FFT::R2X</a> and the <a class="el" href="namespaceamrex_1_1FFT.html">FFT</a> <a class="el" href="classamrex_1_1FFT_1_1Poisson.html" title="Poisson solver for periodic, Dirichlet &amp; Neumann boundaries using FFT.">Poisson</a> solvers. </p>
 <ul>
-<li>periodic: periodic domain (DFT).</li>
-<li>even / odd: symmetry / antisymmetry half a spacing outside the endpoints (DCT/DST II-IV).</li>
-<li>even_node: symmetry about the first and last data points (DCT-I, FFTW_REDFT00), logical period 2*(n-1). Must be paired with even_node; not supported by <a class="el" href="classamrex_1_1FFT_1_1Poisson.html" title="Poisson solver for periodic, Dirichlet &amp; Neumann boundaries using FFT.">FFT::Poisson</a> or <a class="el" href="classamrex_1_1FFT_1_1PoissonHybrid.html" title="3D Poisson solver for periodic, Dirichlet &amp; Neumann boundaries in the first two dimensions,...">FFT::PoissonHybrid</a>. </li>
+<li>periodic: must be paired with periodic.</li>
+<li>even, odd: even or odd about the point half a grid spacing outside the first or last data point.</li>
+<li>even_node: even about the first or last data point.</li>
+<li>odd_node: odd about the point one grid spacing outside the first or last data point, where the data are zero and not stored.</li>
 </ul>
+<p>even and odd can be paired with each other, and so can even_node and odd_node. For n points, (even_node,even_node) is the DCT-I, which requires n &gt; 1, and (odd_node,odd_node) is the DST-I. <a class="el" href="classamrex_1_1FFT_1_1Poisson.html" title="Poisson solver for periodic, Dirichlet &amp; Neumann boundaries using FFT.">FFT::Poisson</a> and <a class="el" href="classamrex_1_1FFT_1_1PoissonHybrid.html" title="3D Poisson solver for periodic, Dirichlet &amp; Neumann boundaries in the first two dimensions,...">FFT::PoissonHybrid</a> do not support even_node and odd_node. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2a5b9696bd31b9e62eb1fda9e2bb9964ae6ffdec5e14fce371eb7ae99edebbbee" name="a2a5b9696bd31b9e62eb1fda9e2bb9964ae6ffdec5e14fce371eb7ae99edebbbee"></a>periodic&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2a5b9696bd31b9e62eb1fda9e2bb9964acc935c5faf4c8f7a0468d7552a9b8138" name="a2a5b9696bd31b9e62eb1fda9e2bb9964acc935c5faf4c8f7a0468d7552a9b8138"></a>even&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2a5b9696bd31b9e62eb1fda9e2bb9964aa2b6f2a6066ed8700d83335fc50a2b8e" name="a2a5b9696bd31b9e62eb1fda9e2bb9964aa2b6f2a6066ed8700d83335fc50a2b8e"></a>odd&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd" name="a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd"></a>even_node&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2a5b9696bd31b9e62eb1fda9e2bb9964a4ee8651dcf6fef892f6124c812b6b06d" name="a2a5b9696bd31b9e62eb1fda9e2bb9964a4ee8651dcf6fef892f6124c812b6b06d"></a>odd_node&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -347,6 +356,7 @@ template&lt;typename T = Real, <a class="el" href="#a28c4d0ce41c89d0d14f83d98b45
 <tr><td class="fieldname"><a id="aab68145bf2931040e7ebba7ac2b15f70acd22f1d30583eed691425160cda56334" name="aab68145bf2931040e7ebba7ac2b15f70acd22f1d30583eed691425160cda56334"></a>r2r_eo&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aab68145bf2931040e7ebba7ac2b15f70a4ee907351a59cc0ee8d584bf9a38d71b" name="aab68145bf2931040e7ebba7ac2b15f70a4ee907351a59cc0ee8d584bf9a38d71b"></a>r2r_oe&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aab68145bf2931040e7ebba7ac2b15f70a2e9ad4c2cce9792029640e504a106aa7" name="aab68145bf2931040e7ebba7ac2b15f70a2e9ad4c2cce9792029640e504a106aa7"></a>r2r_ee_node&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aab68145bf2931040e7ebba7ac2b15f70ae7875c2d4e3af97f67bba54258fd8dd0" name="aab68145bf2931040e7ebba7ac2b15f70ae7875c2d4e3af97f67bba54258fd8dd0"></a>r2r_oo_node&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
