@@ -1,5 +1,8 @@
 var NAVTREEINDEX58 =
 {
+"namespaceamrex_1_1FFT.html#a07ce886f28f4f4d4d7825a6708aa77f4a3779d41a9b0647be73d3000f2a283f22":[2,0,0,39,13,1],
+"namespaceamrex_1_1FFT.html#a07ce886f28f4f4d4d7825a6708aa77f4a41e6ccca7462b34d43b6a760723cc670":[2,0,0,39,13,2],
+"namespaceamrex_1_1FFT.html#a12238fd8378b606132f91cde7ab5b979":[2,0,0,39,19],
 "namespaceamrex_1_1FFT.html#a1c6608e4b5b62dc02da17aa9ac6537b1":[2,0,0,39,20],
 "namespaceamrex_1_1FFT.html#a22341354ab53d4803156e7880cfac99a":[2,0,0,39,11],
 "namespaceamrex_1_1FFT.html#a28c4d0ce41c89d0d14f83d98b45375c0":[2,0,0,39,14],
@@ -246,8 +249,5 @@ var NAVTREEINDEX58 =
 "namespaceamrex_1_1Math.html#a199e918d7328e65a8af2cf79ee007a59":[2,0,0,19,14],
 "namespaceamrex_1_1Math.html#a21ccf14b84c98ae83de6f8e9efb45d45":[2,0,0,19,18],
 "namespaceamrex_1_1Math.html#a27610e20c205db0ff72d5a1691e3f7e8":[2,0,0,19,9],
-"namespaceamrex_1_1Math.html#a2b4554b4a0469a6ba03b671bba656d18":[2,0,0,19,21],
-"namespaceamrex_1_1Math.html#a3c35c52ce1cf31103992e7383be8e7fb":[2,0,0,19,19],
-"namespaceamrex_1_1Math.html#a432fec91e1e245a27f7e53004b5aa84e":[2,0,0,19,4],
-"namespaceamrex_1_1Math.html#a49108631fbe797e0b4f4532332081e86":[2,0,0,19,10]
+"namespaceamrex_1_1Math.html#a2b4554b4a0469a6ba03b671bba656d18":[2,0,0,19,21]
 };

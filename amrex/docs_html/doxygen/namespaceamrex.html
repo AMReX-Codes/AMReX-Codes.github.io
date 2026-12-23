@@ -3491,6 +3491,9 @@ requires (<a class="el" href="structamrex_1_1IsAlgVector.html">IsAlgVector</a>&l
 <tr class="memitem:ae2972dbaa0589e933c9a52ce4191008c" id="r_ae2972dbaa0589e933c9a52ce4191008c"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Allocator&gt; </td></tr>
 <tr class="memitem:ae2972dbaa0589e933c9a52ce4191008c template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2972dbaa0589e933c9a52ce4191008c">Axpy</a> (<a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; &amp;y, T a, <a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; const &amp;x)</td></tr>
 <tr class="memdesc:ae2972dbaa0589e933c9a52ce4191008c"><td class="mdescLeft">&#160;</td><td class="mdescRight">y = ax + y. For GPU builds this is asynchronous with respect to the host.  <br /></td></tr>
+<tr class="memitem:a4839a5e81f9e1182fc525ef407a8a6bc" id="r_a4839a5e81f9e1182fc525ef407a8a6bc"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Allocator&gt; </td></tr>
+<tr class="memitem:a4839a5e81f9e1182fc525ef407a8a6bc template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4839a5e81f9e1182fc525ef407a8a6bc">Axpy</a> (<a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; &amp;y, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; const &amp;a, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; const * &gt; const &amp;x)</td></tr>
+<tr class="memdesc:a4839a5e81f9e1182fc525ef407a8a6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">y += a[0]*x[0] + a[1]*x[1] + ..., with up to 8 vectors per kernel.  <br /></td></tr>
 <tr class="memitem:af5289a85de87dbc4ba3e3201f8a93637" id="r_af5289a85de87dbc4ba3e3201f8a93637"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Allocator&gt; </td></tr>
 <tr class="memitem:af5289a85de87dbc4ba3e3201f8a93637 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5289a85de87dbc4ba3e3201f8a93637">Xpay</a> (<a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; &amp;y, T a, <a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; const &amp;x)</td></tr>
 <tr class="memdesc:af5289a85de87dbc4ba3e3201f8a93637"><td class="mdescLeft">&#160;</td><td class="mdescRight">y = x + a*y. For GPU builds this is asynchronous with respect to the host.  <br /></td></tr>
@@ -9231,7 +9234,7 @@ template&lt;FabArrayType CMF, FabArrayType FMF&gt; </div>
 </div>
 </div>
 <a id="ae2972dbaa0589e933c9a52ce4191008c" name="ae2972dbaa0589e933c9a52ce4191008c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2972dbaa0589e933c9a52ce4191008c">&#9670;&#160;</a></span>Axpy()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2972dbaa0589e933c9a52ce4191008c">&#9670;&#160;</a></span>Axpy() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -9257,6 +9260,45 @@ template&lt;typename T, typename Allocator&gt; </div>
 </div><div class="memdoc">
 
 <p>y = ax + y. For GPU builds this is asynchronous with respect to the host. </p>
+
+</div>
+</div>
+<a id="a4839a5e81f9e1182fc525ef407a8a6bc" name="a4839a5e81f9e1182fc525ef407a8a6bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4839a5e81f9e1182fc525ef407a8a6bc">&#9670;&#160;</a></span>Axpy() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Allocator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void amrex::Axpy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="classamrex_1_1AlgVector.html">AlgVector</a>&lt; T, Allocator &gt; const * &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>y += a[0]*x[0] + a[1]*x[1] + ..., with up to 8 vectors per kernel. </p>
+<p>The terms are added in this order. For GPU builds this is asynchronous with respect to the host.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">y</td><td><a class="el" href="classamrex_1_1Vector.html" title="This class is a thin wrapper around std::vector. Unlike vector, Vector::operator[] provides bound che...">Vector</a> updated in place. It must not be one of the vectors in <code class="param">x</code>. </td></tr>
+    <tr><td class="paramname">a</td><td>Coefficients, one for each vector in <code class="param">x</code>. </td></tr>
+    <tr><td class="paramname">x</td><td>Vectors with the same partition as <code class="param">y</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

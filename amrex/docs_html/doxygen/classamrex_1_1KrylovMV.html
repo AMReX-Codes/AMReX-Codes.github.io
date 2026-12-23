@@ -154,6 +154,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a08a6992fd0810fac82d5dc4fc2b0e716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy <code class="param">rhs</code> into <code class="param">lhs</code>.  <br /></td></tr>
 <tr class="memitem:a0b1d35cc9c02f2223c46bcfa50f11429" id="r_a0b1d35cc9c02f2223c46bcfa50f11429"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b1d35cc9c02f2223c46bcfa50f11429">increment</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;lhs, <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;rhs, T a)</td></tr>
 <tr class="memdesc:a0b1d35cc9c02f2223c46bcfa50f11429"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulate <span class="tt">lhs += a * rhs</span>.  <br /></td></tr>
+<tr class="memitem:af6715128687a5c1e6b13e73e33401cc0" id="r_af6715128687a5c1e6b13e73e33401cc0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6715128687a5c1e6b13e73e33401cc0">increments</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;lhs, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const * &gt; const &amp;basis, <a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; const &amp;a)</td></tr>
+<tr class="memdesc:af6715128687a5c1e6b13e73e33401cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulate <span class="tt">lhs += sum_j a[j] * (*basis[j])</span>, with several vectors per kernel.  <br /></td></tr>
 <tr class="memitem:a8f16b4ffa96e83fb2cb35ac9b093aedc" id="r_a8f16b4ffa96e83fb2cb35ac9b093aedc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f16b4ffa96e83fb2cb35ac9b093aedc">linComb</a> (<a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;lhs, T a, <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;rhs_a, T b, <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const &amp;rhs_b)</td></tr>
 <tr class="memdesc:a8f16b4ffa96e83fb2cb35ac9b093aedc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Form the linear combination <span class="tt">lhs = a * rhs_a + b * rhs_b</span>.  <br /></td></tr>
 </table>
@@ -598,6 +600,44 @@ template&lt;template&lt; typename, typename &gt; class S, typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Accumulate <span class="tt">lhs += a * rhs</span>. </p>
+
+</div>
+</div>
+<a id="af6715128687a5c1e6b13e73e33401cc0" name="af6715128687a5c1e6b13e73e33401cc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6715128687a5c1e6b13e73e33401cc0">&#9670;&#160;</a></span>increments()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;template&lt; typename, typename &gt; class S, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classamrex_1_1KrylovMV.html">amrex::KrylovMV</a>&lt; S, T &gt;::increments </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; <a class="el" href="#ac4888d06e3742f15c19dd928fcd22572">VEC</a> const * &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>basis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classamrex_1_1Vector.html">Vector</a>&lt; T &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulate <span class="tt">lhs += sum_j a[j] * (*basis[j])</span>, with several vectors per kernel. </p>
 
 </div>
 </div>

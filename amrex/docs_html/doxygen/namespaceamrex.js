@@ -1074,6 +1074,7 @@ var namespaceamrex =
     [ "average_node_to_cellcenter", "namespaceamrex.html#ad64dcd62b16d9022d914f067d30d7918", null ],
     [ "average_node_to_cellcenter", "namespaceamrex.html#abd1e0355143aa3a18b40c80ede637485", null ],
     [ "Axpy", "namespaceamrex.html#ae2972dbaa0589e933c9a52ce4191008c", null ],
+    [ "Axpy", "namespaceamrex.html#a4839a5e81f9e1182fc525ef407a8a6bc", null ],
     [ "BaseFab_Finalize", "namespaceamrex.html#a67b24cef9df62e8cced041445b239e86", null ],
     [ "BaseFab_Initialize", "namespaceamrex.html#a652bd22fb8cfcdfeaa4ac62e81a41fe6", null ],
     [ "BASISREALV", "namespaceamrex.html#a5dd2e4543d49f17274e278e5da8e07dd", null ],

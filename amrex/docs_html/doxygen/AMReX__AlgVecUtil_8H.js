@@ -3,6 +3,7 @@ var AMReX__AlgVecUtil_8H =
     [ "amrex::IsAlgVector&lt; V &gt;", "structamrex_1_1IsAlgVector.html", null ],
     [ "amrex::IsAlgVector&lt; V &gt;", "structamrex_1_1IsAlgVector_3_01V_01_4.html", null ],
     [ "amrex::Axpy", "namespaceamrex.html#ae2972dbaa0589e933c9a52ce4191008c", null ],
+    [ "amrex::Axpy", "namespaceamrex.html#a4839a5e81f9e1182fc525ef407a8a6bc", null ],
     [ "amrex::Dot", "namespaceamrex.html#a1dcb08f05499fc97db5048542f59f4d2", null ],
     [ "amrex::ForEach", "namespaceamrex.html#ad6add7956a1c2ca7d1fc6202beb1ce1a", null ],
     [ "amrex::ForEach", "namespaceamrex.html#a42f4de1dec9e861ed11789c73ad2109a", null ],

@@ -17,6 +17,7 @@ var classamrex_1_1KrylovMV =
     [ "getGMRES", "classamrex_1_1KrylovMV.html#aa87408f663f14a1c78d22c038cf6eaa4", null ],
     [ "getSolver", "classamrex_1_1KrylovMV.html#aa994575f5240e8b2442e8ccea6239fac", null ],
     [ "increment", "classamrex_1_1KrylovMV.html#a0b1d35cc9c02f2223c46bcfa50f11429", null ],
+    [ "increments", "classamrex_1_1KrylovMV.html#af6715128687a5c1e6b13e73e33401cc0", null ],
     [ "linComb", "classamrex_1_1KrylovMV.html#a8f16b4ffa96e83fb2cb35ac9b093aedc", null ],
     [ "makeVecLHS", "classamrex_1_1KrylovMV.html#adb0eecae9bed34309995fefb3e12b418", null ],
     [ "makeVecRHS", "classamrex_1_1KrylovMV.html#a05662ff5ac3611afbf570a00990bf5fc", null ],

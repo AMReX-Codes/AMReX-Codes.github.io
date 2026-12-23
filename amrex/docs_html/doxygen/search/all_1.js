@@ -1093,5 +1093,5 @@ var searchData=
   ['avgdownresamr_1090',['avgDownResAmr',['../classamrex_1_1MLCellLinOpT.html#a33f2c8cbf69e58cbe60e9be048181f5d',1,'amrex::MLCellLinOpT::avgDownResAmr()'],['../classamrex_1_1MLLinOpT.html#aab2a0d1464333955b58343210d15bbb8',1,'amrex::MLLinOpT::avgDownResAmr()'],['../classamrex_1_1MLNodeLinOpT.html#a81d96dabc7af9d670d33fb345658028e',1,'amrex::MLNodeLinOpT::avgDownResAmr()']]],
   ['avgdownresmg_1091',['avgDownResMG',['../classamrex_1_1MLLinOpT.html#a08f1cfd6afc79121fce39e027f15cac5',1,'amrex::MLLinOpT']]],
   ['avgmem_1092',['avgmem',['../structamrex_1_1MemStat.html#af46944491d4efca70face3a494959165',1,'amrex::MemStat']]],
-  ['axpy_1093',['Axpy',['../namespaceamrex.html#ae2972dbaa0589e933c9a52ce4191008c',1,'amrex']]]
+  ['axpy_1093',['Axpy',['../namespaceamrex.html#ae2972dbaa0589e933c9a52ce4191008c',1,'amrex::Axpy(AlgVector&lt; T, Allocator &gt; &amp;y, T a, AlgVector&lt; T, Allocator &gt; const &amp;x)'],['../namespaceamrex.html#a4839a5e81f9e1182fc525ef407a8a6bc',1,'amrex::Axpy(AlgVector&lt; T, Allocator &gt; &amp;y, Vector&lt; T &gt; const &amp;a, Vector&lt; AlgVector&lt; T, Allocator &gt; const * &gt; const &amp;x)']]]
 ];
