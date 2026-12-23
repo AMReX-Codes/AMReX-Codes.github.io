@@ -69,6 +69,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#fft-c2c-class">FFT::C2C Class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#fft-localr2c-class">FFT::LocalR2C Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fft-r2x-class">FFT::R2X Class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#poisson-solver">Poisson Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#stokes-solver">Stokes Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cross-stencil-projection">Cross-Stencil Projection</a></li>
@@ -251,6 +252,28 @@ of transformation are supported, not just from real to complex.</p>
 </pre></div>
 </div>
 </section>
+<section id="fft-r2x-class">
+<span id="sec-fft-r2x"></span><h1>FFT::R2X Class<a class="headerlink" href="#fft-r2x-class" title="Link to this heading"></a></h1>
+<p>Class template <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span></code> performs parallel real-to-real and mixed
+periodic/cosine/sine transforms on AMReX <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">MultiFab</span></code> containers. Each
+coordinate direction takes a low/high pair of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span></code> values:</p>
+<ul class="simple">
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">periodic</span><span class="p">,</span><span class="w"> </span><span class="n">periodic</span><span class="p">)</span></code>: standard DFT (logical period <span class="math notranslate nohighlight">\(n\)</span>).</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even</span><span class="p">,</span><span class="w"> </span><span class="n">even</span><span class="p">)</span></code>: DCT-II forward / DCT-III backward, mirror symmetry
+half a cell outside the endpoints (logical period <span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">odd</span><span class="p">,</span><span class="w"> </span><span class="n">odd</span><span class="p">)</span></code>: DST-II forward / DST-III backward, anti-symmetry half a
+cell outside the endpoints (logical period <span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even</span><span class="p">,</span><span class="w"> </span><span class="n">odd</span><span class="p">)</span></code> and <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">odd</span><span class="p">,</span><span class="w"> </span><span class="n">even</span><span class="p">)</span></code>: DCT-IV and DST-IV (logical period
+<span class="math notranslate nohighlight">\(2n\)</span>).</p></li>
+<li><p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="p">(</span><span class="n">even_node</span><span class="p">,</span><span class="w"> </span><span class="n">even_node</span><span class="p">)</span></code>: DCT-I (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFTW_REDFT00</span></code>), mirror symmetry
+about the first and last data points themselves (logical period
+<span class="math notranslate nohighlight">\(2(n-1)\)</span>). It is self-inverse up to <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">scalingFactor</span><span class="p">()</span></code>, requires at
+least 2 points in any transformed direction, and performs best when
+<span class="math notranslate nohighlight">\(n-1\)</span> (rather than <span class="math notranslate nohighlight">\(n\)</span>) is a fast FFT length.</p></li>
+</ul>
+<p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">R2X</span><span class="o">::</span><span class="n">scalingFactor</span><span class="p">()</span></code> returns the reciprocal of the product of the
+logical periods over all transformed directions.</p>
+</section>
 <section id="poisson-solver">
 <h1>Poisson Solver<a class="headerlink" href="#poisson-solver" title="Link to this heading"></a></h1>
 <p>AMReX provides FFT-based Poisson solvers. Here, Poisson’s equation is</p>
@@ -258,7 +281,8 @@ of transformation are supported, not just from real to complex.</p>
 \[\nabla^2 \phi = \rho.\]</div>
 <p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Poisson</span></code> supports periodic (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">periodic</span></code>),
 homogeneous Neumann (<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even</span></code>), and homogeneous Dirichlet
-(<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd</span></code>) boundaries using FFT. Below is an example of
+(<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">odd</span></code>) boundaries using FFT; <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Boundary</span><span class="o">::</span><span class="n">even_node</span></code>
+is not supported by <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">Poisson</span></code> or <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">FFT</span><span class="o">::</span><span class="n">PoissonHybrid</span></code>. Below is an example of
 using the solver.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Geometry</span><span class="w"> </span><span class="nf">geom</span><span class="p">(...);</span>
 <span class="n">MultiFab</span><span class="w"> </span><span class="nf">soln</span><span class="p">(...);</span>

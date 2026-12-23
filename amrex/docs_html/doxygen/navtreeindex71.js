@@ -1,5 +1,7 @@
 var NAVTREEINDEX71 =
 {
+"structamrex_1_1MemStat.html#a9d6dfbc5efa557f55251adda530dcf4a":[2,0,0,98,4],
+"structamrex_1_1MemStat.html#a9d6dfbc5efa557f55251adda530dcf4a":[4,0,0,70,4],
 "structamrex_1_1MemStat.html#af46944491d4efca70face3a494959165":[2,0,0,98,0],
 "structamrex_1_1MemStat.html#af46944491d4efca70face3a494959165":[4,0,0,70,0],
 "structamrex_1_1Minimum.html":[1,15,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX71 =
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#a30d08fef2b14e838731f87056d78a617":[2,0,0,22,17,0],
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#a30d08fef2b14e838731f87056d78a617":[4,0,0,7,17,0],
 "structamrex_1_1NonLocalBC_1_1PackComponents.html#abde0cfb7cbd64033b3462d65905c5831":[2,0,0,22,17,2],
-"structamrex_1_1NonLocalBC_1_1PackComponents.html#abde0cfb7cbd64033b3462d65905c5831":[4,0,0,7,17,2],
-"structamrex_1_1NonLocalBC_1_1PackComponents.html#ace297f67083473f1a5777f7cfd1a0135":[2,0,0,22,17,1],
-"structamrex_1_1NonLocalBC_1_1PackComponents.html#ace297f67083473f1a5777f7cfd1a0135":[4,0,0,7,17,1]
+"structamrex_1_1NonLocalBC_1_1PackComponents.html#abde0cfb7cbd64033b3462d65905c5831":[4,0,0,7,17,2]
 };

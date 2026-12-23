@@ -210,7 +210,7 @@ template&lt;typename T&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">domain</td><td>Cell-centered or nodal domain describing the real data layout. </td></tr>
-    <tr><td class="paramname">bc</td><td><a class="el" href="namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964">Boundary</a> pair for each direction (periodic/even/odd). </td></tr>
+    <tr><td class="paramname">bc</td><td><a class="el" href="namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964" title="Boundary types for FFT::R2X and the FFT Poisson solvers.">Boundary</a> pair for each direction (periodic/even/odd/even_node). <a class="el" href="namespaceamrex_1_1FFT.html#a2a5b9696bd31b9e62eb1fda9e2bb9964a9969926accd8cdd093ff46d182e92fdd">Boundary::even_node</a> must be used on both sides and requires at least 2 points in any transformed direction. </td></tr>
     <tr><td class="paramname">info</td><td>Optional tuning flags (domain strategy, batching, etc.). </td></tr>
   </table>
   </dd>
@@ -552,7 +552,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Normalization applied after a forward/backward sequence. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reciprocal of the total number of real-space points. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reciprocal of the product of logical DFT lengths over all transformed directions (n for periodic, 2*n for even/odd, 2*(n-1) for even_node). </dd></dl>
 
 </div>
 </div>
