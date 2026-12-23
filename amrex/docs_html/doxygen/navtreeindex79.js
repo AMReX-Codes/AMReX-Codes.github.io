@@ -1,5 +1,6 @@
 var NAVTREEINDEX79 =
 {
+"structamrex_1_1composite_1_1EntryGather.html#af1b12c3ac660ecc1079b2f369eb59a81":[4,0,0,13,1,3],
 "structamrex_1_1composite_1_1EntryGather.html#af80ac2dd346ac38deda3698993a17460":[2,0,0,35,1,0],
 "structamrex_1_1composite_1_1EntryGather.html#af80ac2dd346ac38deda3698993a17460":[4,0,0,13,1,0],
 "structamrex_1_1composite_1_1EntryGather.html#afc2b19e94b1c78c1e0ce81547c6c90af":[2,0,0,35,1,1],

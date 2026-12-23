@@ -1,5 +1,6 @@
 var NAVTREEINDEX64 =
 {
+"structamrex_1_1DenseBinIteratorFactory.html#af40598ebac6f1379f8c9364e0140cecf":[4,0,0,392,5],
 "structamrex_1_1DeriveRec_1_1StateRange.html":[2,0,0,51,0],
 "structamrex_1_1DeriveRec_1_1StateRange.html":[4,0,0,23,0],
 "structamrex_1_1DeriveRec_1_1StateRange.html#a7df7b9fdc8a7fdba375183541593b26b":[2,0,0,51,0,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX64 =
 "structamrex_1_1FBOnArrivalMeta.html#abfaf5f0bf4e565d22d1623b958179e21":[4,0,0,116,4],
 "structamrex_1_1FBOnArrivalMeta_1_1Layout.html":[2,0,0,144,0],
 "structamrex_1_1FBOnArrivalMeta_1_1Layout.html":[4,0,0,116,0],
-"structamrex_1_1FBOnArrivalMeta_1_1Layout.html#a1983373f3ee532e8078d39d17cf8589f":[2,0,0,144,0,3],
-"structamrex_1_1FBOnArrivalMeta_1_1Layout.html#a1983373f3ee532e8078d39d17cf8589f":[4,0,0,116,0,3]
+"structamrex_1_1FBOnArrivalMeta_1_1Layout.html#a1983373f3ee532e8078d39d17cf8589f":[2,0,0,144,0,3]
 };

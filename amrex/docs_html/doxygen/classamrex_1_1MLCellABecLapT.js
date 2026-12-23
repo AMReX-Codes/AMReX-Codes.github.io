@@ -29,6 +29,7 @@ var classamrex_1_1MLCellABecLapT =
     [ "setDirichletNodesToZero", "classamrex_1_1MLCellABecLapT.html#a76c83a76bea9715006d1c962471346aa", null ],
     [ "supportInhomogNeumannBC", "classamrex_1_1MLCellABecLapT.html#ac7b687cd9603d112b33b92f2047f663f", null ],
     [ "supportsAlgMG", "classamrex_1_1MLCellABecLapT.html#adc59357bea386f3b83998da00c694684", null ],
+    [ "topOversetMasks", "classamrex_1_1MLCellABecLapT.html#aba9ec7b62afcbd4b12403fcf312eec0d", null ],
     [ "update", "classamrex_1_1MLCellABecLapT.html#ae9730b505209a9fc2f255dd6cf9ea177", null ],
     [ "m_lpinfo_arg", "classamrex_1_1MLCellABecLapT.html#a2a4ce226902dbe904fa45173845d4cac", null ],
     [ "m_overset_mask", "classamrex_1_1MLCellABecLapT.html#aa1bc328cdef65e6dfab478914c2913d7", null ]
