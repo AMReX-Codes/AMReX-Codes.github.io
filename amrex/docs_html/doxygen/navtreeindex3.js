@@ -1,9 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"AMReX__LayoutData_8H_source.html":[5,0,0,2,139],
-"AMReX__Lazy_8H.html":[5,0,0,2,141],
-"AMReX__Lazy_8H_source.html":[5,0,0,2,141],
-"AMReX__Lazy_8cpp.html":[5,0,0,2,140],
 "AMReX__LevelBld_8H.html":[5,0,0,0,11],
 "AMReX__LevelBld_8H_source.html":[5,0,0,0,11],
 "AMReX__Loop_8H.html":[5,0,0,2,142],
@@ -17,9 +13,9 @@ var NAVTREEINDEX3 =
 "AMReX__MFCopyDescriptor_8H.html":[5,0,0,2,154],
 "AMReX__MFCopyDescriptor_8H_source.html":[5,0,0,2,154],
 "AMReX__MFCopyDescriptor_8cpp.html":[5,0,0,2,153],
-"AMReX__MFInterpolater_8H.html":[5,0,0,1,25],
-"AMReX__MFInterpolater_8H_source.html":[5,0,0,1,25],
-"AMReX__MFInterpolater_8cpp.html":[5,0,0,1,24],
+"AMReX__MFInterpolater_8H.html":[5,0,0,1,24],
+"AMReX__MFInterpolater_8H_source.html":[5,0,0,1,24],
+"AMReX__MFInterpolater_8cpp.html":[5,0,0,1,23],
 "AMReX__MFIter_8H.html":[5,0,0,2,156],
 "AMReX__MFIter_8H_source.html":[5,0,0,2,156],
 "AMReX__MFIter_8cpp.html":[5,0,0,2,155],
@@ -249,5 +245,9 @@ var NAVTREEINDEX3 =
 "AMReX__ParticleBufferMap_8H.html":[5,0,0,8,14],
 "AMReX__ParticleBufferMap_8H_source.html":[5,0,0,8,14],
 "AMReX__ParticleBufferMap_8cpp.html":[5,0,0,8,13],
-"AMReX__ParticleCommunication_8H.html":[5,0,0,8,16]
+"AMReX__ParticleCommunication_8H.html":[5,0,0,8,16],
+"AMReX__ParticleCommunication_8H_source.html":[5,0,0,8,16],
+"AMReX__ParticleCommunication_8cpp.html":[5,0,0,8,15],
+"AMReX__ParticleContainerBase_8H.html":[5,0,0,8,19],
+"AMReX__ParticleContainerBase_8H_source.html":[5,0,0,8,19]
 };

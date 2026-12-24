@@ -953,10 +953,6 @@ var namespaceamrex =
       [ "ExplicitRungeKutta", "namespaceamrex.html#aad80b9cf2bc799f2905cc9a77e3a599ea0e3b15fe691c25fd194f13af33980845", null ],
       [ "Sundials", "namespaceamrex.html#aad80b9cf2bc799f2905cc9a77e3a599eafd3bfec7c5048bfbd7655f7999c26f3d", null ]
     ] ],
-    [ "InterpEM_t", "namespaceamrex.html#a2f30e076962c1c148d279b63851d80df", [
-      [ "InterpE", "namespaceamrex.html#a2f30e076962c1c148d279b63851d80dfaea241117e55edc2764d31a18a4740ff3", null ],
-      [ "InterpB", "namespaceamrex.html#a2f30e076962c1c148d279b63851d80dfa9d55599aaee42c677bcd175e50bebbca", null ]
-    ] ],
     [ "LinOpBCType", "namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435", [
       [ "interior", "namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435ab79de4fb00edbedc3a2e300603b2be38", null ],
       [ "Dirichlet", "namespaceamrex.html#a8365a84c73dc019f863f57bfcb9a6435abac152b762896edff34ed668ae1a546f", null ],
@@ -1492,8 +1488,6 @@ var namespaceamrex =
     [ "InitRandom", "group__amrex__utilities.html#ga1b2c12e9a133d26ba2bd4b978a95df44", null ],
     [ "InitSNaN", "namespaceamrex.html#a48ee24ac226396b92932d8d533d68af1", null ],
     [ "InterpAddBox", "namespaceamrex.html#a4b0d01afec5218e25096773af48821bb", null ],
-    [ "InterpCrseFineBndryEMfield", "namespaceamrex.html#ab4f94130788e27fce5b4e56079ad002d", null ],
-    [ "InterpCrseFineBndryEMfield", "namespaceamrex.html#a72195f024b69133f6704c2c3cce969f5", null ],
     [ "InterpFace", "namespaceamrex.html#a85a05bae6a332d21ddddda602702ae6b", null ],
     [ "InterpFace", "namespaceamrex.html#a47e084754f6305a1cb699f0c39ac7a7e", null ],
     [ "InterpFillFab", "namespaceamrex.html#aabdb646a3159210a31ec8dc806eaf7bb", null ],

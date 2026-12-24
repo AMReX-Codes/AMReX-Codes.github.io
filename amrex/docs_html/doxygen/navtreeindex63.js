@@ -1,14 +1,5 @@
 var NAVTREEINDEX63 =
 {
-"structamrex_1_1CompileTimeOptions.html":[2,0,0,135],
-"structamrex_1_1CompileTimeOptions.html":[4,0,0,107],
-"structamrex_1_1CompileTimeOptions.html#ade5844430b8549754df043e3cf4d870d":[2,0,0,135,0],
-"structamrex_1_1CompileTimeOptions.html#ade5844430b8549754df043e3cf4d870d":[4,0,0,107,0],
-"structamrex_1_1Conjunction.html":[2,0,0,312],
-"structamrex_1_1Conjunction.html":[4,0,0,284],
-"structamrex_1_1Conjunction_3_01B1_00_01Bn_8_8_8_01_4.html":[2,0,0,314],
-"structamrex_1_1Conjunction_3_01B1_00_01Bn_8_8_8_01_4.html":[4,0,0,286],
-"structamrex_1_1Conjunction_3_01B1_01_4.html":[2,0,0,313],
 "structamrex_1_1Conjunction_3_01B1_01_4.html":[4,0,0,285],
 "structamrex_1_1ConstParticleCPUWrapper.html":[2,0,0,442],
 "structamrex_1_1ConstParticleCPUWrapper.html":[4,0,0,414],
@@ -249,5 +240,14 @@ var NAVTREEINDEX63 =
 "structamrex_1_1DenseBinIteratorFactory.html#a4079a94122ab480753f3f4e84f07f933":[4,0,0,392,3],
 "structamrex_1_1DenseBinIteratorFactory.html#a86bd9751f73a297822528a06e967334a":[2,0,0,420,4],
 "structamrex_1_1DenseBinIteratorFactory.html#a86bd9751f73a297822528a06e967334a":[4,0,0,392,4],
-"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[2,0,0,420,0]
+"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[2,0,0,420,0],
+"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[4,0,0,392,0],
+"structamrex_1_1DenseBinIteratorFactory.html#af40598ebac6f1379f8c9364e0140cecf":[2,0,0,420,5],
+"structamrex_1_1DenseBinIteratorFactory.html#af40598ebac6f1379f8c9364e0140cecf":[4,0,0,392,5],
+"structamrex_1_1DeriveRec_1_1StateRange.html":[2,0,0,51,0],
+"structamrex_1_1DeriveRec_1_1StateRange.html":[4,0,0,23,0],
+"structamrex_1_1DeriveRec_1_1StateRange.html#a7df7b9fdc8a7fdba375183541593b26b":[2,0,0,51,0,3],
+"structamrex_1_1DeriveRec_1_1StateRange.html#a7df7b9fdc8a7fdba375183541593b26b":[4,0,0,23,0,3],
+"structamrex_1_1DeriveRec_1_1StateRange.html#a8c9cad12b04e174fac89d2a548f34c96":[2,0,0,51,0,0],
+"structamrex_1_1DeriveRec_1_1StateRange.html#a8c9cad12b04e174fac89d2a548f34c96":[4,0,0,23,0,0]
 };

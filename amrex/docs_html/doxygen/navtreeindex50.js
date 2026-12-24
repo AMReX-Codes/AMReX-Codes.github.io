@@ -1,9 +1,5 @@
 var NAVTREEINDEX50 =
 {
-"classamrex_1_1iMultiFab.html#a25af5cc2e9cd71a6079c8a8c74bd96bc":[1,5,2,2,20],
-"classamrex_1_1iMultiFab.html#a2a2a37f4066af411d73b297946a62a34":[1,5,2,2,47],
-"classamrex_1_1iMultiFab.html#a30306fc1aaa921993a9667b639ec26c5":[1,5,2,2,17],
-"classamrex_1_1iMultiFab.html#a361d54417da5e16a45f5628bd66d0517":[1,5,2,2,14],
 "classamrex_1_1iMultiFab.html#a3668c019d451591659bdde40d4933b92":[1,5,2,2,23],
 "classamrex_1_1iMultiFab.html#a3774fde1c4d962bde2f98da96e9e0d55":[1,5,2,2,32],
 "classamrex_1_1iMultiFab.html#a3c88d451792c4740296d8f4928da38db":[1,5,2,2,41],
@@ -249,5 +245,9 @@ var NAVTREEINDEX50 =
 "group__amrex__collectives.html":[1,7],
 "group__amrex__collectives.html#ga1f8f5e42f31c1af5afd5655bf9e92fe5":[1,7,8],
 "group__amrex__collectives.html#ga1fe6cf751350743f5f1e5603afe1f311":[1,7,17],
-"group__amrex__collectives.html#ga2f11a66d9ae6516ea1322f6f3b077403":[1,7,18]
+"group__amrex__collectives.html#ga2f11a66d9ae6516ea1322f6f3b077403":[1,7,18],
+"group__amrex__collectives.html#ga3f116832e254a3422729b3455b22f18c":[1,7,10],
+"group__amrex__collectives.html#ga5ff2c70c64b2da416f71eb47239d5bb1":[1,7,13],
+"group__amrex__collectives.html#ga87bb946d10079ca54396f9ec0599c2df":[1,7,9],
+"group__amrex__collectives.html#ga92ffa397323ff1e8ee2bc837a0d26bd1":[1,7,19]
 };
