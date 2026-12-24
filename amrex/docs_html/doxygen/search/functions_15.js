@@ -55,7 +55,7 @@ var searchData=
   ['usehypre_52',['useHypre',['../classamrex_1_1OpenBCSolver.html#a9753cc7927223b3706a449fb504afe73',1,'amrex::OpenBCSolver']]],
   ['uselegacygridding_53',['useLegacyGridding',['../classamrex_1_1AmrMesh.html#a320c0a9ef562854de442d034b738c74b',1,'amrex::AmrMesh']]],
   ['useprecond_54',['usePrecond',['../classamrex_1_1GMRESMLMGT.html#acba210ae4c73c6e484ba27502baafbed',1,'amrex::GMRESMLMGT']]],
-  ['userfunc_55',['UserFunc',['../structamrex_1_1AMRErrorTag_1_1UserFunc.html#a6968cbb952d4548f38ff1f3955bae302',1,'amrex::AMRErrorTag::UserFunc::UserFunc(UserFunc const &amp;)=default'],['../structamrex_1_1AMRErrorTag_1_1UserFunc.html#abce24ad35cd0f876678f1da42c95bce2',1,'amrex::AMRErrorTag::UserFunc::UserFunc(UserFunc &amp;&amp;)=default']]],
+  ['userfunc_55',['UserFunc',['../structamrex_1_1AMRErrorTag_1_1UserFunc.html#a5d1cd0825de0a42e7859605b8e4bf227',1,'amrex::AMRErrorTag::UserFunc::UserFunc()=default'],['../structamrex_1_1AMRErrorTag_1_1UserFunc.html#a6968cbb952d4548f38ff1f3955bae302',1,'amrex::AMRErrorTag::UserFunc::UserFunc(UserFunc const &amp;)=default'],['../structamrex_1_1AMRErrorTag_1_1UserFunc.html#abce24ad35cd0f876678f1da42c95bce2',1,'amrex::AMRErrorTag::UserFunc::UserFunc(UserFunc &amp;&amp;)=default']]],
   ['userfunctions_56',['userFunctions',['../classamrex_1_1Parser.html#acc98bde00ebe15e678d06525bc328f09',1,'amrex::Parser']]],
   ['usingexternalstream_57',['usingExternalStream',['../classamrex_1_1Gpu_1_1Device.html#abe8386ccb43f0587aa0df850d98055ba',1,'amrex::Gpu::Device']]],
   ['usingprecreatedirectories_58',['UsingPrecreateDirectories',['../classamrex_1_1Amr.html#af0ab98386ac1b7aac739c65a8c3f2d95',1,'amrex::Amr']]],

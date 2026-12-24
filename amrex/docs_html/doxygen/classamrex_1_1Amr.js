@@ -203,6 +203,7 @@ var classamrex_1_1Amr =
     [ "stream_max_tries", "classamrex_1_1Amr.html#a21bfe4d69a3d61259e419781fac7e519", null ],
     [ "sub_cycle", "classamrex_1_1Amr.html#a1fa04ad61e5931bab05e515255c447d1", null ],
     [ "subcycling_mode", "classamrex_1_1Amr.html#a746a85f8a72742a006a5c78de497c3f9", null ],
+    [ "user_lev0_base_grids", "classamrex_1_1Amr.html#af59c915498e2d554f42c827289971d05", null ],
     [ "which_level_being_advanced", "classamrex_1_1Amr.html#a71368e4ccbd5ee723f8675ee9ba4abf5", null ],
     [ "write_plotfile_with_checkpoint", "classamrex_1_1Amr.html#acb645a1952db1d77152149cba281a244", null ]
 ];

@@ -12,5 +12,6 @@ var searchData=
   ['use_5ffixed_5fupto_5flevel_9',['use_fixed_upto_level',['../structamrex_1_1AmrInfo.html#ad9000321def17faf06f9fef5ea304163',1,'amrex::AmrInfo']]],
   ['use_5fmask_10',['use_mask',['../classamrex_1_1NeighborParticleContainer__impl.html#af52e8dc24caf2f501c482e527cff2c61',1,'amrex::NeighborParticleContainer_impl']]],
   ['use_5fnew_5fchop_11',['use_new_chop',['../structamrex_1_1AmrInfo.html#a7caf591556b0da33b2a44a7726706395',1,'amrex::AmrInfo']]],
-  ['useprepost_12',['usePrePost',['../classamrex_1_1ParticleContainer__impl.html#afd72327ed221e95f199aa4b22e98f662',1,'amrex::ParticleContainer_impl']]]
+  ['useprepost_12',['usePrePost',['../classamrex_1_1ParticleContainer__impl.html#afd72327ed221e95f199aa4b22e98f662',1,'amrex::ParticleContainer_impl']]],
+  ['user_5flev0_5fbase_5fgrids_13',['user_lev0_base_grids',['../classamrex_1_1Amr.html#af59c915498e2d554f42c827289971d05',1,'amrex::Amr']]]
 ];

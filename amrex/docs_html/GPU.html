@@ -1168,6 +1168,12 @@ function computes the sum of total kinetic energy using the data in a
 </div>
 <p>It should be noted that the reduction result of <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ParReduce</span></code> is local
 and it is the user’s responsibility if MPI communication is needed.</p>
+<p>If a process has no data to reduce (e.g., it owns no boxes), its local result
+is a special value: the largest value of the data type (e.g., about
+<code class="code highlight cpp c++ docutils literal highlight-c++"><span class="mf">1.8e308</span></code> for <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="kt">double</span></code>) for <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ReduceOpMin</span></code>, and the lowest value
+(about <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="mf">-1.8e308</span></code>) for <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ReduceOpMax</span></code>.  This is harmless if you then
+take the minimum or maximum over all processes, but be careful when using the
+local result directly.</p>
 <p><code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ParReduce</span></code> with a number of components reduces over the components as
 well.  To get a separate result for each component, use
 <code class="code highlight cpp c++ docutils literal highlight-c++"><span class="n">ParReducePerComp</span></code>, which takes the same arguments and returns a

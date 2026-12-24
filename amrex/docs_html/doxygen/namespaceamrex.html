@@ -37626,8 +37626,9 @@ template&lt;typename Op, typename T, BaseFabType FAB, typename F&gt; </div>
 <div class="line">    <span class="keywordflow">return</span> { ek };</div>
 <div class="line">});</div>
 <div class="ttc" id="aclassamrex_1_1GpuTuple_html"><div class="ttname"><a href="classamrex_1_1GpuTuple.html">amrex::GpuTuple</a></div><div class="ttdoc">GPU-compatible tuple.</div><div class="ttdef"><b>Definition</b> AMReX_Tuple.H:104</div></div>
-<div class="ttc" id="anamespaceamrex_html_a215dad6b5028be892ea6ba6c52c25848"><div class="ttname"><a href="#a215dad6b5028be892ea6ba6c52c25848">amrex::ParReduce</a></div><div class="ttdeci">ReduceData&lt; Ts... &gt;::Type ParReduce(TypeList&lt; Ops... &gt; operation_list, TypeList&lt; Ts... &gt; type_list, FabArray&lt; FAB &gt; const &amp;fa, IntVect const &amp;nghost, F &amp;&amp;f)</div><div class="ttdoc">Parallel reduce for MultiFab/FabArray. The reduce result is local and it&#39;s the user&#39;s responsibility ...</div><div class="ttdef"><b>Definition</b> AMReX_ParReduce.H:48</div></div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+<div class="ttc" id="anamespaceamrex_html_a215dad6b5028be892ea6ba6c52c25848"><div class="ttname"><a href="#a215dad6b5028be892ea6ba6c52c25848">amrex::ParReduce</a></div><div class="ttdeci">ReduceData&lt; Ts... &gt;::Type ParReduce(TypeList&lt; Ops... &gt; operation_list, TypeList&lt; Ts... &gt; type_list, FabArray&lt; FAB &gt; const &amp;fa, IntVect const &amp;nghost, F &amp;&amp;f)</div><div class="ttdoc">Parallel reduce for MultiFab/FabArray. The reduce result is local and it&#39;s the user&#39;s responsibility ...</div><div class="ttdef"><b>Definition</b> AMReX_ParReduce.H:52</div></div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Op</td><td><a class="el" href="namespaceamrex_1_1Reduce.html">Reduce</a> operator (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">T</td><td>data type (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -37700,7 +37701,8 @@ template&lt;typename Op, typename T, BaseFabType FAB, typename F&gt; </div>
 <div class="line">    <span class="keywordflow">return</span> { ek };</div>
 <div class="line">});</div>
 <div class="ttc" id="anamespaceamrex_html_ac0b5a9180f2f28b35ac013759ee93198"><div class="ttname"><a href="#ac0b5a9180f2f28b35ac013759ee93198">amrex::IntVect</a></div><div class="ttdeci">IntVectND&lt; 3 &gt; IntVect</div><div class="ttdoc">IntVect is an alias for amrex::IntVectND instantiated with AMREX_SPACEDIM.</div><div class="ttdef"><b>Definition</b> AMReX_BaseFwd.H:38</div></div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Op</td><td><a class="el" href="namespaceamrex_1_1Reduce.html">Reduce</a> operator (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">T</td><td>data type (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -37773,7 +37775,8 @@ template&lt;typename Op, typename T, BaseFabType FAB, typename F&gt; </div>
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> { ma[box_no](i,j,k,n) };</div>
 <div class="line">});</div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Op</td><td><a class="el" href="namespaceamrex_1_1Reduce.html">Reduce</a> operator (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">T</td><td>data type (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -37838,7 +37841,8 @@ template&lt;typename... Ops, typename... Ts, BaseFabType FAB, typename F&gt; </d
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> { ma1[box_no](i,j,k), ma2[box_no](i,j,k) };</div>
 <div class="line">});</div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Ops...</td><td>reduce operators (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">Ts...</td><td>data types (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -37907,7 +37911,8 @@ template&lt;typename... Ops, typename... Ts, BaseFabType FAB, typename F&gt; </d
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> { ma1[box_no](i,j,k), ma2[box_no](i,j,k) };</div>
 <div class="line">});</div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Ops...</td><td>reduce operators (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">Ts...</td><td>data types (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -37982,7 +37987,8 @@ template&lt;typename... Ops, typename... Ts, BaseFabType FAB, typename F&gt; </d
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> { ma1[box_no](i,j,k,n), ma2[box_no](i,j,k,n) };</div>
 <div class="line">});</div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Ops...</td><td>reduce operators (e.g., <a class="el" href="structamrex_1_1ReduceOpSum.html">ReduceOpSum</a>, <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a>, <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>, <a class="el" href="structamrex_1_1ReduceOpLogicalAnd.html">ReduceOpLogicalAnd</a>, and <a class="el" href="structamrex_1_1ReduceOpLogicalOr.html">ReduceOpLogicalOr</a>) </td></tr>
     <tr><td class="paramname">Ts...</td><td>data types (e.g., <a class="el" href="group__amrex__arithmetic__types.html#ga13aca66f1dfdd1c3e59b542429577082" title="Floating Point Type for Fields.">Real</a>, int, etc.) </td></tr>
@@ -38197,8 +38203,9 @@ template&lt;typename... Ops, typename... Ts, BaseFabType FAB, typename F&gt; </d
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">return</span> { ma[box_no](i,j,k,n), ma[box_no](i,j,k,n) };</div>
 <div class="line">    });</div>
-<div class="ttc" id="anamespaceamrex_html_a357eb07884b979969561ef1c25db4204"><div class="ttname"><a href="#a357eb07884b979969561ef1c25db4204">amrex::ParReducePerComp</a></div><div class="ttdeci">Vector&lt; typename ReduceData&lt; Ts... &gt;::Type &gt; ParReducePerComp(TypeList&lt; Ops... &gt; operation_list, TypeList&lt; Ts... &gt; type_list, FabArray&lt; FAB &gt; const &amp;fa, IntVect const &amp;nghost, int ncomp, F &amp;&amp;f)</div><div class="ttdoc">Parallel reduce for MultiFab/FabArray with a separate result for each component. The reduce result is...</div><div class="ttdef"><b>Definition</b> AMReX_ParReduce.H:566</div></div>
-</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+<div class="ttc" id="anamespaceamrex_html_a357eb07884b979969561ef1c25db4204"><div class="ttname"><a href="#a357eb07884b979969561ef1c25db4204">amrex::ParReducePerComp</a></div><div class="ttdeci">Vector&lt; typename ReduceData&lt; Ts... &gt;::Type &gt; ParReducePerComp(TypeList&lt; Ops... &gt; operation_list, TypeList&lt; Ts... &gt; type_list, FabArray&lt; FAB &gt; const &amp;fa, IntVect const &amp;nghost, int ncomp, F &amp;&amp;f)</div><div class="ttdoc">Parallel reduce for MultiFab/FabArray with a separate result for each component. The reduce result is...</div><div class="ttdef"><b>Definition</b> AMReX_ParReduce.H:594</div></div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If a process has no data to reduce, its local result is std::numeric_limits&lt;T&gt;::max() for <a class="el" href="structamrex_1_1ReduceOpMin.html">ReduceOpMin</a> and std::numeric_limits&lt;T&gt;::lowest() for <a class="el" href="structamrex_1_1ReduceOpMax.html">ReduceOpMax</a>.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">operation_list</td><td>list of reduce operators </td></tr>
     <tr><td class="paramname">type_list</td><td>list of data types </td></tr>
