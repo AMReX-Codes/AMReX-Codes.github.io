@@ -1,5 +1,7 @@
 var NAVTREEINDEX68 =
 {
+"structamrex_1_1Gpu_1_1DeviceToDevice.html":[4,0,0,1,9],
+"structamrex_1_1Gpu_1_1DeviceToHost.html":[2,0,0,6,9],
 "structamrex_1_1Gpu_1_1DeviceToHost.html":[4,0,0,1,8],
 "structamrex_1_1Gpu_1_1ExecConfig.html":[2,0,0,6,24],
 "structamrex_1_1Gpu_1_1ExecConfig.html":[4,0,0,1,23],
@@ -247,7 +249,5 @@ var NAVTREEINDEX68 =
 "structamrex_1_1HypreMLABecLap_1_1Triplets.html#aa43725d2748dc9f56b6b3efc82b3a147":[4,0,0,337,0,0],
 "structamrex_1_1IParserExecutor.html":[2,0,0,327],
 "structamrex_1_1IParserExecutor.html":[4,0,0,299],
-"structamrex_1_1IParserExecutor.html#a0532f34eedf8465baf431815b8807182":[2,0,0,327,2],
-"structamrex_1_1IParserExecutor.html#a0532f34eedf8465baf431815b8807182":[4,0,0,299,2],
-"structamrex_1_1IParserExecutor.html#a47e58b2ffa31fa7664608518e4887c5e":[2,0,0,327,4]
+"structamrex_1_1IParserExecutor.html#a0532f34eedf8465baf431815b8807182":[2,0,0,327,2]
 };

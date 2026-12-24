@@ -1,5 +1,7 @@
 var NAVTREEINDEX63 =
 {
+"structamrex_1_1CompileTimeOptions.html":[2,0,0,135],
+"structamrex_1_1CompileTimeOptions.html":[4,0,0,107],
 "structamrex_1_1CompileTimeOptions.html#ade5844430b8549754df043e3cf4d870d":[2,0,0,135,0],
 "structamrex_1_1CompileTimeOptions.html#ade5844430b8549754df043e3cf4d870d":[4,0,0,107,0],
 "structamrex_1_1Conjunction.html":[2,0,0,312],
@@ -247,7 +249,5 @@ var NAVTREEINDEX63 =
 "structamrex_1_1DenseBinIteratorFactory.html#a4079a94122ab480753f3f4e84f07f933":[4,0,0,392,3],
 "structamrex_1_1DenseBinIteratorFactory.html#a86bd9751f73a297822528a06e967334a":[2,0,0,420,4],
 "structamrex_1_1DenseBinIteratorFactory.html#a86bd9751f73a297822528a06e967334a":[4,0,0,392,4],
-"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[2,0,0,420,0],
-"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[4,0,0,392,0],
-"structamrex_1_1DenseBinIteratorFactory.html#af40598ebac6f1379f8c9364e0140cecf":[2,0,0,420,5]
+"structamrex_1_1DenseBinIteratorFactory.html#aedd2fdb70f878c0166a72eab14144ea5":[2,0,0,420,0]
 };
